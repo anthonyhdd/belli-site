@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { APP_ID, LEGAL } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+  ogImage?: string;
+}
+const { title, description, jsonLd = [], ogImage = '/og.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#F4F3F8" />
+    <meta name="apple-itunes-app" content={`app-id=${APP_ID}`} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Belli" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
+        <nav class="nav">
+          <a class="hide-sm" href="/gluten/">Gluten</a>
+          <a class="hide-sm" href="/lactose/">Lactose</a>
+          <AppStoreButton small campaign="site-header" />
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="/"><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
+          <p class="disclaimer">
+            Belli estime à partir d'une photo. Ce n'est pas un avis médical : en cas de maladie cœliaque ou d'allergie,
+            vérifie toujours l'étiquette et demande en cuisine.
+          </p>
+        </div>
+        <div>
+          <h4>Questions</h4>
+          <ul>
+            <li><a href="/gluten/">Contient du gluten ?</a></li>
+            <li><a href="/lactose/">Contient du lactose ?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Belli</h4>
+          <ul>
+            <li><a href={LEGAL.contact}>Nous contacter</a></li>
+            <li><a href={LEGAL.privacy}>Confidentialité</a></li>
+            <li><a href={LEGAL.terms}>Conditions d'utilisation</a></li>
+            <li>© {year} Bliss Coach</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Apparition au défilement + bordure du header.
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Téléphones qui défilent : une capture à la fois, balayage vert à chaque changement.
+      // La légende liée (data-caption-for) sort entièrement AVANT que la suivante entre.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((phone) => {
+        const imgs = [...phone.querySelectorAll('img')];
+        const line = phone.querySelector('.scanline');
+        const caps = [...document.querySelectorAll<HTMLElement>('[data-caption]')];
+        if (imgs.length < 2) return;
+        let i = 0;
+        const show = (n: number) => {
+          caps.forEach((c) => c.classList.remove('on'));
+          setTimeout(() => {
+            imgs.forEach((im, k) => im.classList.toggle('on', k === n));
+            if (line && !reduce) {
+              line.classList.remove('run');
+              void (line as HTMLElement).offsetWidth;
+              line.classList.add('run');
+            }
+            setTimeout(() => caps[n]?.classList.add('on'), reduce ? 0 : 650);
+          }, reduce ? 0 : 320);
+        };
+        setInterval(() => {
+          if (document.hidden) return;
+          i = (i + 1) % imgs.length;
+          show(i);
+        }, 3600);
+      });
+    </script>
+  </body>
+</html>

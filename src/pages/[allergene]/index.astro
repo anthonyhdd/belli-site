@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FoodGrid from '../../components/FoodGrid.astro';
+import AppStoreButton from '../../components/AppStoreButton.astro';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { allergene: 'gluten' },
+      props: {
+        titre: 'Est-ce que ça contient du gluten ?',
+        intro:
+          "Blé, orge, seigle, épeautre : le gluten se cache dans les sauces, les fritures et les produits qu'on croit sûrs. Des réponses courtes, sourcées, aliment par aliment.",
+      },
+    },
+    {
+      params: { allergene: 'lactose' },
+      props: {
+        titre: 'Est-ce que ça contient du lactose ?',
+        intro:
+          "Fromages affinés, beurre, yaourt : tous les produits laitiers n'ont pas la même quantité de lactose. Des réponses chiffrées, aliment par aliment.",
+      },
+    },
+  ];
+}
+const { allergene } = Astro.params;
+const { titre, intro } = Astro.props;
+const items = (await getCollection('aliments')).filter((a) => a.data.allergene === allergene);
+---
+
+<Base title={`${titre} · Belli`} description={intro}>
+  <section class="hub wrap">
+    <nav class="crumbs reveal"><a href="/">Belli</a><span>›</span><span>{allergene === 'gluten' ? 'Gluten' : 'Lactose'}</span></nav>
+    <h1 class="reveal" style="--d:1">{titre}</h1>
+    <p class="lead reveal" style="--d:2">{intro}</p>
+    <div class="reveal" style="--d:3"><AppStoreButton campaign={`seo-hub-${allergene}`} /></div>
+    <div class="grid"><FoodGrid items={items} /></div>
+  </section>
+</Base>
+
+<style>
+  .hub {
+    padding-top: 28px;
+  }
+  .crumbs {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: -0.04em;
+    margin: 36px 0 20px;
+    max-width: 14ch;
+  }
+  .lead {
+    max-width: 56ch;
+    margin-bottom: 28px;
+  }
+  .grid {
+    margin-top: 56px;
+  }
+</style>

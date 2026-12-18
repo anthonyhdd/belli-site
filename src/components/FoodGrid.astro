@@ -1,0 +1,182 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Verdict from './Verdict.astro';
+
+interface Props {
+  items: CollectionEntry<'aliments'>[];
+  filters?: boolean;
+}
+const { items, filters = false } = Astro.props;
+const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.aliment, 'fr'));
+---
+
+<div class="food-grid-wrap" data-food-grid>
+  {
+    filters && (
+      <div class="fg-bar reveal">
+        <div class="fg-tabs" role="tablist">
+          <button class="on" data-f="all">Tout</button>
+          <button data-f="gluten">Gluten</button>
+          <button data-f="lactose">Lactose</button>
+        </div>
+        <label class="fg-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="search" placeholder="Cherche un aliment" aria-label="Cherche un aliment" />
+        </label>
+      </div>
+    )
+  }
+  <ul class="fg">
+    {
+      sorted.map((a, i) => (
+        <li class="reveal" style={`--d:${i % 4}`} data-a={a.data.allergene} data-name={a.data.aliment.toLowerCase()}>
+          <a class="fg-card" href={`/${a.id}/`}>
+            <span class="fg-tag">{a.data.allergene}</span>
+            <strong>{a.data.question}</strong>
+            <Verdict verdict={a.data.verdict} label={a.data.verdictLabel} small />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {filters && <p class="fg-empty" hidden>Pas encore de page pour cet aliment. Scanne-le avec Belli.</p>}
+</div>
+
+<style>
+  .fg-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .fg-tabs {
+    display: flex;
+    background: #e9e7f1;
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .fg-tabs button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    border: 0;
+    background: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    color: var(--soft);
+    cursor: pointer;
+    transition: background 0.25s var(--ease), color 0.2s;
+  }
+  .fg-tabs button.on {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(20, 19, 27, 0.1);
+  }
+  .fg-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 10px 18px;
+    min-width: min(320px, 100%);
+    color: var(--muted);
+  }
+  .fg-search svg {
+    width: 18px;
+    height: 18px;
+  }
+  .fg-search input {
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 15px;
+    width: 100%;
+    background: none;
+    color: var(--ink);
+  }
+  .fg {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .fg li[hidden] {
+    display: none;
+  }
+  .fg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    height: 100%;
+    padding: 22px;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .fg-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .fg-card strong {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    flex: 1;
+  }
+  .fg-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fg-empty {
+    margin-top: 18px;
+    color: var(--soft);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-food-grid]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.fg-tabs button')];
+    const input = root.querySelector<HTMLInputElement>('.fg-search input');
+    const items = [...root.querySelectorAll<HTMLElement>('.fg li')];
+    const empty = root.querySelector<HTMLElement>('.fg-empty');
+    if (!tabs.length) return;
+    let f = 'all';
+    const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const apply = () => {
+      const q = norm(input?.value.trim() ?? '');
+      let n = 0;
+      items.forEach((li) => {
+        const ok = (f === 'all' || li.dataset.a === f) && (!q || norm(li.dataset.name ?? '').includes(q));
+        li.hidden = !ok;
+        if (ok) {
+          n++;
+          li.classList.add('in');
+        }
+      });
+      if (empty) empty.hidden = n > 0;
+    };
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.classList.toggle('on', x === t));
+        f = t.dataset.f ?? 'all';
+        apply();
+      }),
+    );
+    input?.addEventListener('input', apply);
+  });
+</script>

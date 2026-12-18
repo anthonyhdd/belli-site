@@ -1,0 +1,27 @@
+---
+import { APP_STORE_URL } from '../config';
+interface Props {
+  campaign?: string;
+  small?: boolean;
+}
+const { campaign, small = false } = Astro.props;
+const href = campaign ? `${APP_STORE_URL}?ct=${encodeURIComponent(campaign)}` : APP_STORE_URL;
+---
+
+<a class={`btn btn-dark appstore ${small ? 'btn-sm' : ''}`} href={href} data-appstore={campaign}>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+    ><path
+      d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.16 9.15.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.45-3.67ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28Z"
+    ></path></svg
+  >
+  {
+    small ? (
+      <span>Télécharger</span>
+    ) : (
+      <span>
+        <small>Télécharger dans</small>
+        <strong>l'App Store</strong>
+      </span>
+    )
+  }
+</a>

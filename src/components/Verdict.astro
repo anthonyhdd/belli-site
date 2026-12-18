@@ -1,0 +1,12 @@
+---
+import { VERDICT_STYLE } from '../config';
+interface Props {
+  verdict: keyof typeof VERDICT_STYLE;
+  label: string;
+  small?: boolean;
+}
+const { verdict, label, small = false } = Astro.props;
+const v = VERDICT_STYLE[verdict];
+---
+
+<span class={`pill ${v.tone} ${small ? 'sm' : ''}`}><i aria-hidden="true">{v.icon}</i>{label}</span>
