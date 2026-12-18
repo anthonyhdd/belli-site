@@ -5,6 +5,8 @@ import Phone from '../components/Phone.astro';
 import Verdict from '../components/Verdict.astro';
 import AppStoreButton from '../components/AppStoreButton.astro';
 import FoodGrid from '../components/FoodGrid.astro';
+import ScanScreen from '../components/screens/ScanScreen.astro';
+import { SCANS } from '../data/scans';
 
 export async function getStaticPaths() {
   const all = await getCollection('aliments');
@@ -24,6 +26,7 @@ const autres = lies.length ? lies : all.filter((a) => a.id !== entry.id && a.dat
 const url = new URL(`/${entry.id}/`, Astro.site).href;
 const dateFr = (dt: Date) => dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const maj = d.misAJour ?? d.publie;
+const sideScans = d.allergene === 'gluten' ? [SCANS.nems, SCANS.mijote, SCANS.tapioca] : [SCANS.gratin];
 
 const ld: object[] = [
   {
@@ -187,7 +190,9 @@ if (d.faq.length)
 
       <aside class="side">
         <div class="side-card card reveal">
-          <Phone shots={[{ src: '/app/accueil.webp', alt: "L'accueil de Belli : Tu peux manger ça ? Une photo suffit" }]} width={200} />
+          <Phone width={210} play={sideScans.length > 1 ? 'cycle' : 'loop'} label="Belli analyse un plat en photo et dit où se cache le gluten ou le lactose">
+            {sideScans.map((sc) => <ScanScreen scan={sc} />)}
+          </Phone>
           <h3>Pas sûr pour ton plat&nbsp;?</h3>
           <p>Prends-le en photo. Belli te dit s'il contient du gluten ou du lactose, et où.</p>
           <AppStoreButton campaign={`seo-${entry.id.replace('/', '-')}`} />

@@ -3,20 +3,14 @@ import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
 import AppStoreButton from '../components/AppStoreButton.astro';
 import FoodGrid from '../components/FoodGrid.astro';
+import ScanScreen from '../components/screens/ScanScreen.astro';
+import ChatScreen from '../components/screens/ChatScreen.astro';
+import BellyScreen from '../components/screens/BellyScreen.astro';
+import { SCANS } from '../data/scans';
 import { getCollection } from 'astro:content';
 
 const aliments = await getCollection('aliments');
 
-const heroShots = [
-  { src: '/app/scan-nems.webp', alt: 'Belli : nems aux légumes, contient du gluten (feuille de riz frite)' },
-  { src: '/app/scan-tapioca.webp', alt: 'Belli : tapioca au lait de coco, rien détecté' },
-  { src: '/app/scan-mijote.webp', alt: 'Belli : plat mijoté en cocotte, gluten possible selon la sauce' },
-];
-const captions = [
-  { plat: 'Belli a trouvé', verdict: 'La pâte frite', tone: 'red', where: 'Les nems en pâte de blé contiennent du gluten.' },
-  { plat: 'Belli a vérifié', verdict: 'Rien à signaler', tone: 'green', where: 'Demande juste : lait de coco ou de vache ?' },
-  { plat: 'Belli te prévient', verdict: 'La sauce', tone: 'amber', where: 'Liée à la farine ou pas ? Ça dépend du chef.' },
-];
 
 const ld = [
   {
@@ -61,21 +55,11 @@ const ld = [
       </div>
 
       <div class="hero-visual reveal" style="--d:2">
-        <Phone shots={heroShots} width={318} cycle eager />
-        <div class="captions" aria-live="polite">
-          {
-            captions.map((c, i) => (
-              <div class={`caption card ${i === 0 ? 'on' : ''}`} data-caption>
-                <span class={`dot ${c.tone}`} />
-                <div>
-                  <small>{c.plat}</small>
-                  <strong class={c.tone}>{c.verdict}</strong>
-                  <em>{c.where}</em>
-                </div>
-              </div>
-            ))
-          }
-        </div>
+        <Phone width={330} play="cycle" label="Belli scanne trois plats : nems (contient du gluten), tapioca (rien détecté), plat mijoté (gluten possible)">
+          <ScanScreen scan={SCANS.nems} />
+          <ScanScreen scan={SCANS.tapioca} />
+          <ScanScreen scan={SCANS.mijote} />
+        </Phone>
       </div>
     </div>
   </section>
@@ -115,7 +99,9 @@ const ld = [
   <!-- FONCTIONS -->
   <section class="feature wrap">
     <div class="feature-visual reveal">
-      <Phone shots={[{ src: '/app/scan-gratin.webp', alt: 'Belli : gratin dauphinois, contient du lactose (lait, crème, beurre)' }]} width={290} />
+      <Phone width={300} play="loop" label="Belli : gratin dauphinois, contient du lactose (lait, crème, beurre)">
+        <ScanScreen scan={SCANS.gratin} />
+      </Phone>
     </div>
     <div class="feature-copy">
       <span class="eyebrow reveal">Au resto, chez des amis, au supermarché</span>
@@ -134,7 +120,9 @@ const ld = [
 
   <section class="feature wrap flip">
     <div class="feature-visual reveal">
-      <Phone shots={[{ src: '/app/chat.webp', alt: 'Belli répond : la sauce soja contient-elle du gluten ?' }]} width={290} />
+      <Phone width={300} play="loop" label="Belli répond à la question : la sauce soja contient-elle du gluten ?">
+        <ChatScreen />
+      </Phone>
     </div>
     <div class="feature-copy">
       <span class="eyebrow reveal">Un doute&nbsp;?</span>
@@ -149,7 +137,9 @@ const ld = [
 
   <section class="feature wrap">
     <div class="feature-visual reveal">
-      <Phone shots={[{ src: '/app/ventre.webp', alt: 'Belli : journal du ventre de la semaine' }]} width={290} />
+      <Phone width={300} play="loop" label="Belli : le journal du ventre de la semaine">
+        <BellyScreen />
+      </Phone>
     </div>
     <div class="feature-copy">
       <span class="eyebrow reveal">Ton ventre</span>

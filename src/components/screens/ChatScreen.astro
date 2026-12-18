@@ -1,0 +1,68 @@
+---
+/**
+ * Le chat de Belli, d'après la capture du 17/12 : la question sur la sauce soja et la vraie réponse de l'app.
+ * La réponse s'écrit mot par mot (chaque mot a son --i, la transition fait le reste).
+ */
+const question = 'La sauce soja contient-elle du gluten ?';
+const lead = 'Ça dépend de la sauce soja.';
+const reply =
+  "La sauce soja classique contient souvent du blé, donc du gluten. Par contre, la sauce tamari est généralement sans gluten, mais il faut toujours vérifier. Prends la bouteille en photo avec Belli pour en avoir le cœur net.";
+const words = [...lead.split(' ').map((w) => ({ w, b: true })), ...reply.split(' ').map((w) => ({ w, b: false }))];
+const tReply = 2300;
+const step = 38;
+const tSugg = tReply + words.length * step + 250;
+const sugg = [
+  'Comment reconnaître une sauce tamari ?',
+  "Quels mots chercher sur l'étiquette ?",
+  'Que faire si je mange un peu de gluten par erreur ?',
+];
+---
+
+<div class="scr chat">
+  <div class="chat-head">
+    <img src="/ui/avatar.png" alt="" width="40" height="40" />
+    <div><b>Belli</b><small>Connaît tes 13 scans</small></div>
+    <span class="nbtn">+</span><span class="nbtn">×</span>
+  </div>
+  <p class="chat-disc">Belli donne des conseils généraux et ne remplace pas un médecin.</p>
+  <div class="chat-day" data-at="0">Aujourd'hui</div>
+  <div class="bubble-me" data-at="350">{question}</div>
+  <div class="bot-wrap">
+    <div class="typing" data-at="1000" data-out={tReply}><i></i><i></i><i></i></div>
+    <p class="bot typed" data-at={tReply}>
+    {
+      words.map((x, i) =>
+        x.b ? (
+          <b class="w" style={`--i:${i}`}>
+            {x.w}{' '}
+          </b>
+        ) : (
+          <span class="w" style={`--i:${i}`}>
+            {x.w}{' '}
+          </span>
+        ),
+      )
+    }
+    </p>
+  </div>
+  <div class="sugg">
+    {
+      sugg.map((t, i) => (
+        <span data-at={tSugg + i * 160}>
+          <i />
+          {t}
+        </span>
+      ))
+    }
+  </div>
+  <div class="chat-input">
+    <span class="cam"
+      ><svg viewBox="0 0 24 24" fill="currentColor"
+        ><path d="M9 4.5h6l1.5 2H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8A1.5 1.5 0 0 1 4 6.5h3.5L9 4.5Zm3 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"
+        ></path></svg
+      ></span
+    >
+    <span class="field">Demande à Belli</span>
+    <span class="send">➤</span>
+  </div>
+</div>

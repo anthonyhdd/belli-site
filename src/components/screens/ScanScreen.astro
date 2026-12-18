@@ -1,0 +1,140 @@
+---
+/**
+ * « Résultat du scan » de Belli, recréé d'après les captures du 17/12 (mode clair).
+ * Textes recopiés tels quels de l'app. Chaque élément entre à son heure (data-at, en ms).
+ */
+export interface Scan {
+  photo: string; // /ui/photo-<id>.webp
+  tone: 'red' | 'green';
+  icon: '!' | '✓';
+  title: string; // « Contient du gluten »
+  sub: string; // « À éviter pour toi »
+  dish: string; // « Nems aux légumes »
+  dishLabel?: string; // PLAT RECONNU
+  chips?: { name: string; a: string }[];
+  note?: string; // phrase d'explication
+  caveat?: string; // ligne « ? Dépend de la recette… »
+  journal?: boolean; // carte « Noté dans ton journal ✓ » + liste sûre (au lieu de « Tu l'as mangé ? »)
+}
+interface Props {
+  scan: Scan;
+}
+const { scan: s } = Astro.props;
+const chips = s.chips ?? [];
+const tChips = 2350;
+const tNote = tChips + chips.length * 150 + 200;
+---
+
+<div class={`scr scan tone-${s.tone}`}>
+  <div class="scan-bg"></div>
+  <div class="nav">
+    <span class="nbtn"
+      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+        ><path d="m15 5-7 7 7 7"></path></svg
+      ></span
+    >
+    <b>Résultat du scan</b>
+    <span class="nbtn"
+      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+        ><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg
+      ></span
+    >
+  </div>
+
+  <div class="ring-wrap">
+    <div class="halo" data-at="700"></div>
+    <div class="photo" data-at="0"><img src={s.photo} alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+    <div class="sweep" data-at="80"></div>
+    <svg class="ring" viewBox="0 0 342 342" data-at="650">
+      <defs>
+        <linearGradient id={`g-${s.tone}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="g1"></stop><stop offset="1" class="g2"></stop>
+        </linearGradient>
+      </defs>
+      <circle cx="171" cy="171" r="156" pathLength="100" stroke={`url(#g-${s.tone})`}></circle>
+    </svg>
+    <span class="badge" data-at="1350">{s.icon}</span>
+  </div>
+
+  <div class="v-title" data-at="1500">{s.title}</div>
+  <div class="v-sub" data-at="1650">{s.sub}</div>
+  <div class="verified" data-at="1800"><img src="/app/icon.png" alt="" width="18" height="18" />Vérifié par Belli</div>
+
+  <div class="card dish" data-at="2050">
+    <small>{s.dishLabel ?? 'Plat reconnu'}</small>
+    <b>{s.dish}</b>
+  </div>
+
+  {
+    chips.length > 0 && (
+      <>
+        <div class="where" data-at={tChips - 100}>
+          Où ça se trouve
+        </div>
+        <div class="chips">
+          {chips.map((c, i) => (
+            <span class="ch" data-at={tChips + i * 150}>
+              <i />
+              {c.name} <em>· {c.a}</em>
+            </span>
+          ))}
+        </div>
+      </>
+    )
+  }
+  {s.note && <p class="note" data-at={tNote}>{s.note}</p>}
+  {
+    s.caveat && (
+      <p class="caveat" data-at={tNote + 120}>
+        <i>?</i>
+        {s.caveat}
+      </p>
+    )
+  }
+
+  {
+    s.journal ? (
+      <>
+        <div class="card ate" data-at={tNote + 250}>
+          <b>Noté dans ton journal ✓</b>
+          <div class="mood">
+            <span class="picked" data-at={tNote + 900}>
+              <i class="d-green" />
+              Bien
+            </span>
+            <span>
+              <i class="d-amber" />
+              Bof
+            </span>
+            <span>
+              <i class="d-red" />
+              Mal
+            </span>
+          </div>
+        </div>
+        <div class="safe-btn" data-at={tNote + 450}>
+          ★ Ajouter à ma liste sûre
+        </div>
+      </>
+    ) : (
+      <div class="card ate" data-at={tNote + 250}>
+        <b>Tu l’as mangé ? Ça s’est passé comment ?</b>
+        <small>Belli s’en sert pour trouver ce qui te dérange</small>
+        <div class="mood">
+          <span>
+            <i class="d-green" />
+            Bien
+          </span>
+          <span>
+            <i class="d-amber" />
+            Bof
+          </span>
+          <span>
+            <i class="d-red" />
+            Mal
+          </span>
+        </div>
+      </div>
+    )
+  }
+</div>
