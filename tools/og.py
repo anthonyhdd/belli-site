@@ -1,6 +1,7 @@
 """Image de partage (1200×630). Usage : python3 tools/og.py  (depuis la racine du site)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-F = '/Users/anthonyhaddad/SPANISH/marketing/belli/tools/fonts/PlusJakartaSans_%s.ttf'
+import os
+F = os.path.join(os.environ.get('FONT_DIR', 'fonts'), 'PlusJakartaSans_%s.ttf')
 W, H = 1200, 630
 bg = Image.new('RGBA', (W, H), (244, 243, 248, 255))
 for (x, y, r, c) in [(1000, 120, 380, (184, 245, 220)), (640, 700, 320, (221, 215, 255))]:
