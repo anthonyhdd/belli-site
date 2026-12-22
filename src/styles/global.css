@@ -454,3 +454,23 @@ section {
     grid-column: 1 / -1;
   }
 }
+
+/* Le lien sombre du header garde son texte blanc (la règle .nav a le grisait). */
+.nav a.btn-dark {
+  color: #fff;
+}
+.phone video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Haut de page : visible dès le premier affichage, sans attendre le script (visiteurs et Google). */
+.hero .reveal,
+main > :first-child .reveal,
+main > :first-child.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

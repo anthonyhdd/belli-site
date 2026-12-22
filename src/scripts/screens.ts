@@ -70,3 +70,17 @@ document.querySelectorAll<HTMLElement>('.phone[data-play]').forEach((phone) => {
   io.observe(phone);
   run(phone);
 });
+
+// Vidéos de l'app : lecture seulement à l'écran ; image fixe si l'utilisateur réduit les animations.
+if (!reduce) {
+  const vio = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }),
+    { threshold: 0.25 },
+  );
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => vio.observe(v));
+}
