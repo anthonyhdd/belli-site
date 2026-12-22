@@ -97,6 +97,24 @@ const ld = [
   </section>
 
   <!-- FONCTIONS -->
+  <section class="feature wrap flip">
+    <div class="feature-visual reveal">
+      <Phone
+        width={300}
+        video={{ src: '/app/voyage.mp4', poster: '/app/voyage.webp' }}
+        label="Belli : le voyage d'un cheeseburger dans le ventre, de l'estomac à l'intestin, puis le résultat du scan"
+      />
+    </div>
+    <div class="feature-copy">
+      <span class="eyebrow reveal">Dans ton ventre</span>
+      <h2 class="h2 reveal" style="--d:1">Suis ton plat jusque dans ton ventre.</h2>
+      <p class="lead reveal" style="--d:2">
+        Après le scan, ton plat part en voyage&nbsp;: l'estomac, l'intestin, puis ce que le gluten ou le lactose
+        peuvent provoquer. En quelques secondes, tu comprends pourquoi un repas peut mal passer.
+      </p>
+    </div>
+  </section>
+
   <section class="feature wrap">
     <div class="feature-visual reveal">
       <Phone width={300} play="loop" label="Belli : gratin dauphinois, contient du lactose (lait, crème, beurre)">
@@ -180,6 +198,9 @@ const ld = [
     overflow: hidden;
   }
   .hero-grid {
+    /* Au-dessus des halos, sinon ils délavent le texte. */
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.05fr 1fr;
     align-items: center;
