@@ -43,7 +43,7 @@ const ld = [
         <h1 class="reveal" style="--d:1">Tu peux manger&nbsp;ça&nbsp;?</h1>
         <p class="lead reveal" style="--d:2">
           Prends ton plat en photo. Belli te dit s'il contient du <b>gluten</b> ou du <b>lactose</b>, et surtout
-          <b>où ils se cachent</b>&nbsp;: la sauce, la pâte, la friture.
+          <b>où ils se cachent</b>. Puis suis ton repas <b>jusque dans ton ventre</b>.
         </p>
         <div class="hero-cta reveal" style="--d:3">
           <AppStoreButton campaign="site-hero" />
@@ -55,11 +55,11 @@ const ld = [
       </div>
 
       <div class="hero-visual reveal" style="--d:2">
-        <Phone width={330} play="cycle" label="Belli scanne trois plats : nems (contient du gluten), tapioca (rien détecté), plat mijoté (gluten possible)">
-          <ScanScreen scan={SCANS.nems} />
-          <ScanScreen scan={SCANS.tapioca} />
-          <ScanScreen scan={SCANS.mijote} />
-        </Phone>
+        <Phone
+          width={330}
+          video={{ src: '/app/voyage.mp4', poster: '/app/voyage.webp' }}
+          label="Belli scanne un cheeseburger, montre son voyage dans le ventre, de l'estomac à l'intestin, puis le résultat : gluten et lactose détectés"
+        />
       </div>
     </div>
   </section>
@@ -99,8 +99,10 @@ const ld = [
   <!-- FONCTIONS -->
   <section class="feature wrap">
     <div class="feature-visual reveal">
-      <Phone width={300} play="loop" label="Belli : gratin dauphinois, contient du lactose (lait, crème, beurre)">
+      <Phone width={300} play="cycle" label="Belli scanne trois plats : gratin dauphinois (contient du lactose), nems (contient du gluten), tapioca (rien détecté)">
         <ScanScreen scan={SCANS.gratin} />
+        <ScanScreen scan={SCANS.nems} />
+        <ScanScreen scan={SCANS.tapioca} />
       </Phone>
     </div>
     <div class="feature-copy">
@@ -110,11 +112,6 @@ const ld = [
         Belli reconnaît le plat, liste les ingrédients à risque et t'explique pourquoi. Un produit emballé&nbsp;? Il lit
         le code-barres ou l'étiquette. Un menu entier&nbsp;? Il trie les plats pour toi.
       </p>
-      <div class="chips reveal" style="--d:3">
-        <span class="chip">lait <span>· lactose</span></span>
-        <span class="chip">crème <span>· lactose</span></span>
-        <span class="chip">beurre <span>· lactose</span></span>
-      </div>
     </div>
   </section>
 
@@ -180,6 +177,9 @@ const ld = [
     overflow: hidden;
   }
   .hero-grid {
+    /* Au-dessus des halos, sinon ils délavent le texte. */
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1.05fr 1fr;
     align-items: center;
