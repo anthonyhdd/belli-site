@@ -20,7 +20,7 @@ const T = {
     pill: 'Si Yuka et Whoop avaient un bébé, pour ton ventre',
     filmTitle: 'Ce n’est pas une autre planète.', filmText: 'C’est un intestin en bonne santé. Voici ce qu’une bouchée de gluten peut lui faire.', filmPlay: 'Voir le film (28 s)',
     hideTitle: 'Elle te dit où ça se cache.', hideText: 'Belli ne s’arrête pas à « contient du gluten ». Elle te montre l’ingrédient en cause.', gluten: ['Gluten', 'dans le pain'], lactose: ['Lactose', 'dans le fromage'], hideLabel: 'Résultat de Belli pour un cheeseburger : gluten et lactose détectés',
-    threeTitle: 'Trois réponses. « Peut-être » en fait partie.', threeText: 'Une photo ne montre pas tout. Quand Belli ne peut pas savoir, elle le dit, et te dit quoi vérifier.',
+    threeTitle: 'Trois réponses. <span style="white-space:nowrap">«&nbsp;Peut-être&nbsp;»</span> en fait partie.', threeText: 'Une photo ne montre pas tout. Quand Belli ne peut pas savoir, elle le dit, et te dit quoi vérifier.',
     three: [['Détecté', 'Cheeseburger : le pain et le fromage.'], ['Possible', 'Salade César : ça dépend des croûtons et de la sauce.'], ['Rien détecté', 'Poulet, riz, courgettes.']],
     storyTitle: 'Une bouchée de pain, et mon corps attaque mon intestin.', healthy: 'Intestin sain', mine: 'Le mien', drag: 'Comparer l’intestin sain et le mien',
     story: ['J’ai la maladie cœliaque. Deux ans et demi après mon diagnostic, mon intestin n’a toujours pas guéri. Et le gluten ne se voit pas dans une assiette : il peut être dans la sauce soja, dans la soupe, dans la farine qui a épaissi la crème.', 'Alors j’ai créé Belli.'], sign: 'Anthony, créateur de Belli', illus: 'Images d’illustration, pas des photos médicales.',
@@ -156,7 +156,7 @@ const ld = [
 
   <!-- TROIS RÉPONSES -->
   <section class="three wrap">
-    <h2 class="h2 reveal">{t.threeTitle}</h2>
+    <h2 class="h2 reveal" set:html={t.threeTitle} />
     <p class="lead reveal" style="--d:1">{t.threeText}</p>
     <div class="phones">
       {['burger', 'caesar', 'chickenrice'].map((n, i) => (
