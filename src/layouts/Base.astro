@@ -29,7 +29,7 @@ const T = {
   },
   en: {
     disclaimer:
-      'Belli estimates from a photo. This is not medical advice: if you have coeliac disease or an allergy, always check the label and ask the kitchen.',
+      'Belli estimates from a photo. This is not medical advice: if you have celiac disease or an allergy, always check the label and ask the kitchen.',
     contact: 'Contact us',
     privacy: 'Privacy',
     terms: 'Terms of Use',
@@ -89,12 +89,18 @@ const year = new Date().getFullYear();
               </>
             )
           }
-          <a href={lang === 'fr' ? other.en : other.fr} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'English' : 'Français'}>{lang === 'fr' ? 'EN' : 'FR'}</a>
+          <a data-lang-switch href={lang === 'fr' ? other.en : other.fr} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'English' : 'Français'}>{lang === 'fr' ? 'EN' : 'FR'}</a>
           <AppStoreButton small campaign="site-header" lang={lang} />
         </nav>
       </div>
     </header>
 
+    {lang === 'en' && alternates && (
+      <script is:inline>
+        // Un visiteur dont le téléphone est en français voit « En français » au lieu de « FR ».
+        if (/^fr/i.test(navigator.language || '')) { var l = document.querySelector('[data-lang-switch]'); l.textContent = 'En français'; l.classList.add('lang-hint'); }
+      </script>
+    )}
     <main><slot /></main>
 
     <footer class="site-footer">

@@ -6,7 +6,7 @@ import AppStoreButton from './AppStoreButton.astro';
 import FoodGrid from './FoodGrid.astro';
 import ChatScreen from './screens/ChatScreen.astro';
 import { getCollection } from 'astro:content';
-import { appStoreUrl, type Lang } from '../config';
+import { appStoreUrl, PRODUCT_HUNT_URL, type Lang } from '../config';
 
 interface Props {
   lang: Lang;
@@ -29,12 +29,12 @@ const T = {
     faqTitle: 'Bon à savoir',
     faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles sont envoyées à OpenAI pour être analysées, puis nous ne les gardons pas. Elles ne servent pas à entraîner ses modèles.'], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
     title: 'Belli · Gluten ou lactose ? Une photo suffit',
-    desc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent. Gratuit sur iPhone.",
+    desc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent. Téléchargement gratuit sur iPhone.",
     appDesc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent.",
     currency: 'EUR',
     h1: 'Vérifie avant la&nbsp;bouchée.',
     heroLead: "Une photo de ton plat, et Belli te montre le gluten et le lactose probables. Puis regarde où va ton repas.",
-    heroNote: 'Gratuit pour commencer · iPhone',
+    qr: ['Tu es sur ordinateur ?', 'Scanne avec ton iPhone.'], ph: ['Belli est sur', 'Voir Belli sur Product Hunt'],
     modesLabel: 'Ce que Belli sait lire',
     modes: ['Plat', 'Code-barres', 'Étiquette', 'Menu'],
     video: { src: '/lancement/app-fr.mp4', poster: '/lancement/app-fr.jpg' },
@@ -62,12 +62,12 @@ const T = {
     faqTitle: 'Good to know',
     faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re sent to OpenAI to be analyzed, then we don’t keep them. They aren’t used to train its models.'], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
     title: 'Belli · Gluten or lactose? Just snap a photo',
-    desc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide. Free to start on iPhone.',
+    desc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide. Free download on iPhone.',
     appDesc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide.',
     currency: 'USD',
     h1: 'Check before the&nbsp;bite.',
     heroLead: 'One photo of your plate shows likely gluten and lactose. Then watch where your meal goes.',
-    heroNote: 'Free to start · iPhone',
+    qr: ['On a computer?', 'Scan with your iPhone.'], ph: ['We’re live on', 'See Belli on Product Hunt'],
     modesLabel: 'What Belli can read',
     modes: ['Dish', 'Barcode', 'Label', 'Menu'],
     video: { src: '/lancement/app-en.mp4', poster: '/lancement/app-en.jpg' },
@@ -97,13 +97,21 @@ const ld = [
     offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency },
     url: appStoreUrl(lang),
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
 ];
 ---
 
-<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/fr/', en: '/' }} canonicalPath={lang === 'fr' ? '/fr/' : '/'} ogImage={lang === 'en' ? '/og-en.png' : undefined}>
+<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/fr/', en: '/' }} canonicalPath={lang === 'fr' ? '/fr/' : '/'} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
   <!-- HERO : le décor de la fiche Product Hunt -->
   <section class="hero">
-    <video class="land" src="/lancement/paysage.mp4" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+    <video class="land" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true">
+      <source src="/lancement/paysage-m.mp4" type="video/mp4" media="(max-width: 600px)" />
+      <source src="/lancement/paysage.mp4" type="video/mp4" />
+    </video>
     <div class="veil" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -117,6 +125,10 @@ const ld = [
         <ul class="modes" aria-label={t.modesLabel}>
           {t.modes.map((m) => <li>{m}</li>)}
         </ul>
+        <div class="extras">
+          <div class="qr"><img src="/lancement/qr.svg" alt="" width="84" height="84" /><p><b>{t.qr[0]}</b>{t.qr[1]}</p></div>
+          <a class="ph-badge" href={PRODUCT_HUNT_URL} aria-label={t.ph[1]}><i aria-hidden="true">P</i><span><small>{t.ph[0]}</small>Product Hunt</span></a>
+        </div>
       </div>
       <div class="hero-visual">
         <Phone width={318} video={t.video} label={t.videoLabel} />
@@ -161,7 +173,7 @@ const ld = [
     <div class="phones">
       {['burger', 'caesar', 'chickenrice'].map((n, i) => (
         <figure class="reveal" style={`--d:${i}`}>
-          <div class="crop"><Phone width={290} capture={{ src: img(n), dark: i < 2 }} label={`${t.three[i][0]}. ${t.three[i][1]}`} /></div>
+          <Phone width={290} capture={{ src: img(n), dark: i < 2 }} label={`${t.three[i][0]}. ${t.three[i][1]}`} />
           <figcaption><b>{t.three[i][0]}</b>{t.three[i][1]}</figcaption>
         </figure>
       ))}
@@ -299,13 +311,23 @@ const ld = [
   .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.78), rgba(64, 20, 30, 0.5) 45%, rgba(64, 20, 30, 0.08) 75%); }
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: 56px 0; min-height: min(820px, calc(100vh - 64px)); }
   .hero-pill { display: inline-block; text-wrap: balance; margin-bottom: 22px; padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.35; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .hero h1 { font-size: clamp(50px, 7.6vw, 100px); letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 22px; text-shadow: 0 4px 34px rgba(58, 20, 32, 0.5); }
-  .hero .lead { max-width: 34ch; font-size: 21px; font-weight: 600; color: #fff; text-shadow: 0 1px 14px rgba(58, 20, 32, 0.55); }
+  .hero h1 { font-size: clamp(50px, 7.2vw, 92px); letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 22px; text-shadow: 0 4px 34px rgba(58, 20, 32, 0.5); }
+  .hero .lead { max-width: 34ch; text-wrap: balance; font-size: 21px; font-weight: 600; color: #fff; text-shadow: 0 1px 14px rgba(58, 20, 32, 0.55); }
   .hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .hero .hero-cta :global(.appstore) { background: #fff; color: var(--ink); }
   .glass { min-height: 58px; color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.36); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .glass:hover { background: rgba(255, 255, 255, 0.28); }
   .modes { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 28px 0 0; font-size: 15px; font-weight: 700; text-shadow: 0 1px 12px rgba(58, 20, 32, 0.6); }
+  .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+  .qr { display: flex; align-items: center; gap: 14px; padding: 8px 20px 8px 8px; border-radius: 20px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .qr img { border-radius: 13px; display: block; }
+  .qr p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: #fff; }
+  .qr b { display: block; font-weight: 800; }
+  .ph-badge { display: none; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; border-radius: 18px; background: #fff; color: #d9411e; text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; text-align: left; transition: transform 0.25s var(--ease); }
+  .ph-badge:hover { transform: translateY(-2px); }
+  :global(html.ph-live) .ph-badge { display: inline-flex; }
+  .ph-badge i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #d9411e; color: #fff; font-style: normal; font-size: 21px; letter-spacing: 0; }
+  .ph-badge small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--dim); }
   .hero-visual { display: grid; place-items: center; }
 
   .film { padding-top: 110px; text-align: center; }
@@ -337,9 +359,8 @@ const ld = [
   .three { padding-top: 140px; text-align: center; }
   .three .lead { margin: 14px auto 44px; max-width: 48ch; }
   .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .phones figure { margin: 0; }
-  .crop { height: 470px; overflow: hidden; display: flex; justify-content: center; padding-top: 6px; mask-image: linear-gradient(#000 84%, transparent); -webkit-mask-image: linear-gradient(#000 84%, transparent); }
-  .phones figcaption { font-size: 16px; color: var(--soft); max-width: 28ch; margin: 14px auto 0; }
+  .phones figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .phones figcaption { font-size: 16px; color: var(--soft); max-width: 28ch; margin: 26px auto 0; }
   .phones figcaption b { display: block; color: var(--ink); font-size: 22px; letter-spacing: -0.02em; }
 
   .story { padding-top: 140px; }
@@ -393,7 +414,9 @@ const ld = [
     .hero-pill { font-size: 13px; padding: 7px 12px; letter-spacing: -0.02em; margin-bottom: 16px; }
     .hero h1 { margin-bottom: 16px; }
     .hero .lead { margin-inline: auto; font-size: 18px; }
-    .hero-cta, .modes { justify-content: center; }
+    .hero-cta, .modes, .extras { justify-content: center; }
+    .extras { margin-top: 18px; }
+    .qr { display: none; }
     .hero-cta { margin-top: 24px; }
     .modes { margin-top: 20px; gap: 4px 16px; font-size: 14px; }
     .film, .feature, .three, .story, .faq { padding-top: 88px; }
@@ -409,7 +432,7 @@ const ld = [
     .tag { top: 16px; font-size: 15px; padding: 6px 14px; }
     .tag.l { left: 14px; }
     .tag.r { right: 14px; }
-    .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -20px; padding: 0 20px 12px; scrollbar-width: none; }
+    .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -20px; padding: 8px 20px 44px; scrollbar-width: none; }
     .phones figure { flex: 0 0 290px; scroll-snap-align: center; }
     .faq summary { font-size: 18px; }
     .cta-card { margin-top: 96px; padding: 44px 28px; }
