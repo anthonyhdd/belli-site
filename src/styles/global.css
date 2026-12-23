@@ -476,3 +476,18 @@ main > :first-child.reveal {
 }
 .as-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .as-link:hover { color: var(--ink); }
+
+/* Visiteur francophone sur une page anglaise : le lien de langue devient visible. */
+.nav a.lang-hint {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #d9f7e9;
+  color: #08734f;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .nav:has(.lang-hint) { gap: 8px; }
+  .nav .appstore { white-space: nowrap; }
+  .site-header:has(.lang-hint) .brand { font-size: 0; gap: 0; }
+}
