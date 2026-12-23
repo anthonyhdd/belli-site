@@ -14,8 +14,10 @@ interface Props {
   lang?: Lang;
   /** La même page dans l'autre langue, quand elle existe. */
   alternates?: { fr: string; en: string };
+  /** Adresse de référence, quand la page est servie à deux endroits (/ et l'ancienne /en/). */
+  canonicalPath?: string;
 }
-const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates, canonicalPath } = Astro.props;
 const T = {
   fr: {
     disclaimer:
@@ -34,9 +36,9 @@ const T = {
     langTitle: 'Language',
   },
 }[lang];
-const home = lang === 'fr' ? '/' : '/en/';
-const other = alternates ?? { fr: '/', en: '/en/' };
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = lang === 'fr' ? '/fr/' : '/';
+const other = alternates ?? { fr: '/fr/', en: '/' };
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 ---
 

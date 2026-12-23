@@ -1,5 +1,5 @@
 ---
-/** Page d'accueil, une seule structure pour les deux langues : « / » (français) et « /en/ » (anglais). */
+/** Page d'accueil, une seule structure pour les deux langues : « / » (anglais, aussi servie sur l'ancienne « /en/ » que Product Hunt utilise) et « /fr/ » (français). */
 import Base from '../layouts/Base.astro';
 import Phone from './Phone.astro';
 import AppStoreButton from './AppStoreButton.astro';
@@ -100,7 +100,7 @@ const ld = [
 ];
 ---
 
-<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/', en: '/en/' }} ogImage={lang === 'en' ? '/og-en.png' : undefined}>
+<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/fr/', en: '/' }} canonicalPath={lang === 'fr' ? '/fr/' : '/'} ogImage={lang === 'en' ? '/og-en.png' : undefined}>
   <!-- HERO : le décor de la fiche Product Hunt -->
   <section class="hero">
     <video class="land" src="/lancement/paysage.mp4" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
