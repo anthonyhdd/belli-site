@@ -7,6 +7,6 @@ const SITE = process.env.SITE_URL || 'https://scanbelli.com';
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/en/') })],
   devToolbar: { enabled: false },
 });

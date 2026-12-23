@@ -31,7 +31,7 @@ const items = (await getCollection('aliments')).filter((a) => a.data.allergene =
 
 <Base title={`${titre} · Belli`} description={intro}>
   <section class="hub wrap">
-    <nav class="crumbs reveal"><a href="/">Belli</a><span>›</span><span>{allergene === 'gluten' ? 'Gluten' : 'Lactose'}</span></nav>
+    <nav class="crumbs reveal"><a href="/fr/">Belli</a><span>›</span><span>{allergene === 'gluten' ? 'Gluten' : 'Lactose'}</span></nav>
     <h1 class="reveal" style="--d:1">{titre}</h1>
     <p class="lead reveal" style="--d:2">{intro}</p>
     <div class="reveal" style="--d:3"><AppStoreButton campaign={`seo-hub-${allergene}`} /></div>
