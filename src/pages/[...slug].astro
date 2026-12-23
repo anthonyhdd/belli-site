@@ -26,7 +26,7 @@ const autres = lies.length ? lies : all.filter((a) => a.id !== entry.id && a.dat
 const url = new URL(`/${entry.id}/`, Astro.site).href;
 const dateFr = (dt: Date) => dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const maj = d.misAJour ?? d.publie;
-const sideScans = d.allergene === 'gluten' ? [SCANS.nems, SCANS.mijote, SCANS.tapioca] : [SCANS.gratin];
+const sideScans = d.allergene === 'gluten' ? [SCANS.fr.nems, SCANS.fr.mijote, SCANS.fr.tapioca] : [SCANS.fr.gratin];
 
 const ld: object[] = [
   {

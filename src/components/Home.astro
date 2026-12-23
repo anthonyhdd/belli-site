@@ -1,0 +1,591 @@
+---
+/** Page d'accueil, une seule structure pour les deux langues : « / » (français) et « /en/ » (anglais). */
+import Base from '../layouts/Base.astro';
+import Phone from './Phone.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import FoodGrid from './FoodGrid.astro';
+import ScanScreen from './screens/ScanScreen.astro';
+import ChatScreen from './screens/ChatScreen.astro';
+import BellyScreen from './screens/BellyScreen.astro';
+import { SCANS } from '../data/scans';
+import { getCollection } from 'astro:content';
+import { appStoreUrl, type Lang } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// Les fiches « Est-ce que ça contient… » n'existent qu'en français.
+const aliments = lang === 'fr' ? await getCollection('aliments') : [];
+
+const T = {
+  fr: {
+    title: 'Belli · Gluten ou lactose ? Une photo suffit',
+    desc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent. Gratuit sur iPhone.",
+    appDesc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent.",
+    currency: 'EUR',
+    heroEyebrow: 'Sans gluten · Sans lactose',
+    h1: 'Tu peux manger&nbsp;ça&nbsp;?',
+    heroLead:
+      "Prends ton plat en photo. Belli te dit s'il contient du <b>gluten</b> ou du <b>lactose</b>, et surtout <b>où ils se cachent</b>. Puis suis ton repas <b>jusque dans ton ventre</b>.",
+    heroNote: 'Gratuit pour commencer · iPhone',
+    modesLabel: 'Ce que Belli sait lire',
+    modes: ['Plat', 'Code-barres', 'Étiquette', 'Menu'],
+    video: { src: '/app/voyage.mp4', poster: '/app/voyage.webp' },
+    videoLabel:
+      "Belli scanne un cheeseburger, montre son voyage dans le ventre, de l'estomac à l'intestin, puis le résultat : gluten et lactose détectés",
+    whyEyebrow: 'Le vrai problème',
+    whyTitle: 'Le gluten ne se voit pas.',
+    whyLead:
+      "Une sauce liée à la farine, une friture partagée, du lactosérum dans des chips. Belli repère ce que l'œil rate et te dit franchement quand il ne peut pas savoir&nbsp;: <b class=\"amber-ink\">«&nbsp;possible&nbsp;»</b>, plutôt qu'un faux «&nbsp;c'est bon&nbsp;».",
+    tiles: [
+      { tone: 'red', icon: '!', pill: 'Contient', h: 'Il y en a', p: 'Et Belli te montre où&nbsp;: la crème de la sauce, la pâte de la friture.' },
+      { tone: 'amber', icon: '?', pill: 'Possible', h: 'Ça dépend', p: 'De la recette ou de la cuisine. Belli te dit quoi demander avant de manger.' },
+      { tone: 'green', icon: '✓', pill: 'Rien détecté', h: 'La voie est libre', p: "Aucune source visible. Tu l'ajoutes à ta liste sûre pour la prochaine fois." },
+    ],
+    scanLabel: 'Belli scanne trois plats : gratin dauphinois (contient du lactose), nems (contient du gluten), tapioca (rien détecté)',
+    scanEyebrow: 'Au resto, chez des amis, au supermarché',
+    scanTitle: 'Une photo, et tu sais où ça se cache.',
+    scanLead:
+      "Belli reconnaît le plat, liste les ingrédients à risque et t'explique pourquoi. Un produit emballé&nbsp;? Il lit le code-barres ou l'étiquette. Un menu entier&nbsp;? Il trie les plats pour toi.",
+    chatLabel: 'Belli répond à la question : la sauce soja contient-elle du gluten ?',
+    chatEyebrow: 'Un doute&nbsp;?',
+    chatTitle: 'Pose ta question à Belli.',
+    chatLead:
+      '«&nbsp;La sauce soja contient-elle du gluten&nbsp;?&nbsp;» Belli répond en tenant compte de ce que tu évites, et te donne la phrase à dire au serveur.',
+    bellyLabel: 'Belli : le journal du ventre de la semaine',
+    bellyEyebrow: 'Ton ventre',
+    bellyTitle: 'Trouve ce qui te réussit.',
+    bellyLead:
+      'Un tap après le repas&nbsp;: bien, bof, mal. Au fil des jours, Belli te montre les liens possibles entre ce que tu manges et ce que tu ressens. Un indice à montrer à ton médecin, pas un diagnostic.',
+    ctaTitle: 'Tu peux manger ça&nbsp;?',
+    ctaText: 'Une photo suffit.',
+  },
+  en: {
+    title: 'Belli · Gluten or lactose? Just snap a photo',
+    desc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide. Free to start on iPhone.',
+    appDesc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide.',
+    currency: 'USD',
+    heroEyebrow: 'Gluten-free · Lactose-free',
+    h1: 'Can you eat&nbsp;this?',
+    heroLead:
+      'Snap a photo of your food. Belli tells you if it contains <b>gluten</b> or <b>lactose</b>, and above all <b>where they hide</b>. Then follow your meal <b>all the way down to your belly</b>.',
+    heroNote: 'Free to start · iPhone',
+    modesLabel: 'What Belli can read',
+    modes: ['Dish', 'Barcode', 'Label', 'Menu'],
+    video: { src: '/app/voyage-en.mp4', poster: '/app/voyage-en.webp' },
+    videoLabel:
+      'Belli scans a cheeseburger, shows its journey through the belly, from the stomach to the gut, then the result: gluten and lactose detected',
+    whyEyebrow: 'The real problem',
+    whyTitle: 'You can’t see gluten.',
+    whyLead:
+      'A sauce thickened with flour, a shared fryer, whey in a bag of chips. Belli spots what the eye misses, and tells you honestly when it can’t know: <b class="amber-ink">“possible”</b>, rather than a false “you’re fine”.',
+    tiles: [
+      { tone: 'red', icon: '!', pill: 'Contains', h: 'It’s in there', p: 'And Belli shows you where: the cream in the sauce, the batter on the fish.' },
+      { tone: 'amber', icon: '?', pill: 'Possible', h: 'It depends', p: 'On the recipe or the kitchen. Belli tells you what to ask before you eat.' },
+      { tone: 'green', icon: '✓', pill: 'Nothing detected', h: 'No red flags', p: 'No visible source. Add it to your safe list for next time.' },
+    ],
+    scanLabel: 'Belli scans three dishes: potato gratin (contains lactose), fried spring rolls (contain gluten), tapioca pudding (nothing detected)',
+    scanEyebrow: 'Eating out, at friends’, at the store',
+    scanTitle: 'One photo, and you know where it hides.',
+    scanLead:
+      'Belli recognises the dish, lists the risky ingredients and explains why. A packaged product? It reads the barcode or the label. A whole menu? It sorts the dishes for you.',
+    chatLabel: 'Belli answers the question: does soy sauce contain gluten?',
+    chatEyebrow: 'Not sure?',
+    chatTitle: 'Just ask Belli.',
+    chatLead:
+      '“Does soy sauce contain gluten?” Belli answers with what you avoid in mind, and gives you the exact sentence to tell the waiter.',
+    bellyLabel: 'Belli: the belly diary for the week',
+    bellyEyebrow: 'Your belly',
+    bellyTitle: 'Find what works for you.',
+    bellyLead:
+      'One tap after a meal: good, so-so, bad. Day after day, Belli shows you possible links between what you eat and how you feel. A clue to show your doctor, not a diagnosis.',
+    ctaTitle: 'Can you eat this?',
+    ctaText: 'Just snap a photo.',
+  },
+};
+const t = T[lang];
+const scans = SCANS[lang];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'Belli',
+    operatingSystem: 'iOS',
+    applicationCategory: 'HealthApplication',
+    description: t.appDesc,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: t.currency },
+    url: appStoreUrl(lang),
+  },
+];
+---
+
+<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/', en: '/en/' }} ogImage={lang === 'en' ? '/og-en.png' : undefined}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="blob b3" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">{t.heroEyebrow}</span>
+        <h1 class="reveal" style="--d:1" set:html={t.h1} />
+        <p class="lead reveal" style="--d:2" set:html={t.heroLead} />
+        <div class="hero-cta reveal" style="--d:3">
+          <AppStoreButton campaign="site-hero" lang={lang} />
+          <span class="hero-note">{t.heroNote}</span>
+        </div>
+        <ul class="modes reveal" style="--d:4" aria-label={t.modesLabel}>
+          {t.modes.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:2">
+        <Phone width={330} video={t.video} label={t.videoLabel} />
+      </div>
+    </div>
+  </section>
+
+  <!-- POURQUOI -->
+  <section class="why wrap">
+    <div class="why-grid">
+      <div class="reveal">
+        <span class="eyebrow">{t.whyEyebrow}</span>
+        <h2 class="h2">{t.whyTitle}</h2>
+      </div>
+      <p class="lead reveal" style="--d:1" set:html={t.whyLead} />
+    </div>
+    <div class="trio">
+      {
+        t.tiles.map((x, i) => (
+          <article class="card tile reveal" style={`--d:${i}`}>
+            <span class={`pill ${x.tone} sm`}>
+              <i>{x.icon}</i>
+              {x.pill}
+            </span>
+            <h3>{x.h}</h3>
+            <p set:html={x.p} />
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FONCTIONS -->
+  <section class="feature wrap">
+    <div class="feature-visual reveal">
+      <Phone width={300} play="cycle" label={t.scanLabel}>
+        <ScanScreen scan={scans.gratin} lang={lang} />
+        <ScanScreen scan={scans.nems} lang={lang} />
+        <ScanScreen scan={scans.tapioca} lang={lang} />
+      </Phone>
+    </div>
+    <div class="feature-copy">
+      <span class="eyebrow reveal">{t.scanEyebrow}</span>
+      <h2 class="h2 reveal" style="--d:1">{t.scanTitle}</h2>
+      <p class="lead reveal" style="--d:2" set:html={t.scanLead} />
+    </div>
+  </section>
+
+  <section class="feature wrap flip">
+    <div class="feature-visual reveal">
+      <Phone width={300} play="loop" label={t.chatLabel}>
+        <ChatScreen lang={lang} />
+      </Phone>
+    </div>
+    <div class="feature-copy">
+      <span class="eyebrow reveal" set:html={t.chatEyebrow} />
+      <h2 class="h2 reveal" style="--d:1">{t.chatTitle}</h2>
+      <p class="lead reveal" style="--d:2" set:html={t.chatLead} />
+      {lang === 'fr' && <a class="text-link reveal" style="--d:3" href="/gluten/sauce-soja/">Lire la réponse complète →</a>}
+    </div>
+  </section>
+
+  <section class="feature wrap">
+    <div class="feature-visual reveal">
+      <Phone width={300} play="loop" label={t.bellyLabel}>
+        <BellyScreen lang={lang} />
+      </Phone>
+    </div>
+    <div class="feature-copy">
+      <span class="eyebrow reveal">{t.bellyEyebrow}</span>
+      <h2 class="h2 reveal" style="--d:1">{t.bellyTitle}</h2>
+      <p class="lead reveal" style="--d:2" set:html={t.bellyLead} />
+    </div>
+  </section>
+
+  <!-- QUESTIONS (français seulement) -->
+  {
+    aliments.length > 0 && (
+      <section class="questions wrap" id="questions">
+        <div class="q-head">
+          <span class="eyebrow reveal">Les questions qu'on se pose</span>
+          <h2 class="h2 reveal" style="--d:1">
+            Est-ce que ça contient…
+          </h2>
+          <p class="lead reveal" style="--d:2">
+            Des réponses courtes, sourcées, et les pièges à connaître.
+          </p>
+        </div>
+        <FoodGrid items={aliments} filters />
+      </section>
+    )
+  }
+
+  <!-- CTA -->
+  <section class="wrap">
+    <div class="cta-card reveal">
+      <div>
+        <h2 set:html={t.ctaTitle} />
+        <p>{t.ctaText}</p>
+      </div>
+      <AppStoreButton campaign="site-footer-cta" lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    padding: 48px 0 40px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    /* Au-dessus des halos, sinon ils délavent le texte. */
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 40px;
+    min-height: min(760px, calc(100vh - 64px));
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7.4vw, 92px);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    margin-bottom: 24px;
+  }
+  .hero .lead {
+    max-width: 30ch;
+    font-size: 20px;
+  }
+  .hero .lead :global(b) {
+    color: var(--ink);
+  }
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 34px;
+  }
+  .hero-note {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .modes {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 34px 0 0;
+    flex-wrap: wrap;
+  }
+  .modes li {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dim);
+  }
+  .hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 20px 0;
+  }
+  .hero-visual :global(.phone) {
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  .captions {
+    position: absolute;
+    left: max(0px, calc(50% - 300px));
+    bottom: 16%;
+    width: 272px;
+    height: 104px;
+  }
+  .caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    box-shadow: var(--shadow-lg);
+    border-radius: 18px;
+  }
+  .caption.on {
+    opacity: 1;
+    transform: none;
+  }
+  .caption small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .caption strong {
+    display: block;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .caption em {
+    display: block;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 6px;
+  }
+  .dot.red,
+  .caption strong.red {
+    background: var(--red);
+  }
+  .caption strong.red {
+    background: none;
+    color: var(--red-ink);
+  }
+  .dot.green {
+    background: var(--green-ink);
+  }
+  .caption strong.green {
+    color: var(--green-ink);
+  }
+  .dot.amber {
+    background: var(--amber);
+  }
+  .caption strong.amber {
+    color: var(--amber-ink);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .b1 {
+    width: 520px;
+    height: 520px;
+    right: -120px;
+    top: -60px;
+    background: radial-gradient(circle, #b8f5dc, transparent 70%);
+  }
+  .b2 {
+    width: 440px;
+    height: 440px;
+    right: 22%;
+    bottom: -160px;
+    background: radial-gradient(circle, #ddd7ff, transparent 70%);
+  }
+  .b3 {
+    width: 300px;
+    height: 300px;
+    left: -120px;
+    top: 30%;
+    background: radial-gradient(circle, #ffdce3, transparent 70%);
+    opacity: 0.4;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      text-align: center;
+    }
+    .hero {
+      padding-top: 28px;
+    }
+    .hero .lead {
+      margin-inline: auto;
+      font-size: 17px;
+    }
+    .hero-cta {
+      margin-top: 24px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modes {
+      margin-top: 20px;
+    }
+    .modes li {
+      font-size: 13px;
+      padding: 5px 12px;
+    }
+    .hero-cta,
+    .modes {
+      justify-content: center;
+    }
+    .captions {
+      left: 50%;
+      translate: -50% 0;
+      bottom: -6px;
+    }
+    .hero-visual {
+      padding-bottom: 70px;
+    }
+  }
+
+  /* WHY */
+  .why {
+    padding: 110px 0 40px;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+  .why :global(.amber-ink) {
+    color: var(--amber-ink);
+  }
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .tile {
+    padding: 28px;
+  }
+  .tile h3 {
+    font-size: 24px;
+    margin: 18px 0 8px;
+  }
+  .tile p {
+    color: var(--soft);
+    font-size: 16px;
+  }
+  @media (max-width: 860px) {
+    .why-grid,
+    .trio {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* FEATURES */
+  .feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+    padding: 90px 0 0;
+  }
+  .feature.flip .feature-visual {
+    order: 2;
+  }
+  .feature-visual {
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .feature-visual::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(47, 224, 162, 0.22), transparent 68%);
+    z-index: -1;
+  }
+  .flip .feature-visual::before {
+    background: radial-gradient(circle, rgba(201, 194, 255, 0.4), transparent 68%);
+  }
+  .feature-copy .h2 {
+    margin-bottom: 20px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .text-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-weight: 700;
+    color: var(--mint-ink);
+    text-decoration: none;
+  }
+  .text-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 860px) {
+    .feature {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 80px;
+    }
+    .feature.flip .feature-visual {
+      order: 0;
+    }
+  }
+
+  /* QUESTIONS */
+  .questions {
+    padding-top: 130px;
+  }
+  .q-head {
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+  .q-head .h2 {
+    margin-bottom: 14px;
+  }
+
+  /* CTA */
+  .cta-card {
+    margin-top: 120px;
+    border-radius: 32px;
+    padding: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg, #d8d2ff 0%, #c4f1e2 55%, #9be9c9 100%);
+    box-shadow: var(--shadow);
+  }
+  .cta-card h2 {
+    font-size: clamp(34px, 4.6vw, 56px);
+  }
+  .cta-card p {
+    font-size: 20px;
+    color: var(--dim);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  @media (max-width: 600px) {
+    .cta-card {
+      padding: 36px 28px;
+    }
+  }
+</style>
