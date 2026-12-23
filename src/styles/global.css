@@ -474,3 +474,5 @@ main > :first-child.reveal {
   transform: none;
   transition: none;
 }
+.as-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.as-link:hover { color: var(--ink); }

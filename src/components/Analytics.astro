@@ -1,0 +1,68 @@
+---
+/** Google Analytics 4. Rien ne se charge sans l'accord du visiteur en Europe ; ailleurs, il démarre
+ *  tout de suite, sauf signal « Global Privacy Control ». Le lien « Cookies » du pied de page rouvre le choix. */
+import { GA_ID, LEGAL, type Lang } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const T = {
+  fr: { text: 'Un cookie pour compter les visites et savoir d’où elles viennent ? Rien pour la publicité.', more: 'En savoir plus', no: 'Refuser', yes: 'Accepter' },
+  en: { text: 'One cookie to count visits and see where they come from? Nothing for ads.', more: 'Learn more', no: 'Decline', yes: 'Accept' },
+}[lang];
+const enabled = /^G-[A-Z0-9]+$/.test(GA_ID);
+---
+
+{enabled && (
+  <>
+    <div class="ck" id="ck" role="region" aria-label="Cookies" hidden>
+      <p>{T.text}{' '}<a href={LEGAL[lang].privacy}>{T.more}</a></p>
+      <div><button type="button" data-ck="no">{T.no}</button><button type="button" data-ck="yes">{T.yes}</button></div>
+    </div>
+    <script is:inline define:vars={{ id: GA_ID }}>
+      (function () {
+        var K = 'belli-cookies', box = document.getElementById('ck'), on = false, v = null;
+        try { v = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+        if (v && Date.now() - v.t > 15552e6) v = null; // redemandé après 6 mois
+        var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        var ask = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/Nicosia|America\/(Martinique|Guadeloupe|Cayenne|St_Barthelemy|Marigot|Miquelon)|Indian\/(Reunion|Mayotte)|UTC|Etc\/)/.test(tz);
+        function start() {
+          if (on) return; on = true;
+          var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+          gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+          gtag('js', new Date()); gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        }
+        function save(a) {
+          try { localStorage.setItem(K, JSON.stringify({ a: a, t: Date.now() })); } catch (e) {}
+          box.hidden = true;
+          if (a) return start();
+          if (on) {
+            document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (n.indexOf('_ga') === 0) ['', location.hostname, '.' + location.hostname].forEach(function (d) { document.cookie = n + '=;max-age=0;path=/' + (d ? ';domain=' + d : ''); }); });
+            location.reload();
+          }
+        }
+        box.addEventListener('click', function (e) { var a = e.target.dataset && e.target.dataset.ck; if (a) save(a === 'yes'); });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest('[data-cookies]')) { box.hidden = false; return; }
+          if (!on) return;
+          var a = e.target.closest('a[href]'); if (!a) return;
+          if (a.dataset.appstore) gtag('event', 'app_store_click', { placement: a.dataset.appstore, transport_type: 'beacon' });
+          else if (a.href.indexOf('producthunt.com') > -1) gtag('event', 'product_hunt_click', { transport_type: 'beacon' });
+        }, true);
+        document.addEventListener('belli:film', function () { if (on) gtag('event', 'film_play'); });
+        if (v) { if (v.a) start(); }
+        else if (navigator.globalPrivacyControl) {}
+        else if (ask) box.hidden = false;
+        else start();
+      })();
+    </script>
+  </>
+)}
+<style>
+  .ck { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 620px; margin-inline: auto; padding: 14px 16px 14px 20px; background: #fff; border-radius: 22px; box-shadow: 0 2px 6px rgba(20,19,27,.06), 0 24px 60px rgba(20,19,27,.24); display: flex; align-items: center; gap: 18px; font-size: 14px; line-height: 1.45; color: var(--dim); }
+  .ck[hidden] { display: none; }
+  .ck a { white-space: nowrap; }
+  .ck div { display: flex; gap: 8px; flex: none; }
+  .ck button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #ecebf2; color: var(--ink); cursor: pointer; }
+  .ck button:hover { background: #e0dee9; }
+  @media (max-width: 600px) { .ck { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; } .ck button { flex: 1; } }
+</style>
