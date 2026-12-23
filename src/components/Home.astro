@@ -17,6 +17,7 @@ const aliments = lang === 'fr' ? await getCollection('aliments') : [];
 
 const T = {
   fr: {
+    menu: [['Le film', '#film'], ['Mon histoire', '#story'], ['Aliments', '#questions'], ['Bon à savoir', '#faq']] as [string, string][],
     pill: 'Si Yuka et Whoop avaient un bébé, pour ton ventre',
     filmTitle: 'Ce n’est pas une autre planète.', filmText: 'C’est un intestin en bonne santé. Voici ce qu’une bouchée de gluten peut lui faire.', filmPlay: 'Voir le film (28 s)',
     hideTitle: 'Elle te dit où ça se cache.', hideText: 'Belli ne s’arrête pas à « contient du gluten ». Elle te montre l’ingrédient en cause.', gluten: ['Gluten', 'dans le pain'], lactose: ['Lactose', 'dans le fromage'], hideLabel: 'Résultat de Belli pour un cheeseburger : gluten et lactose détectés',
@@ -34,7 +35,7 @@ const T = {
     currency: 'EUR',
     h1: 'Vérifie avant la&nbsp;bouchée.',
     heroLead: "Une photo de ton plat, et Belli te montre le gluten et le lactose probables. Puis regarde où va ton repas.",
-    qr: ['Tu es sur ordinateur ?', 'Scanne avec ton iPhone.'], ph: ['Belli est sur', 'Voir Belli sur Product Hunt'],
+    qr: 'Ou scanne avec ton iPhone', ph: ['Belli est sur', 'Voir Belli sur Product Hunt'],
     modesLabel: 'Ce que Belli sait lire',
     modes: ['Plat', 'Code-barres', 'Étiquette', 'Menu'],
     video: { src: '/lancement/app-fr.mp4', poster: '/lancement/app-fr.jpg' },
@@ -50,6 +51,7 @@ const T = {
     ctaText: 'Prochain repas, prends la photo avant la bouchée.',
   },
   en: {
+    menu: [['The film', '#film'], ['What it does', '#features'], ['My story', '#story'], ['Good to know', '#faq']] as [string, string][],
     pill: 'If Yuka and Whoop had a baby, for your gut',
     filmTitle: 'This isn’t another planet.', filmText: 'It’s a healthy gut. Here is what one bite of gluten can do to it.', filmPlay: 'Watch the film (36 s)',
     hideTitle: 'It tells you where it hides.', hideText: 'Belli doesn’t stop at “contains gluten”. It names the ingredient behind it.', gluten: ['Gluten', 'in the bun'], lactose: ['Lactose', 'in the cheese'], hideLabel: 'Belli’s result for a cheeseburger: gluten and lactose detected',
@@ -67,7 +69,7 @@ const T = {
     currency: 'USD',
     h1: 'Check before the&nbsp;bite.',
     heroLead: 'One photo of your plate shows likely gluten and lactose. Then watch where your meal goes.',
-    qr: ['On a computer?', 'Scan with your iPhone.'], ph: ['We’re live on', 'See Belli on Product Hunt'],
+    qr: 'Or scan with your iPhone', ph: ['We’re live on', 'See Belli on Product Hunt'],
     modesLabel: 'What Belli can read',
     modes: ['Dish', 'Barcode', 'Label', 'Menu'],
     video: { src: '/lancement/app-en.mp4', poster: '/lancement/app-en.jpg' },
@@ -105,7 +107,7 @@ const ld = [
 ];
 ---
 
-<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/fr/', en: '/' }} canonicalPath={lang === 'fr' ? '/fr/' : '/'} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+<Base title={t.title} description={t.desc} jsonLd={ld} lang={lang} alternates={{ fr: '/fr/', en: '/' }} canonicalPath={lang === 'fr' ? '/fr/' : '/'} menu={t.menu} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
   <!-- HERO : le décor de la fiche Product Hunt -->
   <section class="hero">
     <video class="land" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true">
@@ -126,7 +128,6 @@ const ld = [
           {t.modes.map((m) => <li>{m}</li>)}
         </ul>
         <div class="extras">
-          <div class="qr"><img src="/lancement/qr.svg" alt="" width="84" height="84" /><p><b>{t.qr[0]}</b>{t.qr[1]}</p></div>
           <a class="ph-badge" href={PRODUCT_HUNT_URL} aria-label={t.ph[1]}><i aria-hidden="true">P</i><span><small>{t.ph[0]}</small>Product Hunt</span></a>
         </div>
       </div>
@@ -147,7 +148,7 @@ const ld = [
   </section>
 
   <!-- OÙ ÇA SE CACHE -->
-  <section class="feature wrap">
+  <section class="feature wrap" id="features">
     <div class="feature-copy">
       <h2 class="h2 reveal">{t.hideTitle}</h2>
       <p class="lead reveal" style="--d:1">{t.hideText}</p>
@@ -181,7 +182,7 @@ const ld = [
   </section>
 
   <!-- MON HISTOIRE : curseur avant / après -->
-  <section class="story wrap">
+  <section class="story wrap" id="story">
     <div class="split reveal" data-split>
       <img src="/lancement/mien.webp" alt="" loading="lazy" width="1920" height="1080" />
       <img class="top" src="/lancement/sain.webp" alt="" loading="lazy" width="1920" height="1080" />
@@ -234,7 +235,7 @@ const ld = [
     </div>
   </section>
 
-  <section class="faq wrap">
+  <section class="faq wrap" id="faq">
     <h2 class="h2 reveal">{t.faqTitle}</h2>
     <div>
       {t.faq.map(([a, b]) => <details><summary>{a}</summary><p>{b}</p></details>)}
@@ -262,11 +263,16 @@ const ld = [
   <!-- CTA -->
   <section class="wrap">
     <div class="cta-card reveal">
+      <video class="land" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true">
+        <source src="/lancement/paysage-m.mp4" type="video/mp4" media="(max-width: 600px)" />
+        <source src="/lancement/paysage.mp4" type="video/mp4" />
+      </video>
+      <div class="cta-veil" aria-hidden="true"></div>
       <div>
         <h2 set:html={t.ctaTitle} />
         <p>{t.ctaText}</p>
       </div>
-      <AppStoreButton campaign="site-footer-cta" lang={lang} />
+      <div class="get"><AppStoreButton campaign="site-footer-cta" lang={lang} /><p class="qr"><img src="/lancement/qr.svg" alt="" width="76" height="76" loading="lazy" />{t.qr}</p></div>
     </div>
   </section>
 </Base>
@@ -278,7 +284,7 @@ const ld = [
   if (film && play) {
     const go = () => { play.hidden = true; film.controls = true; film.play(); document.dispatchEvent(new Event('belli:film')); };
     play.addEventListener('click', go);
-    document.querySelector('a[href="#film"]')?.addEventListener('click', go);
+    document.querySelectorAll('a[href="#film"]').forEach((a) => a.addEventListener('click', go));
     film.addEventListener('ended', () => { film.controls = false; film.load(); play.hidden = false; });
   }
   // Curseur « intestin sain / le mien » : il part tout seul une fois pour montrer qu'il se glisse.
@@ -309,7 +315,7 @@ const ld = [
   .hero { overflow: hidden; background: #b97872; color: #fff; }
   .land { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.78), rgba(64, 20, 30, 0.5) 45%, rgba(64, 20, 30, 0.08) 75%); }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: 56px 0; min-height: min(820px, calc(100vh - 64px)); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: 112px 0 56px; min-height: min(860px, 100vh); }
   .hero-pill { display: inline-block; text-wrap: balance; margin-bottom: 22px; padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; line-height: 1.35; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .hero h1 { font-size: clamp(50px, 7.2vw, 92px); letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 22px; text-shadow: 0 4px 34px rgba(58, 20, 32, 0.5); }
   .hero .lead { max-width: 34ch; text-wrap: balance; font-size: 21px; font-weight: 600; color: #fff; text-shadow: 0 1px 14px rgba(58, 20, 32, 0.55); }
@@ -318,11 +324,9 @@ const ld = [
   .glass { min-height: 58px; color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.36); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .glass:hover { background: rgba(255, 255, 255, 0.28); }
   .modes { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 28px 0 0; font-size: 15px; font-weight: 700; text-shadow: 0 1px 12px rgba(58, 20, 32, 0.6); }
-  .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
-  .qr { display: flex; align-items: center; gap: 14px; padding: 8px 20px 8px 8px; border-radius: 20px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .qr img { border-radius: 13px; display: block; }
-  .qr p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: #fff; }
-  .qr b { display: block; font-weight: 800; }
+  .extras { display: flex; margin-top: 28px; }
+  .cta-card .qr { display: flex; align-items: center; gap: 12px; margin: 0; max-width: 210px; font-size: 15px; line-height: 1.35; }
+  .qr img { border-radius: 12px; flex: none; }
   .ph-badge { display: none; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; border-radius: 18px; background: #fff; color: #d9411e; text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; text-align: left; transition: transform 0.25s var(--ease); }
   .ph-badge:hover { transform: translateY(-2px); }
   :global(html.ph-live) .ph-badge { display: inline-flex; }
@@ -390,7 +394,10 @@ const ld = [
   .faq details[open] summary::after { content: '–'; }
   .faq details p { color: var(--dim); padding: 0 44px 22px 0; }
 
-  .cta-card { margin-top: 140px; border-radius: 32px; padding: 72px 56px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; color: #fff; background: linear-gradient(90deg, rgba(64, 20, 30, 0.8), rgba(64, 20, 30, 0.3)), url(/lancement/sain.webp) center 70% / cover; box-shadow: var(--shadow-lg); }
+  .cta-card { margin-top: 140px; border-radius: 32px; padding: 72px 56px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; color: #fff; position: relative; overflow: hidden; isolation: isolate; min-height: 380px; background: #b97872; box-shadow: var(--shadow-lg); }
+  .cta-card > div { position: relative; }
+  .get { display: grid; justify-items: center; gap: 18px; }
+  .cta-card > .cta-veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.72), rgba(64, 20, 30, 0.34) 55%, rgba(64, 20, 30, 0.06)); }
   .cta-card h2 { font-size: clamp(36px, 5vw, 62px); }
   .cta-card p { font-size: 20px; margin-top: 10px; font-weight: 600; }
   .cta-card :global(.appstore) { background: #fff; color: var(--ink); }
@@ -410,13 +417,14 @@ const ld = [
 
   @media (max-width: 860px) {
     .veil { background: linear-gradient(180deg, rgba(64, 20, 30, 0.72), rgba(64, 20, 30, 0.5) 55%, rgba(64, 20, 30, 0.1)); }
-    .hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 30px 0 48px; min-height: 0; text-align: center; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 100px 0 48px; min-height: 0; text-align: center; }
     .hero-pill { font-size: 13px; padding: 7px 12px; letter-spacing: -0.02em; margin-bottom: 16px; }
     .hero h1 { margin-bottom: 16px; }
     .hero .lead { margin-inline: auto; font-size: 18px; }
     .hero-cta, .modes, .extras { justify-content: center; }
     .extras { margin-top: 18px; }
-    .qr { display: none; }
+    .cta-card .qr { display: none; }
+    .get { justify-items: start; }
     .hero-cta { margin-top: 24px; }
     .modes { margin-top: 20px; gap: 4px 16px; font-size: 14px; }
     .film, .feature, .three, .story, .faq { padding-top: 88px; }
@@ -437,5 +445,5 @@ const ld = [
     .faq summary { font-size: 18px; }
     .cta-card { margin-top: 96px; padding: 44px 28px; }
   }
-  @media (prefers-reduced-motion: reduce) { .land { display: none; } .hero { background: #b97872 url(/lancement/sain.webp) center / cover; } }
+  @media (prefers-reduced-motion: reduce) { .hero .land { display: none; } .hero { background: #b97872 url(/lancement/sain.webp) center / cover; } }
 </style>
