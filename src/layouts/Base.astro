@@ -2,7 +2,9 @@
 import '../styles/global.css';
 import '../styles/screens.css';
 import AppStoreButton from '../components/AppStoreButton.astro';
-import { APP_ID, CONTACT, LEGAL, type Lang } from '../config';
+import ProductHuntBar from '../components/ProductHuntBar.astro';
+import Analytics from '../components/Analytics.astro';
+import { APP_ID, GA_ID, CONTACT, LEGAL, type Lang } from '../config';
 
 interface Props {
   title: string;
@@ -72,6 +74,7 @@ const year = new Date().getFullYear();
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
   <body>
+    <ProductHuntBar lang={lang} />
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
@@ -127,11 +130,13 @@ const year = new Date().getFullYear();
             <li><a href={CONTACT}>{T.contact}</a></li>
             <li><a href={LEGAL[lang].privacy}>{T.privacy}</a></li>
             <li><a href={LEGAL[lang].terms}>{T.terms}</a></li>
+            {GA_ID && <li><button type="button" class="as-link" data-cookies>Cookies</button></li>}
             <li>© {year} Bliss Coach</li>
           </ul>
         </div>
       </div>
     </footer>
+    <Analytics lang={lang} />
 
     <script>
       // Apparition au défilement + bordure du header.

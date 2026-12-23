@@ -15,3 +15,7 @@ export const VERDICT_STYLE = {
   peu: { tone: 'amber', icon: '~' },
   sans: { tone: 'green', icon: '✓' },
 } as const;
+
+export const PRODUCT_HUNT_URL = 'https://www.producthunt.com/products/belli-2?launch=belli-2';
+/** Identifiant de mesure Google Analytics 4 (public par nature). Vide = aucune mesure, aucun bandeau. */
+export const GA_ID: string = 'G-7Z5E395NVQ';
