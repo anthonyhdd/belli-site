@@ -2,21 +2,44 @@
 import '../styles/global.css';
 import '../styles/screens.css';
 import AppStoreButton from '../components/AppStoreButton.astro';
-import { APP_ID, LEGAL } from '../config';
+import { APP_ID, CONTACT, LEGAL, type Lang } from '../config';
 
 interface Props {
   title: string;
   description: string;
   jsonLd?: object[];
   ogImage?: string;
+  lang?: Lang;
+  /** La même page dans l'autre langue, quand elle existe. */
+  alternates?: { fr: string; en: string };
 }
-const { title, description, jsonLd = [], ogImage = '/og.png' } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates } = Astro.props;
+const T = {
+  fr: {
+    disclaimer:
+      "Belli estime à partir d'une photo. Ce n'est pas un avis médical : en cas de maladie cœliaque ou d'allergie, vérifie toujours l'étiquette et demande en cuisine.",
+    contact: 'Nous contacter',
+    privacy: 'Confidentialité',
+    terms: "Conditions d'utilisation",
+    langTitle: 'Langue',
+  },
+  en: {
+    disclaimer:
+      'Belli estimates from a photo. This is not medical advice: if you have coeliac disease or an allergy, always check the label and ask the kitchen.',
+    contact: 'Contact us',
+    privacy: 'Privacy',
+    terms: 'Terms of Use',
+    langTitle: 'Language',
+  },
+}[lang];
+const home = lang === 'fr' ? '/' : '/en/';
+const other = alternates ?? { fr: '/', en: '/en/' };
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js')</script>
@@ -24,12 +47,21 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="fr" href={new URL(alternates.fr, Astro.site)} />
+          <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+        </>
+      )
+    }
     <meta name="theme-color" content="#F4F3F8" />
     <meta name="apple-itunes-app" content={`app-id=${APP_ID}`} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta property="og:site_name" content="Belli" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -42,11 +74,18 @@ const year = new Date().getFullYear();
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
+        <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
         <nav class="nav">
-          <a class="hide-sm" href="/gluten/">Gluten</a>
-          <a class="hide-sm" href="/lactose/">Lactose</a>
-          <AppStoreButton small campaign="site-header" />
+          {
+            lang === 'fr' && (
+              <>
+                <a class="hide-sm" href="/gluten/">Gluten</a>
+                <a class="hide-sm" href="/lactose/">Lactose</a>
+              </>
+            )
+          }
+          <a href={lang === 'fr' ? other.en : other.fr} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'English' : 'Français'}>{lang === 'fr' ? 'EN' : 'FR'}</a>
+          <AppStoreButton small campaign="site-header" lang={lang} />
         </nav>
       </div>
     </header>
@@ -56,25 +95,38 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap">
         <div>
-          <a class="brand" href="/"><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
+          <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
           <p class="disclaimer">
-            Belli estime à partir d'une photo. Ce n'est pas un avis médical : en cas de maladie cœliaque ou d'allergie,
-            vérifie toujours l'étiquette et demande en cuisine.
+            {T.disclaimer}
           </p>
         </div>
         <div>
-          <h4>Questions</h4>
-          <ul>
-            <li><a href="/gluten/">Contient du gluten ?</a></li>
-            <li><a href="/lactose/">Contient du lactose ?</a></li>
-          </ul>
+          {
+            lang === 'fr' ? (
+              <>
+                <h4>Questions</h4>
+                <ul>
+                  <li><a href="/gluten/">Contient du gluten ?</a></li>
+                  <li><a href="/lactose/">Contient du lactose ?</a></li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <h4>{T.langTitle}</h4>
+                <ul>
+                  <li><a href={other.en}>English</a></li>
+                  <li><a href={other.fr} hreflang="fr" lang="fr">Français</a></li>
+                </ul>
+              </>
+            )
+          }
         </div>
         <div>
           <h4>Belli</h4>
           <ul>
-            <li><a href={LEGAL.contact}>Nous contacter</a></li>
-            <li><a href={LEGAL.privacy}>Confidentialité</a></li>
-            <li><a href={LEGAL.terms}>Conditions d'utilisation</a></li>
+            <li><a href={CONTACT}>{T.contact}</a></li>
+            <li><a href={LEGAL[lang].privacy}>{T.privacy}</a></li>
+            <li><a href={LEGAL[lang].terms}>{T.terms}</a></li>
             <li>© {year} Bliss Coach</li>
           </ul>
         </div>

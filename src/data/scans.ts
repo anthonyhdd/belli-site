@@ -1,7 +1,7 @@
 import type { Scan } from '../components/screens/ScanScreen.astro';
 
 /** Textes recopiés des captures de l'app du 17/12 (mode clair). */
-export const SCANS: Record<string, Scan> = {
+const FR: Record<string, Scan> = {
   nems: {
     photo: '/ui/photo-nems.webp',
     tone: 'red',
@@ -48,3 +48,36 @@ export const SCANS: Record<string, Scan> = {
     note: 'Contient du lactose dans la crème et le beurre',
   },
 };
+
+/** Les mêmes plats pour la page anglaise, avec les textes de l'app en anglais. */
+const EN: Record<string, Scan> = {
+  nems: {
+    ...FR.nems,
+    title: 'Contains gluten',
+    sub: 'Best avoided for you',
+    dish: 'Fried vegetable spring rolls',
+    chips: [{ name: 'fried wrapper', a: 'gluten' }],
+    note: 'The fried wrapper probably contains gluten.',
+  },
+  tapioca: {
+    ...FR.tapioca,
+    title: 'Nothing detected',
+    sub: 'No gluten found',
+    dish: 'Coconut milk tapioca',
+    note: 'Ask if it is coconut milk or cow’s milk',
+  },
+  gratin: {
+    ...FR.gratin,
+    title: 'Contains lactose',
+    sub: 'Best avoided for you',
+    dish: 'Potato gratin',
+    chips: [
+      { name: 'milk', a: 'lactose' },
+      { name: 'cream', a: 'lactose' },
+      { name: 'butter', a: 'lactose' },
+    ],
+    note: 'Contains lactose in the cream and the butter',
+  },
+};
+
+export const SCANS = { fr: FR, en: EN };

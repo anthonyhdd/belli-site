@@ -1,21 +1,21 @@
 ---
 /** « Ton ventre », d'après la capture du 17/12 : la semaine se remplit jour par jour, puis le journal parle. */
-const days = [
-  { d: 'V', c: '' },
-  { d: 'S', c: 'amber' },
-  { d: 'D', c: 'red' },
-  { d: 'L', c: '' },
-  { d: 'M', c: 'red' },
-  { d: 'M', c: 'red' },
-  { d: 'J', c: 'today' },
-];
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const T = {
+  fr: { letters: 'VSDLMMJ', title: 'Ton ventre', week: 'Ta semaine', calm: '0 jour calme sur 4 notés', kicker: 'Ce que montre ton journal', link: 'Avec du gluten, ton ventre n’allait pas 3 fois sur 4', linkSub: 'Sans : 1 fois sur 3. Un lien possible, pas un diagnostic.', open: 'Ouvrir mon journal', quiz: "Qu'est-ce qui dérange ton ventre ?", quizSub: 'Réponds à 8 questions pour voir à quel profil tes symptômes ressemblent', tabs: ['Accueil', 'Chat', 'Ton ventre', 'Aliments'] },
+  en: { letters: 'FSSMTWT', title: 'Your belly', week: 'Your week', calm: '0 calm days out of 4 noted', kicker: 'What your diary shows', link: 'With gluten, your belly was off 3 times out of 4', linkSub: 'Without: 1 time out of 3. A possible link, not a diagnosis.', open: 'Open my diary', quiz: 'What upsets your belly?', quizSub: 'Answer 8 questions to see which profile your symptoms look like', tabs: ['Home', 'Chat', 'Your belly', 'Foods'] },
+}[lang];
+const days = ['', 'amber', 'red', '', 'red', 'red', 'today'].map((c, i) => ({ d: T.letters[i], c }));
 ---
 
 <div class="scr belly">
-  <h3 class="belly-title">Ton ventre</h3>
+  <h3 class="belly-title">{T.title}</h3>
   <div class="card week" data-at="0">
-    <small>Ta semaine</small>
-    <b>0 jour calme sur 4 notés</b>
+    <small>{T.week}</small>
+    <b>{T.calm}</b>
     <div class="days">
       {
         days.map((x, i) => (
@@ -28,21 +28,21 @@ const days = [
     </div>
   </div>
   <div class="card insight" data-at="2300">
-    <div class="ins-head"><img src="/ui/journal.png" alt="" width="28" height="28" /><small>Ce que montre ton journal</small></div>
-    <b>Avec du gluten, ton ventre n’allait pas 3 fois sur 4</b>
-    <p>Sans : 1 fois sur 3. Un lien possible, pas un diagnostic.</p>
-    <span class="dark-btn">Ouvrir mon journal</span>
+    <div class="ins-head"><img src="/ui/journal.png" alt="" width="28" height="28" /><small>{T.kicker}</small></div>
+    <b>{T.link}</b>
+    <p>{T.linkSub}</p>
+    <span class="dark-btn">{T.open}</span>
   </div>
   <div class="card quiz" data-at="2900">
-    <b>Qu'est-ce qui dérange ton ventre ?</b>
-    <p>Réponds à 8 questions pour voir à quel profil tes symptômes ressemblent</p>
+    <b>{T.quiz}</b>
+    <p>{T.quizSub}</p>
   </div>
   <div class="tabbar">
     <div class="tabs">
-      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5 3 10.6V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.4L12 3.5Z"></path></svg>Accueil</span>
-      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7.4 3 11.6c0 2.3 1.2 4.3 3.1 5.7L5.5 21l4.2-2.2c.7.1 1.5.2 2.3.2 5 0 9-3.4 9-7.5S17 4 12 4Z"></path></svg>Chat</span>
-      <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.7-.1-1.4-.2-2-.6 1.7-2.2 3-4.1 3a4.5 4.5 0 0 1-2.2-8.4C13.8 3.6 12.9 3 12 3Z"></path></svg>Ton ventre</span>
-      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v8a2 2 0 0 0 1.5 1.9V22h2V11.9A2 2 0 0 0 12 10V2h-1.5v6h-1V2h-1v6h-1V2H7Zm9 0c-1.7 0-3 2.2-3 5v6h2v9h2V2h-1Z"></path></svg>Aliments</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5 3 10.6V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.4L12 3.5Z"></path></svg>{T.tabs[0]}</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7.4 3 11.6c0 2.3 1.2 4.3 3.1 5.7L5.5 21l4.2-2.2c.7.1 1.5.2 2.3.2 5 0 9-3.4 9-7.5S17 4 12 4Z"></path></svg>{T.tabs[1]}</span>
+      <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.7-.1-1.4-.2-2-.6 1.7-2.2 3-4.1 3a4.5 4.5 0 0 1-2.2-8.4C13.8 3.6 12.9 3 12 3Z"></path></svg>{T.tabs[2]}</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v8a2 2 0 0 0 1.5 1.9V22h2V11.9A2 2 0 0 0 12 10V2h-1.5v6h-1V2h-1v6h-1V2H7Zm9 0c-1.7 0-3 2.2-3 5v6h2v9h2V2h-1Z"></path></svg>{T.tabs[3]}</span>
     </div>
     <span class="tab-cam"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4.5h6l1.5 2H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8A1.5 1.5 0 0 1 4 6.5h3.5L9 4.5Zm3 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"></path></svg></span>
   </div>

@@ -3,29 +3,49 @@
  * Le chat de Belli, d'après la capture du 17/12 : la question sur la sauce soja et la vraie réponse de l'app.
  * La réponse s'écrit mot par mot (chaque mot a son --i, la transition fait le reste).
  */
-const question = 'La sauce soja contient-elle du gluten ?';
-const lead = 'Ça dépend de la sauce soja.';
-const reply =
-  "La sauce soja classique contient souvent du blé, donc du gluten. Par contre, la sauce tamari est généralement sans gluten, mais il faut toujours vérifier. Prends la bouteille en photo avec Belli pour en avoir le cœur net.";
+interface Props {
+  lang?: 'fr' | 'en';
+}
+const { lang = 'fr' } = Astro.props;
+const T = {
+  fr: {
+    question: 'La sauce soja contient-elle du gluten ?',
+    lead: 'Ça dépend de la sauce soja.',
+    reply:
+      'La sauce soja classique contient souvent du blé, donc du gluten. Par contre, la sauce tamari est généralement sans gluten, mais il faut toujours vérifier. Prends la bouteille en photo avec Belli pour en avoir le cœur net.',
+    sugg: ['Comment reconnaître une sauce tamari ?', "Quels mots chercher sur l'étiquette ?", 'Que faire si je mange un peu de gluten par erreur ?'],
+    knows: 'Connaît tes 13 scans',
+    disc: 'Belli donne des conseils généraux et ne remplace pas un médecin.',
+    today: "Aujourd'hui",
+    ask: 'Demande à Belli',
+  },
+  en: {
+    question: 'Does soy sauce contain gluten?',
+    lead: 'It depends on the soy sauce.',
+    reply:
+      'Regular soy sauce is often made with wheat, so it contains gluten. Tamari is usually gluten-free, but always check. Snap the bottle with Belli to find out.',
+    sugg: ['How do I recognise tamari?', 'Which words should I look for on the label?', 'What if I eat a little gluten by mistake?'],
+    knows: 'Knows your 13 scans',
+    disc: 'Belli gives general advice and does not replace a doctor.',
+    today: 'Today',
+    ask: 'Ask Belli anything',
+  },
+}[lang];
+const { question, lead, reply, sugg } = T;
 const words = [...lead.split(' ').map((w) => ({ w, b: true })), ...reply.split(' ').map((w) => ({ w, b: false }))];
 const tReply = 2300;
 const step = 38;
 const tSugg = tReply + words.length * step + 250;
-const sugg = [
-  'Comment reconnaître une sauce tamari ?',
-  "Quels mots chercher sur l'étiquette ?",
-  'Que faire si je mange un peu de gluten par erreur ?',
-];
 ---
 
 <div class="scr chat">
   <div class="chat-head">
     <img src="/ui/avatar.png" alt="" width="40" height="40" />
-    <div><b>Belli</b><small>Connaît tes 13 scans</small></div>
+    <div><b>Belli</b><small>{T.knows}</small></div>
     <span class="nbtn">+</span><span class="nbtn">×</span>
   </div>
-  <p class="chat-disc">Belli donne des conseils généraux et ne remplace pas un médecin.</p>
-  <div class="chat-day" data-at="0">Aujourd'hui</div>
+  <p class="chat-disc">{T.disc}</p>
+  <div class="chat-day" data-at="0">{T.today}</div>
   <div class="bubble-me" data-at="350">{question}</div>
   <div class="bot-wrap">
     <div class="typing" data-at="1000" data-out={tReply}><i></i><i></i><i></i></div>
@@ -62,7 +82,7 @@ const sugg = [
         ></path></svg
       ></span
     >
-    <span class="field">Demande à Belli</span>
+    <span class="field">{T.ask}</span>
     <span class="send">➤</span>
   </div>
 </div>

@@ -1,0 +1,73 @@
+---
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  lang="fr"
+  title="Politique de confidentialité"
+  description="Ce que Belli collecte, pourquoi, qui le traite, et comment le faire supprimer."
+  updated="Mise à jour le 23 décembre 2026"
+  alternates={{ fr: '/confidentialite/', en: '/privacy/' }}
+>
+  <p>Cette page explique comment Bliss Coach («&nbsp;nous&nbsp;») traite tes informations dans l'app iPhone Belli et sur ce site, scanbelli.com.</p>
+  <p>Belli aide les personnes qui évitent le gluten, le lactose ou les FODMAP&nbsp;: tu prends en photo un plat, un produit, une étiquette ou un menu, et l'app estime s'il en contient. Elle propose aussi un bilan des symptômes, un journal et un assistant pour tes questions sur l'alimentation.</p>
+
+  <h2>Ce qui reste sur ton téléphone</h2>
+  <p>L'historique de tes scans et leurs photos, ta liste sûre, ton journal avec les symptômes et les notes que tu y mets, et ta conversation avec l'assistant sont enregistrés sur ton téléphone. Nous n'en gardons pas de copie sur nos serveurs. Supprimer l'app les efface. Le nombre de scans gratuits utilisés est gardé dans le trousseau iOS et peut y rester après la suppression de l'app.</p>
+
+  <h2>Ce qui sort de ton téléphone, et pourquoi</h2>
+  <ul>
+    <li><b>Les photos que tu scannes.</b> La photo est envoyée pour être analysée et te donner un résultat. L'accès à l'appareil photo ou à tes photos n'est demandé que lorsque tu utilises cette fonction, et nous ne lisons jamais tes autres photos.</li>
+    <li><b>Les noms d'aliments et les codes-barres.</b> Un aliment cherché par son nom, un nom de produit ou un code-barres est envoyé pour retrouver le produit et ses ingrédients.</li>
+    <li><b>Tes messages à l'assistant.</b> Pour répondre selon ta situation, l'app envoie ton message avec ce que tu évites, une maladie que tu as déclarée, l'issue de ton bilan, tes derniers scans et tes dernières notes de journal.</li>
+    <li><b>Ton compte, si tu en crées un.</b> Ton adresse email, et ton nom si tu le donnes ou le partages avec «&nbsp;Se connecter avec Apple&nbsp;». Si tu choisis un mot de passe, il est enregistré sous forme chiffrée irréversible&nbsp;: nous ne pouvons pas le lire.</li>
+    <li><b>Les notifications, si tu les acceptes.</b> Un identifiant d'appareil, ta langue, ton fuseau horaire et ce que tu évites, pour que les messages te correspondent.</li>
+    <li><b>Tes messages au support.</b> Ce que tu nous écris et l'adresse email à laquelle te répondre.</li>
+    <li><b>La mesure d'utilisation.</b> Les écrans et fonctions utilisés, le modèle de ton téléphone et la version de l'app, et tes réponses aux questions d'accueil&nbsp;: ce que tu évites, si tu déclares une maladie cœliaque ou une intolérance, les symptômes choisis et leur fréquence. Le type de résultat de ton bilan est aussi enregistré. Cela nous montre ce qui marche dans l'app, et pour qui. Le contenu de tes photos, de ton journal et de tes messages n'en fait pas partie.</li>
+    <li><b>Les installations et les achats.</b> La publicité ou le lien qui t'a fait découvrir Belli, et l'existence d'un essai ou d'un achat. Nous ne voyons jamais ta carte bancaire.</li>
+    <li><b>Les rapports de plantage.</b> Des informations techniques sur un plantage, pour le corriger.</li>
+  </ul>
+
+  <h2>Informations liées à la santé</h2>
+  <p>Ce que tu évites, une maladie que tu déclares et les symptômes que tu choisis peuvent être des informations de santé. Nous les utilisons pour te donner tes résultats et améliorer Belli. Nous ne les vendons pas et ne les transmettons pas aux réseaux publicitaires.</p>
+
+  <h2>Identifiant publicitaire</h2>
+  <p>iOS te demande si tu autorises Belli à suivre ton activité. Si tu acceptes, l'identifiant publicitaire de ton téléphone sert à comprendre quelles publicités font découvrir Belli. Si tu refuses, il n'est pas utilisé et l'app marche exactement pareil. Tu peux changer d'avis dans Réglages iOS, Confidentialité et sécurité, Suivi.</p>
+
+  <h2>Qui traite tes données</h2>
+  <ul>
+    <li><b>OpenAI</b> (États-Unis) reçoit la photo scannée, le nom d'aliment tapé ou tes messages à l'assistant avec leur contexte, pour produire le résultat ou la réponse. Les demandes passent par notre serveur, et l'app n'y ajoute ni ton nom ni ton email. Selon les conditions de l'API d'OpenAI, ce contenu ne sert pas à entraîner ses modèles.</li>
+    <li><b>Open Food Facts</b> reçoit le code-barres ou le nom du produit, pour renvoyer la liste d'ingrédients.</li>
+    <li><b>Supabase</b> héberge les comptes, les identifiants de notification et les messages au support, et fait tourner le serveur qui relaie les demandes.</li>
+    <li><b>Slack</b> nous transmet les messages au support.</li>
+    <li><b>Expo</b> et <b>Apple</b> acheminent les notifications et les mises à jour de l'app.</li>
+    <li><b>Amplitude</b> (données hébergées dans l'Union européenne) fournit la mesure d'utilisation.</li>
+    <li><b>AppsFlyer</b> mesure les installations et les achats, et les confirme au réseau publicitaire qui a montré la publicité, comme Meta, TikTok ou Apple Ads.</li>
+    <li><b>RevenueCat</b> et <b>Apple</b> gèrent les achats et l'état de l'abonnement.</li>
+    <li><b>Sentry</b> reçoit les rapports de plantage.</li>
+  </ul>
+  <p>Nous ne vendons pas tes données personnelles. Certains de ces prestataires traitent des données hors de ton pays, notamment aux États-Unis.</p>
+
+  <h2>Combien de temps nous les gardons</h2>
+  <p>Les informations de ton compte sont gardées jusqu'à ce que tu le supprimes. Nous ne gardons pas tes photos ni tes messages à l'assistant une fois la réponse donnée&nbsp;; OpenAI peut conserver les demandes jusqu'à 30 jours pour détecter les abus. Les messages au support, les mesures et les rapports de plantage sont gardés tant qu'ils servent à te répondre, à améliorer Belli ou à corriger un bug.</p>
+
+  <h2>Tes choix</h2>
+  <ul>
+    <li>Supprimer ton compte et tout ce que l'app a enregistré, à tout moment, dans les Réglages de l'app.</li>
+    <li>Couper l'accès à l'appareil photo, aux photos, aux notifications ou au suivi dans les Réglages iOS.</li>
+    <li>Nous demander par email une copie de tes données, une correction, ou la suppression de ce que l'app n'efface pas elle-même, comme les mesures et les messages au support.</li>
+  </ul>
+  <p>Selon l'endroit où tu vis, et notamment avec le RGPD, tu peux aussi t'opposer à un traitement ou le faire limiter, retirer ton consentement, et déposer une réclamation auprès de l'autorité compétente, la CNIL en France.</p>
+
+  <h2>Ce site</h2>
+  <p>scanbelli.com ne pose aucun cookie et n'utilise aucun outil de mesure. Il est hébergé par GitHub Pages, qui peut enregistrer l'adresse IP des visiteurs pour des raisons de sécurité.</p>
+
+  <h2>Enfants</h2>
+  <p>Belli ne s'adresse pas aux enfants de moins de 13 ans, et nous ne collectons pas sciemment leurs données.</p>
+
+  <h2>Pas un service médical</h2>
+  <p>Belli donne des estimations. Ce n'est pas un dispositif médical et il ne pose pas de diagnostic. Voir les <a href="/conditions/">Conditions d'utilisation</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Bliss Coach, <a href="mailto:anthony@blisscoach.app?subject=Belli">anthony@blisscoach.app</a></p>
+</Legal>

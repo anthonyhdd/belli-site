@@ -18,8 +18,13 @@ export interface Scan {
 }
 interface Props {
   scan: Scan;
+  lang?: 'fr' | 'en';
 }
-const { scan: s } = Astro.props;
+const { scan: s, lang = 'fr' } = Astro.props;
+const T = {
+  fr: { nav: 'Résultat du scan', by: 'Vérifié par Belli', dish: 'Plat reconnu', where: 'Où ça se trouve', noted: 'Noté dans ton journal ✓', safe: '★ Ajouter à ma liste sûre', ate: 'Tu l’as mangé ? Ça s’est passé comment ?', ateSub: 'Belli s’en sert pour trouver ce qui te dérange', mood: ['Bien', 'Bof', 'Mal'] },
+  en: { nav: 'Scan result', by: 'Checked by Belli', dish: 'Dish recognised', where: 'Where it is', noted: 'Noted in your diary ✓', safe: '★ Save to my safe list', ate: 'Eaten it? How did it go?', ateSub: 'Belli uses it to find what upsets you', mood: ['Good', 'So-so', 'Bad'] },
+}[lang];
 const chips = s.chips ?? [];
 const tChips = 2350;
 const tNote = tChips + chips.length * 150 + 200;
@@ -33,7 +38,7 @@ const tNote = tChips + chips.length * 150 + 200;
         ><path d="m15 5-7 7 7 7"></path></svg
       ></span
     >
-    <b>Résultat du scan</b>
+    <b>{T.nav}</b>
     <span class="nbtn"
       ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
         ><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg
@@ -58,10 +63,10 @@ const tNote = tChips + chips.length * 150 + 200;
 
   <div class="v-title" data-at="1500">{s.title}</div>
   <div class="v-sub" data-at="1650">{s.sub}</div>
-  <div class="verified" data-at="1800"><img src="/app/icon.png" alt="" width="18" height="18" />Vérifié par Belli</div>
+  <div class="verified" data-at="1800"><img src="/app/icon.png" alt="" width="18" height="18" />{T.by}</div>
 
   <div class="card dish" data-at="2050">
-    <small>{s.dishLabel ?? 'Plat reconnu'}</small>
+    <small>{s.dishLabel ?? T.dish}</small>
     <b>{s.dish}</b>
   </div>
 
@@ -69,7 +74,7 @@ const tNote = tChips + chips.length * 150 + 200;
     chips.length > 0 && (
       <>
         <div class="where" data-at={tChips - 100}>
-          Où ça se trouve
+          {T.where}
         </div>
         <div class="chips">
           {chips.map((c, i) => (
@@ -96,42 +101,42 @@ const tNote = tChips + chips.length * 150 + 200;
     s.journal ? (
       <>
         <div class="card ate" data-at={tNote + 250}>
-          <b>Noté dans ton journal ✓</b>
+          <b>{T.noted}</b>
           <div class="mood">
             <span class="picked" data-at={tNote + 900}>
               <i class="d-green" />
-              Bien
+              {T.mood[0]}
             </span>
             <span>
               <i class="d-amber" />
-              Bof
+              {T.mood[1]}
             </span>
             <span>
               <i class="d-red" />
-              Mal
+              {T.mood[2]}
             </span>
           </div>
         </div>
         <div class="safe-btn" data-at={tNote + 450}>
-          ★ Ajouter à ma liste sûre
+          {T.safe}
         </div>
       </>
     ) : (
       <div class="card ate" data-at={tNote + 250}>
-        <b>Tu l’as mangé ? Ça s’est passé comment ?</b>
-        <small>Belli s’en sert pour trouver ce qui te dérange</small>
+        <b>{T.ate}</b>
+        <small>{T.ateSub}</small>
         <div class="mood">
           <span>
             <i class="d-green" />
-            Bien
+            {T.mood[0]}
           </span>
           <span>
             <i class="d-amber" />
-            Bof
+            {T.mood[1]}
           </span>
           <span>
             <i class="d-red" />
-            Mal
+            {T.mood[2]}
           </span>
         </div>
       </div>

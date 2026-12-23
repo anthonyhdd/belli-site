@@ -1,11 +1,13 @@
 ---
-import { APP_STORE_URL } from '../config';
+import { appStoreUrl, type Lang } from '../config';
 interface Props {
   campaign?: string;
   small?: boolean;
+  lang?: Lang;
 }
-const { campaign, small = false } = Astro.props;
-const href = campaign ? `${APP_STORE_URL}?ct=${encodeURIComponent(campaign)}` : APP_STORE_URL;
+const { campaign, small = false, lang = 'fr' } = Astro.props;
+const url = appStoreUrl(lang);
+const href = campaign ? `${url}?ct=${encodeURIComponent(campaign)}` : url;
 ---
 
 <a class={`btn btn-dark appstore ${small ? 'btn-sm' : ''}`} href={href} data-appstore={campaign}>
@@ -16,11 +18,11 @@ const href = campaign ? `${APP_STORE_URL}?ct=${encodeURIComponent(campaign)}` : 
   >
   {
     small ? (
-      <span>Télécharger</span>
+      <span>{lang === 'fr' ? 'Télécharger' : 'Get the app'}</span>
     ) : (
       <span>
-        <small>Télécharger dans</small>
-        <strong>l'App Store</strong>
+        <small>{lang === 'fr' ? 'Télécharger dans' : 'Download on the'}</small>
+        <strong>{lang === 'fr' ? "l'App Store" : 'App Store'}</strong>
       </span>
     )
   }

@@ -1,0 +1,70 @@
+---
+/** Gabarit des pages légales : colonne de lecture, dans les deux langues. */
+import Base from './Base.astro';
+import type { Lang } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  updated: string;
+  alternates: { fr: string; en: string };
+}
+const { title, description, lang, updated, alternates } = Astro.props;
+---
+
+<Base title={`${title} · Belli`} description={description} lang={lang} alternates={alternates}>
+  <article class="legal wrap">
+    <h1>{title}</h1>
+    <p class="updated">{updated}</p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: 720px;
+    padding: 56px 0 0;
+  }
+  .legal h1 {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+  .updated {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 14px 0 36px;
+  }
+  .legal :global(h2) {
+    font-size: 23px;
+    margin: 44px 0 12px;
+  }
+  .legal :global(p),
+  .legal :global(li) {
+    color: var(--dim);
+  }
+  .legal :global(p + p),
+  .legal :global(ul + p) {
+    margin-top: 14px;
+  }
+  .legal :global(ul) {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+  }
+  .legal :global(p + ul) {
+    margin-top: 12px;
+  }
+  .legal :global(li::marker) {
+    color: var(--mint-ink);
+  }
+  .legal :global(b) {
+    color: var(--ink);
+  }
+  .legal :global(p a),
+  .legal :global(li a) {
+    color: var(--mint-ink);
+    font-weight: 600;
+  }
+</style>
