@@ -16,8 +16,10 @@ interface Props {
   alternates?: { fr: string; en: string };
   /** Adresse de référence, quand la page est servie à deux endroits (/ et l'ancienne /en/). */
   canonicalPath?: string;
+  /** Menu posé sur le décor du haut de page, avec ses liens vers les sections. */
+  menu?: [string, string][];
 }
-const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates, canonicalPath } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates, canonicalPath, menu } = Astro.props;
 const T = {
   fr: {
     disclaimer:
@@ -75,32 +77,26 @@ const year = new Date().getFullYear();
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
-  <body>
+  <body class:list={{ 'over-hero': menu }}>
     <ProductHuntBar lang={lang} />
-    <header class="site-header">
+    <header class:list={['site-header', { 'on-hero': menu }]}>
       <div class="wrap">
         <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
         <nav class="nav">
           {
-            lang === 'fr' && (
+            menu ? menu.map(([label, href]) => <a class="hide-sm" href={href}>{label}</a>) : lang === 'fr' && (
               <>
                 <a class="hide-sm" href="/gluten/">Gluten</a>
                 <a class="hide-sm" href="/lactose/">Lactose</a>
               </>
             )
           }
-          <a data-lang-switch href={lang === 'fr' ? other.en : other.fr} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'English' : 'Français'}>{lang === 'fr' ? 'EN' : 'FR'}</a>
+          <a href={lang === 'fr' ? other.en : other.fr} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'English' : 'Français'}>{lang === 'fr' ? 'EN' : 'FR'}</a>
           <AppStoreButton small campaign="site-header" lang={lang} />
         </nav>
       </div>
     </header>
 
-    {lang === 'en' && alternates && (
-      <script is:inline>
-        // Un visiteur dont le téléphone est en français voit « En français » au lieu de « FR ».
-        if (/^fr/i.test(navigator.language || '')) { var l = document.querySelector('[data-lang-switch]'); l.textContent = 'En français'; l.classList.add('lang-hint'); }
-      </script>
-    )}
     <main><slot /></main>
 
     <footer class="site-footer">
@@ -160,7 +156,8 @@ const year = new Date().getFullYear();
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
       const header = document.querySelector('.site-header');
-      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+      const hero = document.querySelector<HTMLElement>('.over-hero .hero');
+      const onScroll = () => { if (hero) header?.classList.toggle('on-hero', hero.getBoundingClientRect().bottom > 60); };
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 

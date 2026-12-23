@@ -77,25 +77,43 @@ p {
 }
 
 /* ---------- Header ---------- */
+/* Une barre en verre qui flotte : claire sur les pages, transparente aux lettres blanches sur le décor. */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 50;
-  backdrop-filter: saturate(1.4) blur(16px);
-  -webkit-backdrop-filter: saturate(1.4) blur(16px);
-  background: rgba(244, 243, 248, 0.78);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
-}
-.site-header.scrolled {
-  border-bottom-color: var(--hair);
+  padding-top: 12px;
+  pointer-events: none;
 }
 .site-header .wrap {
+  pointer-events: auto;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 64px;
+  padding: 0 9px 0 16px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+  backdrop-filter: saturate(1.8) blur(22px);
+  -webkit-backdrop-filter: saturate(1.8) blur(22px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), inset 0 1px 0 #fff, 0 10px 34px rgba(42, 18, 32, 0.13);
+  transition: background 0.35s, color 0.35s, box-shadow 0.35s;
 }
+.over-hero .site-header { margin-bottom: -76px; }
+.site-header.on-hero .wrap {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.13));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 34px rgba(42, 18, 32, 0.2);
+}
+.site-header.on-hero .nav a:not(.btn) { color: #fff; text-shadow: 0 1px 10px rgba(58, 20, 32, 0.45); }
+.site-header.on-hero .nav a:not(.btn):hover { background: rgba(255, 255, 255, 0.18); }
+.site-header.on-hero .nav a.btn-dark { background: #fff; color: var(--ink); box-shadow: none; }
+.site-header .nav { gap: 4px; }
+.site-header .nav a:not(.btn) { padding: 10px 14px; border-radius: 999px; transition: color 0.35s, background 0.2s; }
+.site-header .nav a:not(.btn):hover { background: rgba(20, 19, 27, 0.06); }
+.site-header .nav .btn { min-height: 46px; margin-left: 8px; }
 .brand {
   display: flex;
   align-items: center;
@@ -477,17 +495,9 @@ main > :first-child.reveal {
 .as-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .as-link:hover { color: var(--ink); }
 
-/* Visiteur francophone sur une page anglaise : le lien de langue devient visible. */
-.nav a.lang-hint {
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: #d9f7e9;
-  color: #08734f;
-  font-weight: 700;
-  white-space: nowrap;
-}
 @media (max-width: 760px) {
-  .nav:has(.lang-hint) { gap: 8px; }
+  .site-header .wrap { height: 58px; padding-left: 12px; }
+  .site-header .nav .btn { min-height: 42px; margin-left: 4px; }
+  .over-hero .site-header { margin-bottom: -70px; }
   .nav .appstore { white-space: nowrap; }
-  .site-header:has(.lang-hint) .brand { font-size: 0; gap: 0; }
 }

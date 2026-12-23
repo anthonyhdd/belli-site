@@ -6,6 +6,8 @@
  *   src/scripts/screens.ts anime. `play="cycle"` enchaîne plusieurs écrans, `play="loop"` en rejoue un.
  * Les mesures des écrans sont en points iPhone (1 pt = var(--u)), relevées sur les captures 1206×2622.
  */
+import scenes from '../data/scenes.json';
+type Bloc = { b: number[]; r: number; k: string };
 interface Props {
   shots?: { src: string; alt: string }[];
   /** Vidéo muette de l'app : elle ne se charge et ne joue que quand le téléphone est à l'écran. */
@@ -19,6 +21,19 @@ interface Props {
   class?: string;
 }
 const { shots = [], video, capture, width = 300, play, eager = false, label, class: cls = '' } = Astro.props;
+/* Capture animée : la vraie capture est découpée en blocs (src/data/scenes.json, mesurés sur 430 px de
+   large) qui arrivent l'un après l'autre sur un fond vidé de ses infos ; à la fin, la capture entière reste. */
+const nom = capture?.src.match(/([^/]+)\.webp$/)?.[1] ?? '';
+const blocs = (scenes as Record<string, Bloc[]>)[nom];
+const H = nom === 'menu-en' ? 1422.6 : 932.4;
+let t = 0.15;
+const PAS: Record<string, number> = { up: 0.2, pop: 0.11, wipe: 0.13, pulse: 0.07, sheet: 0.5 };
+const calques = blocs?.map(({ b: [x0, y0, x1, y1], r, k }) => {
+  if (k === 'sheet') t += 0.1;
+  const s = `clip-path:inset(${((y0 / H) * 100).toFixed(2)}% ${(100 - (x1 / 430) * 100).toFixed(2)}% ${(100 - (y1 / H) * 100).toFixed(2)}% ${((x0 / 430) * 100).toFixed(2)}% round ${((r / 430) * 100).toFixed(1)}cqw);transform-origin:${(((x0 + x1) / 860) * 100).toFixed(1)}% ${(((y0 + y1) / 2 / H) * 100).toFixed(1)}%;--t:${t.toFixed(2)}s`;
+  t += PAS[k];
+  return { k, s };
+});
 ---
 
 <div
@@ -31,7 +46,12 @@ const { shots = [], video, capture, width = 300, play, eager = false, label, cla
   <div class="island"></div>
   <div class="screen">
     {video && <video src={video.src} poster={video.poster} muted loop playsinline preload="none" data-autoplay></video>}
-    {capture && <><img class="capture" src={capture.src} alt="" loading="lazy" decoding="async" /><span class:list={['clock', { dark: capture.dark }]} aria-hidden="true">9:41</span></>}
+    {capture && <><img class="capture" src={capture.src} alt="" loading="lazy" decoding="async" />{calques && (
+      <div class:list={['scene', { haute: H > 1000 }]} data-scene={(t + 1.4).toFixed(1)} aria-hidden="true">
+        <img src={capture.src.replace('.webp', '-fond.webp')} alt="" loading="lazy" decoding="async" />
+        {calques.map(({ k, s }) => <img class={`bloc ${k}`} src={capture.src} alt="" loading="lazy" decoding="async" style={s} />)}
+      </div>
+    )}<span class:list={['clock', { dark: capture.dark }]} aria-hidden="true">9:41</span></>}
     {!video && !capture && <div class="status" aria-hidden="true">
       <span>9:41</span>
       <svg viewBox="0 0 66 14" fill="currentColor"
@@ -61,6 +81,25 @@ const { shots = [], video, capture, width = 300, play, eager = false, label, cla
 
 <style>
   .capture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .scene { display: none; position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 600 / 1301; translate: -50% 0; container-type: inline-size; }
+  .scene.haute { height: auto; width: 100%; aspect-ratio: 600 / 1985; }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .scene:not(.fini) { display: block; }
+    .bloc:not(.pulse) { opacity: 0; }
+    .bloc.pulse { visibility: hidden; }
+    .joue .bloc { animation: 0.62s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) + var(--d, 0) * 0.28s) both; }
+    .joue .up { animation-name: b-up; }
+    .joue .pop { animation-name: b-pop; animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .joue .sheet { animation-name: b-sheet; animation-duration: 0.85s; }
+    .joue .wipe { animation-name: b-wipe; animation-duration: 0.5s; }
+    .joue .pulse { animation-name: b-pulse; animation-duration: 0.6s; animation-fill-mode: forwards; animation-delay: calc(var(--t) + 0.55s + var(--d, 0) * 0.28s); }
+  }
+  @keyframes b-up { from { opacity: 0; transform: translateY(3.2%); } to { opacity: 1; transform: none; } }
+  @keyframes b-pop { from { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+  @keyframes b-sheet { from { opacity: 1; transform: translateY(26%); } to { opacity: 1; transform: none; } }
+  @keyframes b-wipe { from { opacity: 0; transform: translateX(-2.5%); } to { opacity: 1; transform: none; } }
+  @keyframes b-pulse { from { visibility: visible; transform: none; } 45% { transform: scale(1.32); } to { visibility: visible; transform: none; } }
   .clock { position: absolute; top: calc(var(--w) * 0.035); left: 11%; font-size: calc(var(--w) * 0.05); font-weight: 700; line-height: 1.4; color: #14131b; }
   .clock.dark { color: #fff; }
 </style>

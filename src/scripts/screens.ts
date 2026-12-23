@@ -84,3 +84,23 @@ if (!reduce) {
   );
   document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => vio.observe(v));
 }
+
+// Captures animées : les infos arrivent quand le téléphone est à l'écran, et rejouent s'il revient.
+if (!reduce) {
+  const minuteries = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+  const sio = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        const s = e.target.querySelector<HTMLElement>('[data-scene]')!;
+        if (e.intersectionRatio >= 0.35 && !s.classList.contains('joue')) {
+          s.classList.add('joue');
+          minuteries.set(s, setTimeout(() => s.classList.add('fini'), (Number(s.dataset.scene) + 0.6) * 1000));
+        } else if (!e.isIntersecting) {
+          clearTimeout(minuteries.get(s));
+          s.classList.remove('joue', 'fini');
+        }
+      }),
+    { threshold: [0, 0.35] },
+  );
+  document.querySelectorAll('.phone:has([data-scene])').forEach((p) => sio.observe(p));
+}
