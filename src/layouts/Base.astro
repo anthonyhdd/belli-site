@@ -157,7 +157,7 @@ const year = new Date().getFullYear();
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
       const header = document.querySelector('.site-header');
       const hero = document.querySelector<HTMLElement>('.over-hero .hero');
-      const onScroll = () => { if (hero) header?.classList.toggle('on-hero', hero.getBoundingClientRect().bottom > 60); };
+      const onScroll = () => { if (hero) header?.classList.toggle('on-hero', hero.hasAttribute('data-panel') ? scrollY < 24 : hero.getBoundingClientRect().bottom > 60); };
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 

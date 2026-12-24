@@ -1,0 +1,313 @@
+---
+/** Le début du bilan du ventre : les 4 premières questions de l'app, mêmes identifiants et même ordre
+ *  (src/belli/logic/symptoms.ts, QUESTIONS), pour qu'elle puisse un jour reprendre à la 5e.
+ *  Les réponses sont des données de santé : elles restent dans le navigateur, jamais envoyées, jamais dans
+ *  Google Analytics (seul le numéro de l'étape y part). Aucun résultat ici : le bilan se finit dans l'app. */
+import Base from '../layouts/Base.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import type { Lang } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+
+type Opt = [id: string, img: string, label: string];
+type Q = { id: string; multi: boolean; title: string; opts: Opt[] };
+const T = {
+  fr: {
+    title: 'Bilan du ventre : qu’est-ce qui te dérange ? · Belli',
+    desc: 'Ballonnements, crampes, gaz après les repas ? Commence le bilan du ventre de Belli en 4 questions, puis continue dans l’app iPhone.',
+    h1: 'Qu’est-ce qui dérange ton ventre&nbsp;?',
+    lead: 'Commence ici, en 4 questions.',
+    multi: 'Plusieurs réponses possibles', step: 'Question', of: 'sur', next: 'Continuer', last: 'Terminer', back: 'Retour',
+    not: 'Ce bilan n’est pas un diagnostic médical. Seul un médecin peut te dire ce que tu as.',
+    doneTitle: 'C’est un bon début.', doneNote: 'Ce que tu as noté',
+    goTitle: 'La suite est dans Belli',
+    goText: 'Le bilan complet compte 9 questions. Il te montre le profil le plus proche du tien, et quoi en dire à ton médecin.',
+    where: 'Dans l’app : onglet «&nbsp;Ton ventre&nbsp;», puis «&nbsp;Commencer le bilan&nbsp;».',
+    price: 'Téléchargement gratuit sur iPhone. Accès complet sur abonnement.',
+    qr: 'Scanne avec ton iPhone', edit: 'Modifier mes réponses', clear: 'Tout effacer', kept: 'Tes réponses restent sur cet appareil. On ne les reçoit pas.',
+    test: '<b>N’arrête pas le gluten tout de suite.</b> Le test de la maladie cœliaque se fait quand on en mange encore. Parles-en d’abord à ton médecin.',
+    fast: '<b>Une réaction en quelques minutes peut être une allergie.</b> Évite l’aliment et vois un médecin. Si tu as du mal à respirer, appelle le 15 ou le 112.',
+    q: [
+      { id: 'diagnosed', multi: true, title: 'Un médecin <span class="nb">t’a-t-il</span> déjà diagnostiqué quelque chose&nbsp;?', opts: [['dx_coeliac', 'nowheat', 'Maladie cœliaque'], ['dx_lactose', 'milk', 'Intolérance au lactose'], ['dx_wheat', 'wheat', 'Allergie au blé'], ['dx_milk', 'milk_icecream', 'Allergie au lait'], ['dx_none', 'none', 'Non, rien pour l’instant']] },
+      { id: 'trigger', multi: true, title: 'Quels aliments semblent déclencher ça&nbsp;?', opts: [['bread_pasta', 'bread_pasta', 'Pain, pâtes, pizza'], ['beer', 'beer', 'Bière'], ['milk_icecream', 'milk_icecream', 'Lait, glace'], ['cheese_yogurt', 'cheese_yogurt', 'Fromage, yaourt'], ['unsure', 'unsure', 'Je n’arrive pas à savoir']] },
+      { id: 'timing', multi: false, title: 'Combien de temps après avoir mangé&nbsp;?', opts: [['minutes', 'minutes', 'En quelques minutes'], ['hours', 'hours', '30 minutes à quelques heures'], ['next_day', 'next_day', 'Le lendemain'], ['no_pattern', 'no_pattern', 'Pas de règle claire']] },
+      { id: 'gut', multi: true, title: 'Que se <span class="nb">passe-t-il</span> dans ton ventre&nbsp;?', opts: [['bloating', 'bloating', 'Ballonnements'], ['cramps', 'cramps', 'Crampes ou douleurs'], ['gas', 'gas', 'Gaz'], ['diarrhea', 'diarrhea', 'Diarrhée'], ['nausea', 'nausea', 'Nausées'], ['none', 'none', 'Rien de tout ça']] },
+    ] as Q[],
+  },
+  en: {
+    title: 'Gut check: what upsets your belly? · Belli',
+    desc: 'Bloating, cramps or gas after meals? Start Belli’s gut check with 4 questions, then continue in the iPhone app.',
+    h1: 'What upsets your belly?',
+    lead: 'Start here, with 4 questions.',
+    multi: 'Pick all that apply', step: 'Question', of: 'of', next: 'Continue', last: 'Finish', back: 'Back',
+    not: 'This check is not a medical diagnosis. Only a doctor can tell you what you have.',
+    doneTitle: 'That’s a good start.', doneNote: 'Your answers so far',
+    goTitle: 'The rest is in Belli',
+    goText: 'The full check has 9 questions. It shows the profile closest to yours, and what to tell your doctor.',
+    where: 'In the app: “Your gut” tab, then “Start the check”.',
+    price: 'Free download on iPhone. Full access is a subscription.',
+    qr: 'Scan with your iPhone', edit: 'Change my answers', clear: 'Clear everything', kept: 'Your answers stay on this device. We don’t receive them.',
+    test: '<b>Don’t stop eating gluten just yet.</b> Celiac testing works while you still eat it. Talk to your doctor first.',
+    fast: '<b>A reaction within minutes can be an allergy.</b> Avoid that food and see a doctor. If you have trouble breathing, call emergency services.',
+    q: [
+      { id: 'diagnosed', multi: true, title: 'Has a doctor already diagnosed you?', opts: [['dx_coeliac', 'nowheat', 'Celiac disease'], ['dx_lactose', 'milk', 'Lactose intolerance'], ['dx_wheat', 'wheat', 'Wheat allergy'], ['dx_milk', 'milk_icecream', 'Milk allergy'], ['dx_none', 'none', 'No, nothing so far']] },
+      { id: 'trigger', multi: true, title: 'Which foods seem to set it off?', opts: [['bread_pasta', 'bread_pasta', 'Bread, pasta, pizza'], ['beer', 'beer', 'Beer'], ['milk_icecream', 'milk_icecream', 'Milk, ice cream'], ['cheese_yogurt', 'cheese_yogurt', 'Cheese, yogurt'], ['unsure', 'unsure', 'I can’t tell']] },
+      { id: 'timing', multi: false, title: 'How long after eating does it start?', opts: [['minutes', 'minutes', 'Within minutes'], ['hours', 'hours', '30 minutes to a few hours'], ['next_day', 'next_day', 'The next day'], ['no_pattern', 'no_pattern', 'No clear pattern']] },
+      { id: 'gut', multi: true, title: 'What happens in your belly?', opts: [['bloating', 'bloating', 'Bloating'], ['cramps', 'cramps', 'Cramps or pain'], ['gas', 'gas', 'Gas'], ['diarrhea', 'diarrhea', 'Diarrhea'], ['nausea', 'nausea', 'Nausea'], ['none', 'none', 'None of these']] },
+    ] as Q[],
+  },
+};
+const t = T[lang];
+const n = t.q.length;
+---
+
+<Base title={t.title} description={t.desc} lang={lang} alternates={{ fr: '/fr/bilan/', en: '/checkup/' }} menu={[]} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <section class="hero ck-hero" data-panel>
+    <video class="land" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true">
+      <source src="/lancement/paysage-m.mp4" type="video/mp4" media="(max-width: 600px)" />
+      <source src="/lancement/paysage.mp4" type="video/mp4" />
+    </video>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap grid" data-checkup data-step="0">
+      <div class="copy">
+        <h1 set:html={t.h1} />
+        <p class="lead">{t.lead}</p>
+        <p class="not">{t.not}</p>
+      </div>
+
+      <div class="panel">
+        <div class="bar" data-bar>
+          <button type="button" class="back" data-back aria-label={t.back} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <div class="segs" aria-hidden="true">{t.q.map(() => <i></i>)}</div>
+        </div>
+
+        {t.q.map((q, i) => (
+          <fieldset class="q" data-q={q.id} data-multi={q.multi ? '' : undefined} hidden={i > 0}>
+            <legend tabindex="-1"><span class="sr">{t.step} {i + 1} {t.of} {n}. </span><span set:html={q.title} /></legend>
+            {q.multi && <p class="hint">{t.multi}</p>}
+            <div class="opts">
+              {q.opts.map(([id, img, label]) => (
+                <label class="opt">
+                  <input type={q.multi ? 'checkbox' : 'radio'} name={q.id} value={id} />
+                  <img src={`/bilan/${img}.webp`} alt="" width="72" height="72" loading={i ? 'lazy' : 'eager'} />
+                  <span>{label}</span>
+                  <u aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></u>
+                </label>
+              ))}
+            </div>
+            <button type="button" class="btn btn-dark go" data-next disabled>{i + 1 < n ? t.next : t.last}</button>
+          </fieldset>
+        ))}
+
+        <div class="done" data-done hidden>
+          <h2 tabindex="-1">{t.doneTitle}</h2>
+          <p class="hint">{t.doneNote}</p>
+          <ul class="mine" data-mine></ul>
+          <p class="note" data-note="test" hidden set:html={t.test} />
+          <p class="note warn" data-note="fast" hidden set:html={t.fast} />
+          <div class="app">
+            <img src="/app/icon.png" alt="" width="58" height="58" />
+            <div><h3>{t.goTitle}</h3><p>{t.goText}</p></div>
+          </div>
+          <div class="cta">
+            <AppStoreButton campaign="site-checkup" lang={lang} />
+            <p class="qr"><img src="/lancement/qr.svg" alt="" width="84" height="84" />{t.qr}</p>
+          </div>
+          <p class="where" set:html={t.where} />
+          <p class="small">{t.price}</p>
+          <p class="small">{t.not}</p>
+          <p class="small links"><button type="button" class="as-link" data-edit>{t.edit}</button><button type="button" class="as-link" data-clear>{t.clear}</button></p>
+        </div>
+        <p class="kept">{t.kept}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Mêmes identifiants que l'app. `v` change si les questions changent : une ancienne sauvegarde est alors oubliée.
+  const KEY = 'belli-bilan';
+  const V = 1;
+  const KEEP_MS = 90 * 864e5;
+  const NONE = ['none', 'unsure', 'dx_none'];
+  type Save = { v: number; at: number; step: number; answers: Record<string, string[]> };
+
+  const root = document.querySelector<HTMLElement>('[data-checkup]')!;
+  const qs = [...root.querySelectorAll<HTMLFieldSetElement>('[data-q]')];
+  const done = root.querySelector<HTMLElement>('[data-done]')!;
+  const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+  const segs = [...root.querySelectorAll('.segs i')];
+  const fresh = (): Save => ({ v: V, at: Date.now(), step: 0, answers: {} });
+  let s = fresh();
+  try {
+    const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (x?.v === V && Date.now() - x.at < KEEP_MS && x.answers) s = x;
+  } catch {}
+  const save = () => { s.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+  const inputs = (q: Element) => [...q.querySelectorAll<HTMLInputElement>('input')];
+  const has = (q: string, ...o: string[]) => o.some((x) => s.answers[q]?.includes(x));
+  // Seul le numéro de l'étape sort de la page, jamais une réponse.
+  const tell = (step: number | 'done') => document.dispatchEvent(new CustomEvent('belli:checkup', { detail: step }));
+
+  function show(step: number, focus = true) {
+    s.step = Math.max(0, Math.min(step, qs.length));
+    root.dataset.step = String(s.step);
+    qs.forEach((q, i) => (q.hidden = i !== s.step));
+    done.hidden = s.step < qs.length;
+    back.hidden = s.step === 0 || s.step === qs.length;
+    segs.forEach((e, i) => e.classList.toggle('on', i < s.step || i === s.step));
+    if (!done.hidden) summary();
+    if (!focus) return;
+    const box = done.hidden ? qs[s.step] : done;
+    box.querySelector<HTMLElement>('legend, h2')?.focus({ preventScroll: true });
+    const top = root.querySelector('.panel')!.getBoundingClientRect().top;
+    if (top < 90 || top > innerHeight * 0.5) scrollTo({ top: scrollY + top - 96, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function summary() {
+    const list = root.querySelector('[data-mine]')!;
+    list.textContent = '';
+    // Leurs signes d'abord, puis les aliments : c'est ce qu'ils reconnaissent.
+    for (const q of ['gut', 'trigger', 'diagnosed'])
+      for (const o of s.answers[q] ?? []) {
+        if (NONE.includes(o) || list.children.length === 4) continue; // 4 au plus : le bouton de l'app doit rester en vue
+        const label = root.querySelector(`input[name="${q}"][value="${o}"]`)?.closest('label');
+        if (!label) continue;
+        const li = document.createElement('li');
+        const img = label.querySelector('img')!.cloneNode() as HTMLImageElement;
+        img.width = img.height = 34;
+        li.append(img, label.querySelector('span')!.textContent!);
+        list.append(li);
+      }
+    (list.previousElementSibling as HTMLElement).hidden = !list.children.length;
+    const allergy = has('diagnosed', 'dx_wheat', 'dx_milk');
+    const fast = has('timing', 'minutes') && !allergy && !has('diagnosed', 'dx_coeliac');
+    // Mêmes garde-fous que l'app : garder le gluten jusqu'au test, sauf si ça ressemble à une allergie.
+    const test = has('trigger', 'bread_pasta', 'beer') && !has('timing', 'minutes') && !has('diagnosed', 'dx_coeliac', 'dx_wheat');
+    root.querySelector<HTMLElement>('[data-note="fast"]')!.hidden = !fast;
+    root.querySelector<HTMLElement>('[data-note="test"]')!.hidden = !test;
+  }
+
+  function fill() {
+    qs.forEach((q) => {
+      inputs(q).forEach((i) => (i.checked = (s.answers[q.dataset.q!] ?? []).includes(i.value)));
+      q.querySelector<HTMLButtonElement>('[data-next]')!.disabled = !(s.answers[q.dataset.q!] ?? []).length;
+    });
+  }
+  function next() {
+    show(s.step + 1);
+    save();
+    tell(s.step === qs.length ? 'done' : s.step + 1);
+  }
+
+  qs.forEach((q) => {
+    q.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      // « Rien de tout ça » et une vraie réponse s'excluent.
+      if (q.hasAttribute('data-multi') && el.checked) inputs(q).forEach((i) => { if (i !== el && (NONE.includes(el.value) || NONE.includes(i.value))) i.checked = false; });
+      if (!Object.keys(s.answers).length) tell(1);
+      s.answers[q.dataset.q!] = inputs(q).filter((i) => i.checked).map((i) => i.value);
+      q.querySelector<HTMLButtonElement>('[data-next]')!.disabled = !s.answers[q.dataset.q!].length;
+      save();
+    });
+    q.querySelector('[data-next]')!.addEventListener('click', next);
+  });
+  back.addEventListener('click', () => { show(s.step - 1); save(); });
+  root.querySelector('[data-edit]')!.addEventListener('click', () => { show(0); save(); });
+  root.querySelector('[data-clear]')!.addEventListener('click', () => { s = fresh(); try { localStorage.removeItem(KEY); } catch {} fill(); show(0); });
+
+  fill();
+  show(s.step, false);
+</script>
+
+<style>
+  .ck-hero { overflow: hidden; background: #b97872; color: #fff; min-height: 100vh; min-height: 100svh; }
+  .land { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.74), rgba(64, 20, 30, 0.42) 48%, rgba(64, 20, 30, 0.12)); }
+  .grid { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 580px); gap: 64px; align-items: center; min-height: 100vh; min-height: 100svh; padding: 116px 0 56px; }
+  h1 { font-size: clamp(44px, 5.4vw, 74px); letter-spacing: -0.045em; line-height: 1; text-shadow: 0 4px 34px rgba(58, 20, 32, 0.5); }
+  .copy .lead { margin-top: 20px; font-size: 21px; font-weight: 600; color: #fff; text-shadow: 0 1px 14px rgba(58, 20, 32, 0.55); }
+  .not { margin-top: 28px; max-width: 38ch; font-size: 15px; line-height: 1.5; font-weight: 600; text-shadow: 0 1px 12px rgba(58, 20, 32, 0.7); }
+
+  .panel { padding: 22px 26px 20px; border-radius: 32px; color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86)); backdrop-filter: saturate(1.6) blur(26px); -webkit-backdrop-filter: saturate(1.6) blur(26px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 30px 80px rgba(42, 18, 32, 0.34); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 44px; }
+  .back { flex: none; width: 44px; height: 44px; margin-left: -8px; padding: 11px; border: 0; border-radius: 50%; background: rgba(20, 19, 27, 0.06); color: var(--ink); cursor: pointer; }
+  .back svg { display: block; width: 22px; height: 22px; }
+  .segs { flex: 1; display: flex; gap: 6px; }
+  .segs i { flex: 1; height: 6px; border-radius: 99px; background: rgba(20, 19, 27, 0.1); overflow: hidden; }
+  .segs i::after { content: ''; display: block; height: 100%; border-radius: 99px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .segs i.on::after { transform: none; }
+
+  :global(.nb) { white-space: nowrap; }
+  .q { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .q[hidden], .done[hidden], .back[hidden], .note[hidden], .hint[hidden] { display: none; }
+  .q:not([hidden]), .done:not([hidden]) { animation: come 0.42s var(--ease); }
+  @keyframes come { from { opacity: 0; transform: translateX(26px); } }
+  legend, .done h2 { display: block; width: 100%; padding: 0; margin-top: 12px; font-size: 29px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; outline: 0; }
+  .hint { margin-top: 6px; font-size: 15px; color: var(--soft); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 128px; padding: 12px 10px 14px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(20, 19, 27, 0.05), 0 6px 18px rgba(70, 40, 60, 0.08), inset 0 0 0 2px transparent; font-size: 16px; font-weight: 700; line-height: 1.25; text-align: center; cursor: pointer; transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s; }
+  .opt:hover { transform: translateY(-2px); }
+  .opt:active { transform: scale(0.98); }
+  .opt img { width: 68px; height: 68px; object-fit: contain; }
+  .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .opt:has(input:checked) { background: var(--mint-wash); box-shadow: 0 6px 18px rgba(12, 148, 102, 0.14), inset 0 0 0 2px var(--mint-ink); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .opt u { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; padding: 5px; border-radius: 50%; background: var(--mint-ink); color: #fff; transform: scale(0); transition: transform 0.25s var(--ease); }
+  .opt u svg { display: block; }
+  .opt:has(input:checked) u { transform: none; }
+  /* Une réponse seule sur sa ligne prend toute la largeur, couchée. */
+  .opt:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; gap: 14px; min-height: 76px; padding: 8px 14px; }
+  .opt:last-child:nth-child(odd) img { width: 52px; height: 52px; }
+  .go { width: 100%; justify-content: center; min-height: 58px; margin-top: 16px; font-size: 17px; }
+  .go:disabled { background: #dddbe5; color: #6b6a7c; box-shadow: none; cursor: default; transform: none; }
+  .kept { margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--soft); text-align: center; }
+
+  .mine { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0 0; padding: 0; }
+  .mine :global(li) { display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 8px; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(70, 40, 60, 0.09); font-size: 15px; font-weight: 700; }
+  .mine :global(img) { width: 34px; height: 34px; object-fit: contain; }
+  .note { margin-top: 16px; padding: 13px 16px; border-radius: 18px; background: var(--mint-wash); font-size: 15px; line-height: 1.45; }
+  .note.warn { background: var(--amber-wash); }
+  .app { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+  .app img { flex: none; border-radius: 15px; box-shadow: 0 6px 18px rgba(20, 19, 27, 0.16); }
+  .app h3 { font-size: 21px; }
+  .app p { margin-top: 5px; font-size: 15px; line-height: 1.45; color: var(--dim); }
+  .cta { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
+  .qr { display: flex; align-items: center; gap: 12px; max-width: 200px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .qr img { border-radius: 12px; }
+  .where { margin-top: 16px; font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .small { margin-top: 6px; font-size: 14px; color: var(--soft); }
+  .links { display: flex; gap: 22px; }
+  .links button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (max-width: 960px) {
+    .veil { background: linear-gradient(180deg, rgba(64, 20, 30, 0.72), rgba(64, 20, 30, 0.3) 45%, rgba(64, 20, 30, 0.12)); }
+    .grid { grid-template-columns: minmax(0, 580px); justify-content: center; align-content: start; gap: 22px; padding: 98px 0 36px; }
+    h1 { font-size: clamp(35px, 9.6vw, 52px); }
+    .copy .lead { margin-top: 10px; font-size: 18px; }
+    .not { display: none; }
+    /* Une fois lancé, la question passe devant. */
+    [data-step]:not([data-step='0']) .copy { display: none; }
+    .panel { padding: 12px 16px 16px; border-radius: 28px; }
+    .bar { height: 44px; }
+    .done { margin-top: -12px; }
+    legend, .done h2 { font-size: 25px; margin-top: 10px; }
+    .mine { gap: 6px; margin-top: 10px; }
+    .mine :global(li) { padding: 3px 12px 3px 6px; font-size: 14px; }
+    .mine :global(img) { width: 28px; height: 28px; }
+    .note { margin-top: 12px; padding: 11px 14px; font-size: 14.5px; }
+    .app { margin-top: 16px; gap: 12px; }
+    .app img { width: 50px; height: 50px; }
+    .cta { margin-top: 14px; }
+    .opts { gap: 8px; margin-top: 14px; }
+    .opt { min-height: 112px; font-size: 15px; padding: 10px 8px 12px; border-radius: 20px; }
+    .opt img { width: 58px; height: 58px; }
+  }
+  @media (max-width: 600px) {
+    .qr { display: none; }
+    .cta :global(.appstore) { flex: 1; justify-content: center; min-height: 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .q:not([hidden]), .done:not([hidden]) { animation: none; }
+  }
+</style>
