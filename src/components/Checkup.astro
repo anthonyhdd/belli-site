@@ -14,13 +14,13 @@ const T = {
   fr: {
     title: 'Bilan du ventre : qu’est-ce qui te dérange ? · Belli',
     desc: 'Ballonnements, crampes, gaz après les repas ? Commence le bilan du ventre de Belli en 4 questions, puis continue dans l’app iPhone.',
-    h1: 'Qu’est-ce qui dérange ton ventre&nbsp;?',
-    lead: 'Commence ici, en 4 questions.',
+    h1: 'Découvre ce qui dérange ton ventre',
+    lead: '4 questions ici, 5 dans l’app.\nPuis ta réponse en vidéo.',
     multi: 'Plusieurs réponses possibles', step: 'Question', of: 'sur', next: 'Continuer', last: 'Terminer', back: 'Retour',
     not: 'Ce bilan n’est pas un diagnostic médical. Seul un médecin peut te dire ce que tu as.',
     doneTitle: 'C’est un bon début.', doneNote: 'Ce que tu as noté',
     goTitle: 'Continue dans Belli',
-    goText: 'Encore 5 questions, puis le profil le plus proche du tien, et quoi en dire à ton médecin.',
+    goText: 'Encore 5 questions, puis ton résultat, ta réponse en vidéo et quoi dire à ton médecin.',
     code: 'Ton code pour reprendre', copy: 'Copier', copied: 'Copié',
     where: 'Dans l’app : onglet «&nbsp;Ton ventre&nbsp;», «&nbsp;Commencer le bilan&nbsp;», puis «&nbsp;J’ai un code du site&nbsp;».',
     price: 'Téléchargement gratuit sur iPhone. Accès complet sur abonnement.',
@@ -28,7 +28,7 @@ const T = {
     test: '<b>N’arrête pas le gluten tout de suite.</b> Le test de la maladie cœliaque se fait quand on en mange encore. Parles-en d’abord à ton médecin.',
     fast: '<b>Une réaction en quelques minutes peut être une allergie.</b> Évite l’aliment et vois un médecin. Si tu as du mal à respirer, appelle le 15 ou le 112.',
     q: [
-      { id: 'diagnosed', multi: true, title: 'Un médecin <span class="nb">t’a-t-il</span> déjà diagnostiqué quelque chose&nbsp;?', opts: [['dx_coeliac', 'nowheat', 'Maladie cœliaque'], ['dx_lactose', 'milk', 'Intolérance au lactose'], ['dx_wheat', 'wheat', 'Allergie au blé'], ['dx_milk', 'milk_icecream', 'Allergie au lait'], ['dx_none', 'none', 'Non, rien pour l’instant']] },
+      { id: 'diagnosed', multi: true, title: 'Un médecin <span class="nb">t’a-t-il</span> déjà diagnostiqué quelque chose&nbsp;?', opts: [['dx_none', 'none', 'Non, rien pour l’instant'], ['dx_coeliac', 'nowheat', 'Maladie cœliaque'], ['dx_wheat', 'wheat', 'Allergie au blé'], ['dx_lactose', 'milk', 'Intolérance au lactose'], ['dx_milk', 'milk_icecream', 'Allergie au lait']] },
       { id: 'trigger', multi: true, title: 'Quels aliments semblent déclencher ça&nbsp;?', opts: [['bread_pasta', 'bread_pasta', 'Pain, pâtes, pizza'], ['beer', 'beer', 'Bière'], ['milk_icecream', 'milk_icecream', 'Lait, glace'], ['cheese_yogurt', 'cheese_yogurt', 'Fromage, yaourt'], ['unsure', 'unsure', 'Je n’arrive pas à savoir']] },
       { id: 'timing', multi: false, title: 'Combien de temps après avoir mangé&nbsp;?', opts: [['minutes', 'minutes', 'En quelques minutes'], ['hours', 'hours', '30 minutes à quelques heures'], ['next_day', 'next_day', 'Le lendemain'], ['no_pattern', 'no_pattern', 'Pas de règle claire']] },
       { id: 'gut', multi: true, title: 'Que se <span class="nb">passe-t-il</span> dans ton ventre&nbsp;?', opts: [['bloating', 'bloating', 'Ballonnements'], ['cramps', 'cramps', 'Crampes ou douleurs'], ['gas', 'gas', 'Gaz'], ['diarrhea', 'diarrhea', 'Diarrhée'], ['nausea', 'nausea', 'Nausées'], ['none', 'none', 'Rien de tout ça']] },
@@ -37,13 +37,13 @@ const T = {
   en: {
     title: 'Gut check: what upsets your belly? · Belli',
     desc: 'Bloating, cramps or gas after meals? Start Belli’s gut check with 4 questions, then continue in the iPhone app.',
-    h1: 'What upsets your belly?',
-    lead: 'Start here, with 4 questions.',
+    h1: 'Discover what upsets your gut',
+    lead: '4 questions here, 5 in the app.\nThen your answer on video.',
     multi: 'Pick all that apply', step: 'Question', of: 'of', next: 'Continue', last: 'Finish', back: 'Back',
     not: 'This check is not a medical diagnosis. Only a doctor can tell you what you have.',
     doneTitle: 'That’s a good start.', doneNote: 'Your answers so far',
     goTitle: 'Carry on in Belli',
-    goText: '5 more questions, then the profile closest to yours, and what to tell your doctor.',
+    goText: '5 more questions, then your result, your answer on video and what to tell your doctor.',
     code: 'Your code to carry on', copy: 'Copy', copied: 'Copied',
     where: 'In the app: “Your gut” tab, “Start the check”, then “I have a code from the site”.',
     price: 'Free download on iPhone. Full access is a subscription.',
@@ -51,7 +51,7 @@ const T = {
     test: '<b>Don’t stop eating gluten just yet.</b> Celiac testing works while you still eat it. Talk to your doctor first.',
     fast: '<b>A reaction within minutes can be an allergy.</b> Avoid that food and see a doctor. If you have trouble breathing, call emergency services.',
     q: [
-      { id: 'diagnosed', multi: true, title: 'Has a doctor already diagnosed you?', opts: [['dx_coeliac', 'nowheat', 'Celiac disease'], ['dx_lactose', 'milk', 'Lactose intolerance'], ['dx_wheat', 'wheat', 'Wheat allergy'], ['dx_milk', 'milk_icecream', 'Milk allergy'], ['dx_none', 'none', 'No, nothing so far']] },
+      { id: 'diagnosed', multi: true, title: 'Has a doctor already diagnosed you?', opts: [['dx_none', 'none', 'No, nothing so far'], ['dx_coeliac', 'nowheat', 'Celiac disease'], ['dx_wheat', 'wheat', 'Wheat allergy'], ['dx_lactose', 'milk', 'Lactose intolerance'], ['dx_milk', 'milk_icecream', 'Milk allergy']] },
       { id: 'trigger', multi: true, title: 'Which foods seem to set it off?', opts: [['bread_pasta', 'bread_pasta', 'Bread, pasta, pizza'], ['beer', 'beer', 'Beer'], ['milk_icecream', 'milk_icecream', 'Milk, ice cream'], ['cheese_yogurt', 'cheese_yogurt', 'Cheese, yogurt'], ['unsure', 'unsure', 'I can’t tell']] },
       { id: 'timing', multi: false, title: 'How long after eating does it start?', opts: [['minutes', 'minutes', 'Within minutes'], ['hours', 'hours', '30 minutes to a few hours'], ['next_day', 'next_day', 'The next day'], ['no_pattern', 'no_pattern', 'No clear pattern']] },
       { id: 'gut', multi: true, title: 'What happens in your belly?', opts: [['bloating', 'bloating', 'Bloating'], ['cramps', 'cramps', 'Cramps or pain'], ['gas', 'gas', 'Gas'], ['diarrhea', 'diarrhea', 'Diarrhea'], ['nausea', 'nausea', 'Nausea'], ['none', 'none', 'None of these']] },
@@ -62,16 +62,17 @@ const t = T[lang];
 const n = t.q.length;
 ---
 
-<Base title={t.title} description={t.desc} lang={lang} alternates={{ fr: '/fr/bilan/', en: '/checkup/' }} menu={[]} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
-  <section class="hero ck-hero" data-panel>
-    <video class="land" poster="/lancement/sain.webp" muted loop playsinline preload="none" data-autoplay aria-hidden="true">
-      <source src="/lancement/paysage-m.mp4" type="video/mp4" media="(max-width: 600px)" />
-      <source src="/lancement/paysage.mp4" type="video/mp4" />
-    </video>
-    <div class="veil" aria-hidden="true"></div>
+<Base title={t.title} description={t.desc} lang={lang} alternates={{ fr: '/fr/bilan/', en: '/checkup/' }} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <section class="ck">
     <div class="wrap grid" data-checkup data-step="0">
+      {/* La carte de l'onglet « Ton ventre » de l'app, puis ses écrans de questions. */}
       <div class="copy">
-        <h1 set:html={t.h1} />
+        <div class="pic" aria-hidden="true">
+          <img src="/lancement/bilan-perles.webp" alt="" width="1170" height="640" loading="eager" />
+          <span class="premium"><svg viewBox="18 14 84 92"><path d="M52 14c26-4 50 16 50 46 0 28-22 48-48 46-20-2-34-16-34-32 0-12 8-18 16-22 8-4 10-8 8-16-2-10 0-20 8-22z" fill="currentColor"></path></svg>Premium</span>
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" fill="currentColor"></path></svg></span>
+        </div>
+        <h1>{t.h1}</h1>
         <p class="lead">{t.lead}</p>
         <p class="not">{t.not}</p>
       </div>
@@ -79,8 +80,9 @@ const n = t.q.length;
       <div class="panel">
         <div class="bar" data-bar>
           <button type="button" class="back" data-back aria-label={t.back} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-          <div class="segs" aria-hidden="true">{t.q.map(() => <i></i>)}</div>
+          <span class="num" data-num aria-hidden="true">1 / {n}</span>
         </div>
+        <div class="line" aria-hidden="true"><i data-line></i></div>
 
         {t.q.map((q, i) => (
           <fieldset class="q" data-q={q.id} data-multi={q.multi ? '' : undefined} hidden={i > 0}>
@@ -142,7 +144,8 @@ const n = t.q.length;
   const qs = [...root.querySelectorAll<HTMLFieldSetElement>('[data-q]')];
   const done = root.querySelector<HTMLElement>('[data-done]')!;
   const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
-  const segs = [...root.querySelectorAll('.segs i')];
+  const num = root.querySelector<HTMLElement>('[data-num]')!;
+  const line = root.querySelector<HTMLElement>('[data-line]')!;
   const fresh = (): Save => ({ v: V, at: Date.now(), step: 0, answers: {} });
   let s = fresh();
   try {
@@ -161,7 +164,9 @@ const n = t.q.length;
     qs.forEach((q, i) => (q.hidden = i !== s.step));
     done.hidden = s.step < qs.length;
     back.hidden = s.step === 0 || s.step === qs.length;
-    segs.forEach((e, i) => e.classList.toggle('on', i < s.step || i === s.step));
+    const at = Math.min(s.step + 1, qs.length);
+    num.textContent = `${at} / ${qs.length}`;
+    line.style.transform = `scaleX(${at / qs.length})`;
     if (!done.hidden) summary();
     if (!focus) return;
     const box = done.hidden ? qs[s.step] : done;
@@ -235,45 +240,49 @@ const n = t.q.length;
 </script>
 
 <style>
-  .ck-hero { overflow: hidden; background: #b97872; color: #fff; min-height: 100vh; min-height: 100svh; }
-  .land { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.74), rgba(64, 20, 30, 0.42) 48%, rgba(64, 20, 30, 0.12)); }
-  .grid { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 580px); gap: 64px; align-items: center; min-height: 100vh; min-height: 100svh; padding: 116px 0 56px; }
-  h1 { font-size: clamp(44px, 5.4vw, 74px); letter-spacing: -0.045em; line-height: 1; text-shadow: 0 4px 34px rgba(58, 20, 32, 0.5); }
-  .copy .lead { margin-top: 20px; font-size: 21px; font-weight: 600; color: #fff; text-shadow: 0 1px 14px rgba(58, 20, 32, 0.55); }
-  .not { margin-top: 28px; max-width: 38ch; font-size: 15px; line-height: 1.5; font-weight: 600; text-shadow: 0 1px 12px rgba(58, 20, 32, 0.7); }
+  .ck { padding: 34px 0 90px; }
+  .grid { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 56px; align-items: start; }
+  .copy { position: sticky; top: 104px; padding: 18px 18px 30px; border-radius: 36px; background: #fff; box-shadow: var(--shadow-lg); text-align: center; }
+  .pic { position: relative; aspect-ratio: 1.6; border-radius: 24px; overflow: hidden; background: #d99a86; text-align: left; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .premium { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px 0 13px; border-radius: 99px; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 1px 3px rgba(8, 78, 54, 0.72); background: linear-gradient(110deg, #d3b1e5, #c4aded 22%, #82eb9a 62%, #43dc9f); }
+  .premium svg { height: 17px; filter: drop-shadow(0 1px 1px rgba(8, 78, 54, 0.6)); }
+  .play { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; color: #fff; background: rgba(70, 14, 32, 0.42); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 8px 24px rgba(70, 14, 32, 0.28); }
+  .play svg { width: 28px; margin-left: 1px; }
+  h1 { margin-top: 26px; font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -0.04em; line-height: 1.08; text-wrap: balance; }
+  .copy .lead { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--dim); white-space: pre-line; }
+  .not { max-width: 40ch; margin: 18px auto 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
 
-  .panel { padding: 22px 26px 20px; border-radius: 32px; color: var(--ink); background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86)); backdrop-filter: saturate(1.6) blur(26px); -webkit-backdrop-filter: saturate(1.6) blur(26px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 30px 80px rgba(42, 18, 32, 0.34); }
-  .bar { display: flex; align-items: center; gap: 12px; height: 44px; }
-  .back { flex: none; width: 44px; height: 44px; margin-left: -8px; padding: 11px; border: 0; border-radius: 50%; background: rgba(20, 19, 27, 0.06); color: var(--ink); cursor: pointer; }
+  .bar { position: relative; display: flex; align-items: center; justify-content: center; height: 48px; }
+  .back { position: absolute; left: 0; top: 0; width: 48px; height: 48px; padding: 13px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--shadow); color: var(--ink); cursor: pointer; }
   .back svg { display: block; width: 22px; height: 22px; }
-  .segs { flex: 1; display: flex; gap: 6px; }
-  .segs i { flex: 1; height: 6px; border-radius: 99px; background: rgba(20, 19, 27, 0.1); overflow: hidden; }
-  .segs i::after { content: ''; display: block; height: 100%; border-radius: 99px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
-  .segs i.on::after { transform: none; }
+  .num { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+  .line { height: 5px; margin-top: 14px; border-radius: 99px; background: rgba(20, 19, 27, 0.1); overflow: hidden; }
+  .line i { display: block; height: 100%; border-radius: 99px; background: var(--mint); transform: scaleX(0.25); transform-origin: left; transition: transform 0.5s var(--ease); }
 
   :global(.nb) { white-space: nowrap; }
-  .q { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .q { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
   .q[hidden], .done[hidden], .back[hidden], .note[hidden], .hint[hidden] { display: none; }
   .q:not([hidden]), .done:not([hidden]) { animation: come 0.42s var(--ease); }
   @keyframes come { from { opacity: 0; transform: translateX(26px); } }
-  legend, .done h2 { display: block; width: 100%; padding: 0; margin-top: 12px; font-size: 29px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; outline: 0; }
+  .done { margin-top: 28px; }
+  legend, .done h2 { display: block; width: 100%; padding: 0; margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; outline: 0; }
   .hint { margin-top: 6px; font-size: 15px; color: var(--soft); }
-  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  .opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 128px; padding: 12px 10px 14px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(20, 19, 27, 0.05), 0 6px 18px rgba(70, 40, 60, 0.08), inset 0 0 0 2px transparent; font-size: 16px; font-weight: 700; line-height: 1.25; text-align: center; cursor: pointer; transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s; }
-  .opt:hover { transform: translateY(-2px); }
-  .opt:active { transform: scale(0.98); }
-  .opt img { width: 68px; height: 68px; object-fit: contain; }
+  .opts { display: grid; gap: 12px; margin-top: 22px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 10px 20px 10px 16px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(20, 19, 27, 0.03), inset 0 0 0 2px transparent; font-size: 18px; font-weight: 700; line-height: 1.25; cursor: pointer; transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s; }
+  .opt:hover { box-shadow: 0 8px 22px rgba(20, 19, 27, 0.08), inset 0 0 0 2px transparent; }
+  .opt:active { transform: scale(0.985); }
+  .opt img { flex: none; width: 52px; height: 52px; object-fit: contain; }
+  .opt span { flex: 1; }
   .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .opt:has(input:checked) { background: var(--mint-wash); box-shadow: 0 6px 18px rgba(12, 148, 102, 0.14), inset 0 0 0 2px var(--mint-ink); }
+  .opt u { flex: none; width: 27px; height: 27px; padding: 4px; border-radius: 8px; color: #fff; box-shadow: inset 0 0 0 2px var(--muted); transition: background 0.2s, box-shadow 0.2s; }
+  .q:not([data-multi]) .opt u { border-radius: 50%; }
+  .opt u svg { display: block; opacity: 0; transform: scale(0.5); transition: transform 0.25s var(--ease), opacity 0.15s; }
+  .opt:has(input:checked) { background: var(--mint-wash); box-shadow: inset 0 0 0 2px var(--mint); }
+  .opt:has(input:checked) u { background: var(--mint-ink); box-shadow: none; }
+  .opt:has(input:checked) u svg { opacity: 1; transform: none; }
   .opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .opt u { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; padding: 5px; border-radius: 50%; background: var(--mint-ink); color: #fff; transform: scale(0); transition: transform 0.25s var(--ease); }
-  .opt u svg { display: block; }
-  .opt:has(input:checked) u { transform: none; }
-  /* Une réponse seule sur sa ligne prend toute la largeur, couchée. */
-  .opt:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; gap: 14px; min-height: 76px; padding: 8px 14px; }
-  .opt:last-child:nth-child(odd) img { width: 52px; height: 52px; }
-  .go { width: 100%; justify-content: center; min-height: 58px; margin-top: 16px; font-size: 17px; }
+  .go { width: 100%; justify-content: center; min-height: 62px; margin-top: 22px; font-size: 18px; }
   .go:disabled { background: #dddbe5; color: #6b6a7c; box-shadow: none; cursor: default; transform: none; }
   .kept { margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--soft); text-align: center; }
 
@@ -301,17 +310,22 @@ const n = t.q.length;
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @media (max-width: 960px) {
-    .veil { background: linear-gradient(180deg, rgba(64, 20, 30, 0.72), rgba(64, 20, 30, 0.3) 45%, rgba(64, 20, 30, 0.12)); }
-    .grid { grid-template-columns: minmax(0, 580px); justify-content: center; align-content: start; gap: 22px; padding: 98px 0 36px; }
-    h1 { font-size: clamp(35px, 9.6vw, 52px); }
-    .copy .lead { margin-top: 10px; font-size: 18px; }
+    .grid { grid-template-columns: minmax(0, 580px); justify-content: center; gap: 18px; }
+    .ck { padding: 14px 0 40px; }
+    .copy { position: static; padding: 10px 10px 14px; border-radius: 28px; }
+    .pic { aspect-ratio: auto; height: 104px; border-radius: 20px; }
+    .premium { top: 10px; left: 10px; height: 28px; padding: 0 12px 0 9px; font-size: 13px; }
+    .premium svg { height: 13px; }
+    .play { right: 10px; bottom: 10px; width: 42px; height: 42px; }
+    .play svg { width: 18px; }
+    h1 { margin-top: 12px; font-size: 24px; }
+    .copy .lead { margin-top: 6px; font-size: 15px; line-height: 1.4; }
     .not { display: none; }
     /* Une fois lancé, la question passe devant. */
     [data-step]:not([data-step='0']) .copy { display: none; }
-    .panel { padding: 12px 16px 16px; border-radius: 28px; }
-    .bar { height: 44px; }
-    .done { margin-top: -12px; }
-    legend, .done h2 { font-size: 25px; margin-top: 10px; }
+    .line { margin-top: 8px; }
+    legend, .done h2 { font-size: 24px; }
+    .q, .done { margin-top: 18px; }
     .mine { gap: 6px; margin-top: 10px; }
     .mine :global(li) { padding: 3px 12px 3px 6px; font-size: 14px; }
     .mine :global(img) { width: 28px; height: 28px; }
@@ -321,9 +335,10 @@ const n = t.q.length;
     .cta { margin-top: 12px; }
     .code { margin-top: 14px; padding: 8px 8px 8px 16px; }
     .code b { font-size: 28px; }
-    .opts { gap: 8px; margin-top: 14px; }
-    .opt { min-height: 112px; font-size: 15px; padding: 10px 8px 12px; border-radius: 20px; }
-    .opt img { width: 58px; height: 58px; }
+    .opts { gap: 10px; margin-top: 16px; }
+    .opt { min-height: 66px; font-size: 16.5px; padding: 7px 16px 7px 12px; gap: 13px; border-radius: 20px; }
+    .opt img { width: 46px; height: 46px; }
+    .go { margin-top: 16px; min-height: 58px; }
   }
   @media (max-width: 600px) {
     .qr { display: none; }
