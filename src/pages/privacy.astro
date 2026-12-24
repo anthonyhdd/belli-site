@@ -13,7 +13,7 @@ import Legal from '../layouts/Legal.astro';
   <p>Belli helps people who avoid gluten, lactose or FODMAPs: you photograph a meal, a packaged product, a label or a menu, and the app estimates whether it contains them. It also offers a symptom check, a food diary and an assistant for questions about food.</p>
 
   <h2>What stays on your phone</h2>
-  <p>Your scan history and its photos, your safe list, your food diary with the symptoms and notes you log, and your conversation with the assistant are stored on your phone. We do not keep a copy on our servers. Deleting the app removes them. The number of free scans you have used is kept in the iOS Keychain and can remain after the app is deleted.</p>
+  <p>Your scan history and its photos, your safe list, your food diary with the symptoms and notes you log, and your conversation with the assistant are stored on your phone. We do not keep a copy on our servers, unless you turn on the backup described below. Deleting the app removes them from your phone. The number of free scans you have used is kept in the iOS Keychain and can remain after the app is deleted.</p>
 
   <h2>What leaves your phone, and why</h2>
   <ul>
@@ -21,6 +21,7 @@ import Legal from '../layouts/Legal.astro';
     <li><b>Food names and barcodes.</b> A food you search by name, a product name or a barcode is sent to identify the product and its ingredients.</li>
     <li><b>Your messages to the assistant.</b> To answer with your situation in mind, the app sends your message together with what you avoid, a condition you declared, the outcome of your symptom check, your latest scans and your latest diary entries.</li>
     <li><b>Your account, if you create one.</b> Your email address, and your name if you give it or share it through Sign in with Apple. If you choose a password, it is stored only in hashed form; we cannot read it.</li>
+    <li><b>The backup to your account, if you turn it on.</b> It is off by default. Turned on in the app's Settings, it copies your scans and your diary, with the symptoms and notes you log, to your account so you can find them on another iPhone. Your photos and your conversation with the assistant are not part of it.</li>
     <li><b>Notifications, if you allow them.</b> A device token, your language, your time zone and what you avoid, so the messages fit you.</li>
     <li><b>Messages to support.</b> What you write to us and the email address to reply to.</li>
     <li><b>Usage measurement.</b> The screens and features you use, your device model and app version, and your answers to the welcome questions: what you avoid, whether you say you are coeliac or intolerant, the symptoms you pick and how often. The type of result of your symptom check is also recorded. This tells us what works in the app and for whom. The content of your photos, your diary and your messages is not part of it.</li>
@@ -29,7 +30,7 @@ import Legal from '../layouts/Legal.astro';
   </ul>
 
   <h2>Health-related information</h2>
-  <p>What you avoid, a condition you declare and the symptoms you select can be health-related information. We use it to give you your results and to improve Belli. We do not sell it, and we do not pass it on to advertising networks.</p>
+  <p>What you avoid, a condition you declare and the symptoms you select can be health-related information. We use it to give you your results and to improve Belli. The backup of your scans and diary is only used to give them back to you: it starts only with your consent, which you withdraw by turning it off. We do not sell it, and we do not pass it on to advertising networks.</p>
 
   <h2>Advertising identifier</h2>
   <p>iOS asks whether you allow Belli to track. If you say yes, your device's advertising identifier is used to understand which ads bring people to Belli. If you say no, it is not used, and the app works exactly the same. You can change your mind at any time in iOS Settings, Privacy &amp; Security, Tracking.</p>
@@ -38,7 +39,7 @@ import Legal from '../layouts/Legal.astro';
   <ul>
     <li><b>OpenAI</b> (United States) receives the photo you scan, the food name you type or your assistant messages with their context, to produce the result or the reply. Requests go through our own server, and the app adds neither your name nor your email. Under OpenAI's API terms this content is not used to train its models.</li>
     <li><b>Open Food Facts</b> receives the barcode or product name, to return the ingredient list.</li>
-    <li><b>Supabase</b> hosts accounts, notification tokens and support messages, and runs the server that relays requests.</li>
+    <li><b>Supabase</b> (servers in the United States) hosts accounts, the backup if you turn it on, notification tokens and support messages, and runs the server that relays requests.</li>
     <li><b>Slack</b> delivers support messages to us.</li>
     <li><b>Expo</b> and <b>Apple</b> deliver notifications and app updates.</li>
     <li><b>Amplitude</b> (data hosted in the European Union) provides usage measurement.</li>
@@ -49,10 +50,11 @@ import Legal from '../layouts/Legal.astro';
   <p>We do not sell your personal data. Some of these providers process data outside your country, including in the United States.</p>
 
   <h2>How long we keep it</h2>
-  <p>Account details are kept until you delete your account. We do not keep your photos and assistant messages once your request has been answered; OpenAI may retain request data for up to 30 days for abuse monitoring. Support messages, measurement data and crash reports are kept for as long as they are useful for answering you, improving Belli or fixing bugs.</p>
+  <p>Account details are kept until you delete your account. The backup is erased when you turn it off or delete your account. We do not keep your photos and assistant messages once your request has been answered; OpenAI may retain request data for up to 30 days for abuse monitoring. Support messages, measurement data and crash reports are kept for as long as they are useful for answering you, improving Belli or fixing bugs.</p>
 
   <h2>Your choices</h2>
   <ul>
+    <li>Turn the backup off in the app's Settings, which erases the copy kept in your account.</li>
     <li>Delete your account and everything stored in the app from Settings, at any time.</li>
     <li>Turn off camera, photo, notification or tracking access in iOS Settings.</li>
     <li>Ask us by email for a copy of your data, a correction, or the deletion of what is not covered by the in-app deletion, such as measurement data and support messages.</li>
