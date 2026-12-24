@@ -373,6 +373,19 @@
 .d-red {
   background: #ff4d6a;
 }
+.scr .mood .picked:only-child {
+  grid-column: 1 / -1;
+}
+.scr .mood.felt span {
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  height: calc(var(--u) * 66);
+  font-size: calc(var(--u) * 12);
+}
+.scr .mood.felt img {
+  width: calc(var(--u) * 36);
+  height: auto;
+}
 .scr .mood .picked {
   border-color: #15803d;
   background: #e5f8ec;
