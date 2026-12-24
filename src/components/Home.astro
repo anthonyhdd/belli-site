@@ -28,7 +28,7 @@ const T = {
     outTitle: 'Au restaurant, dans la langue du serveur.', outText: 'Belli lit le menu, et te prépare une carte à montrer en cuisine, en six langues.', outLabel: 'La carte restaurant de Belli',
     diaryTitle: 'Trouve ce qui dérange ton ventre.', diaryText: 'Chaque jour, note ce que tu manges et comment tu te sens. Belli te montre ce qui revient souvent. Une piste à montrer à ton médecin, pas un diagnostic.',
     faqTitle: 'Bon à savoir',
-    faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles sont envoyées à OpenAI pour être analysées, puis nous ne les gardons pas. Elles ne servent pas à entraîner ses modèles.'], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
+    faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles servent à te répondre, et c’est tout. Jamais vendues, jamais utilisées pour la pub ni pour entraîner une IA. L’analyse passe par OpenAI, notre fournisseur d’IA, qui peut garder la demande jusqu’à 30 jours pour éviter les abus. Nous, on n’en garde aucune copie sur nos serveurs.', ['Lire la politique de confidentialité', '/confidentialite']], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
     title: 'Belli · Gluten ou lactose ? Une photo suffit',
     desc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent. Téléchargement gratuit sur iPhone.",
     appDesc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent.",
@@ -62,7 +62,7 @@ const T = {
     outTitle: 'Reads the whole menu.', outText: 'Dishes with nothing detected come first, then what to ask about the rest.', outLabel: 'Belli sorts a restaurant menu: 3 of 8 dishes with nothing detected',
     diaryTitle: 'Find what upsets your gut.', diaryText: 'Every day, log what you eat and how you feel. Belli shows you which foods keep coming up. A clue to show your doctor, not a diagnosis.',
     faqTitle: 'Good to know',
-    faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re sent to OpenAI to be analyzed, then we don’t keep them. They aren’t used to train its models.'], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
+    faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re used to answer you, and that’s it. Never sold, never used for ads or to train an AI. The analysis runs through OpenAI, our AI provider, which may keep the request for up to 30 days to prevent abuse. We keep no copy on our servers.', ['Read the privacy policy', '/privacy']], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
     title: 'Belli · Gluten or lactose? Just snap a photo',
     desc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide. Free download on iPhone.',
     appDesc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide.',
@@ -238,7 +238,7 @@ const ld = [
   <section class="faq wrap" id="faq">
     <h2 class="h2 reveal">{t.faqTitle}</h2>
     <div>
-      {t.faq.map(([a, b]) => <details><summary>{a}</summary><p>{b}</p></details>)}
+      {t.faq.map(([a, b, l]) => <details><summary>{a}</summary><p>{b}{l && <> <a href={l[1]}>{l[0]}</a></>}</p></details>)}
     </div>
   </section>
 
@@ -392,6 +392,7 @@ const ld = [
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: '+'; font-weight: 500; font-size: 26px; line-height: 1; color: var(--soft); }
   .faq details[open] summary::after { content: '–'; }
+  .faq details p a { color: var(--ink, #1b1a23); text-decoration: underline; text-underline-offset: 3px; }
   .faq details p { color: var(--dim); padding: 0 44px 22px 0; }
 
   .cta-card { margin-top: 140px; border-radius: 32px; padding: 72px 56px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; color: #fff; position: relative; overflow: hidden; isolation: isolate; min-height: 380px; background: #b97872; box-shadow: var(--shadow-lg); }
