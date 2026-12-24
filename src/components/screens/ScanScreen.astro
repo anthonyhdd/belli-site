@@ -22,8 +22,8 @@ interface Props {
 }
 const { scan: s, lang = 'fr' } = Astro.props;
 const T = {
-  fr: { nav: 'Résultat du scan', by: 'Vérifié par Belli', dish: 'Plat reconnu', where: 'Où ça se trouve', noted: 'Noté dans ton journal ✓', safe: '★ Ajouter à ma liste sûre', ate: 'Tu l’as mangé ? Ça s’est passé comment ?', ateSub: 'Belli s’en sert pour trouver ce qui te dérange', mood: ['Bien', 'Bof', 'Mal'] },
-  en: { nav: 'Scan result', by: 'Checked by Belli', dish: 'Dish recognised', where: 'Where it is', noted: 'Noted in your diary ✓', safe: '★ Save to my safe list', ate: 'Eaten it? How did it go?', ateSub: 'Belli uses it to find what upsets you', mood: ['Good', 'So-so', 'Bad'] },
+  fr: { nav: 'Résultat du scan', by: 'Vérifié par Belli', dish: 'Plat reconnu', where: 'Où ça se trouve', noted: 'Noté dans ton journal ✓', safe: '★ Ajouter à ma liste sûre', ate: 'Tu l’as mangé ? Qu’as-tu ressenti ?', ateSub: 'Belli s’en sert pour trouver ce qui te dérange', fine: 'Rien, tout va bien', felt: ['Gaz', 'Ballonnements', 'Crampes'] },
+  en: { nav: 'Scan result', by: 'Checked by Belli', dish: 'Dish recognised', where: 'Where it is', noted: 'Noted in your diary ✓', safe: '★ Save to my safe list', ate: 'Eaten it? What did you feel?', ateSub: 'Belli uses it to find what upsets you', fine: 'Nothing, all good', felt: ['Gas', 'Bloating', 'Cramps'] },
 }[lang];
 const chips = s.chips ?? [];
 const tChips = 2350;
@@ -105,15 +105,7 @@ const tNote = tChips + chips.length * 150 + 200;
           <div class="mood">
             <span class="picked" data-at={tNote + 900}>
               <i class="d-green" />
-              {T.mood[0]}
-            </span>
-            <span>
-              <i class="d-amber" />
-              {T.mood[1]}
-            </span>
-            <span>
-              <i class="d-red" />
-              {T.mood[2]}
+              {T.fine}
             </span>
           </div>
         </div>
@@ -125,19 +117,13 @@ const tNote = tChips + chips.length * 150 + 200;
       <div class="card ate" data-at={tNote + 250}>
         <b>{T.ate}</b>
         <small>{T.ateSub}</small>
-        <div class="mood">
-          <span>
-            <i class="d-green" />
-            {T.mood[0]}
-          </span>
-          <span>
-            <i class="d-amber" />
-            {T.mood[1]}
-          </span>
-          <span>
-            <i class="d-red" />
-            {T.mood[2]}
-          </span>
+        <div class="mood felt">
+          {['gas', 'bloating', 'cramps'].map((n, i) => (
+            <span>
+              <img src={`/bilan/${n}.webp`} alt="" width="84" height="84" loading="lazy" />
+              {T.felt[i]}
+            </span>
+          ))}
         </div>
       </div>
     )
