@@ -27,7 +27,7 @@ const T = {
     story: ['J’ai la maladie cœliaque. Deux ans et demi après mon diagnostic, mon intestin n’a toujours pas guéri. Et le gluten ne se voit pas dans une assiette : il peut être dans la sauce soja, dans la soupe, dans la farine qui a épaissi la crème.', 'Alors j’ai créé Belli.'], sign: 'Anthony, créateur de Belli', illus: 'Images d’illustration, pas des photos médicales.',
     outTitle: 'Au restaurant, dans la langue du serveur.', outText: 'Belli lit le menu, et te prépare une carte à montrer en cuisine, en six langues.', outLabel: 'La carte restaurant de Belli',
     diaryTitle: 'Trouve ce qui dérange ton ventre.', diaryText: 'Chaque jour, note ce que tu manges et comment tu te sens. Belli te montre ce qui revient souvent. Une piste à montrer à ton médecin, pas un diagnostic.',
-    check: { title: 'Qu’est-ce qui dérange ton ventre ?', text: 'Commence le bilan ici, en 4 questions. Tu continues ensuite dans l’app.', go: 'Commencer le bilan', href: '/fr/bilan/', signs: [['bloating', 'Ballonnements'], ['cramps', 'Crampes'], ['gas', 'Gaz'], ['nausea', 'Nausées']] },
+    check: { title: 'Découvre ce qui dérange ton ventre', text: '4 questions ici, 5 dans l’app.\nPuis ta réponse en vidéo.', go: 'Commencer le bilan', href: '/fr/bilan/' },
     faqTitle: 'Bon à savoir',
     faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles servent à te répondre, et c’est tout. Jamais vendues, jamais utilisées pour la pub ni pour entraîner une IA. L’analyse passe par OpenAI, notre fournisseur d’IA, qui peut garder la demande jusqu’à 30 jours pour éviter les abus. Nous, on n’en garde aucune copie sur nos serveurs.', ['Lire la politique de confidentialité', '/confidentialite']], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
     title: 'Belli · Gluten ou lactose ? Une photo suffit',
@@ -62,7 +62,7 @@ const T = {
     story: ['I have celiac disease. Two and a half years after my diagnosis, my intestine still hasn’t healed. And you can’t see gluten on a plate: it can be in the soy sauce, in the soup, in the flour that thickened the cream.', 'So I built Belli.'], sign: 'Anthony, maker of Belli', illus: 'Illustrations, not medical images.',
     outTitle: 'Reads the whole menu.', outText: 'Dishes with nothing detected come first, then what to ask about the rest.', outLabel: 'Belli sorts a restaurant menu: 3 of 8 dishes with nothing detected',
     diaryTitle: 'Find what upsets your gut.', diaryText: 'Every day, log what you eat and how you feel. Belli shows you which foods keep coming up. A clue to show your doctor, not a diagnosis.',
-    check: { title: 'What upsets your belly?', text: 'Start the check here, with 4 questions. Then continue in the app.', go: 'Start the check', href: '/checkup/', signs: [['bloating', 'Bloating'], ['cramps', 'Cramps'], ['gas', 'Gas'], ['nausea', 'Nausea']] },
+    check: { title: 'Discover what upsets your gut', text: '4 questions here, 5 in the app.\nThen your answer on video.', go: 'Start the check', href: '/checkup/' },
     faqTitle: 'Good to know',
     faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re used to answer you, and that’s it. Never sold, never used for ads or to train an AI. The analysis runs through OpenAI, our AI provider, which may keep the request for up to 30 days to prevent abuse. We keep no copy on our servers.', ['Read the privacy policy', '/privacy']], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
     title: 'Belli · Gluten or lactose? Just snap a photo',
@@ -185,15 +185,18 @@ const ld = [
 
   <!-- BILAN DU VENTRE -->
   <section class="check wrap" id="check">
+    {/* La carte de l'onglet « Ton ventre » de l'app : même image, même badge, même bouton. */}
     <div class="check-card reveal">
+      <a class="check-pic" href={t.check.href} tabindex="-1" aria-hidden="true">
+        <img src="/lancement/bilan-perles.webp" alt="" width="1170" height="640" loading="lazy" />
+        <span class="premium"><svg viewBox="18 14 84 92"><path d="M52 14c26-4 50 16 50 46 0 28-22 48-48 46-20-2-34-16-34-32 0-12 8-18 16-22 8-4 10-8 8-16-2-10 0-20 8-22z" fill="currentColor"></path></svg>Premium</span>
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" fill="currentColor"></path></svg></span>
+      </a>
       <div>
         <h2 class="h2">{t.check.title}</h2>
         <p class="lead">{t.check.text}</p>
         <a class="btn btn-dark" href={t.check.href}>{t.check.go}</a>
       </div>
-      <ul>
-        {t.check.signs.map(([i, l]) => <li><img src={`/bilan/${i}.webp`} alt="" width="84" height="84" loading="lazy" />{l}</li>)}
-      </ul>
     </div>
   </section>
 
@@ -384,11 +387,17 @@ const ld = [
   .phones figcaption b { display: block; color: var(--ink); font-size: 22px; letter-spacing: -0.02em; }
 
   .check { padding-top: 130px; }
-  .check-card { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; padding: 56px; border-radius: 32px; background: radial-gradient(90% 120% at 100% 0%, #ffd9d6, transparent 62%), radial-gradient(80% 120% at 0% 100%, #ffeccf, transparent 60%), #fff5f3; box-shadow: var(--shadow-lg); }
-  .check-card .lead { margin: 16px 0 28px; max-width: 34ch; color: var(--dim); }
-  .check-card .btn { min-height: 58px; padding-inline: 30px; font-size: 17px; }
-  .check-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
-  .check-card li { display: grid; justify-items: center; gap: 8px; padding: 18px 10px; border-radius: 24px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 10px 28px rgba(120, 50, 60, 0.1); font-weight: 700; font-size: 17px; }
+  .check-card { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 48px; padding: 22px 48px 22px 22px; border-radius: 36px; background: #fff; box-shadow: var(--shadow-lg); }
+  .check-card .h2 { text-wrap: balance; }
+  .check-card .lead { margin: 16px 0 28px; white-space: pre-line; max-width: 30ch; color: var(--dim); }
+  .check-card .btn { min-height: 58px; padding-inline: 34px; font-size: 17px; }
+  .check-pic { position: relative; display: block; height: 100%; min-height: 380px; border-radius: 24px; overflow: hidden; background: #d99a86; }
+  .check-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+  .check-card:hover .check-pic img { transform: scale(1.03); }
+  .premium { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px 0 13px; border-radius: 99px; color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 1px 3px rgba(8, 78, 54, 0.72); background: linear-gradient(110deg, #d3b1e5, #c4aded 22%, #82eb9a 62%, #43dc9f); }
+  .premium svg { height: 17px; filter: drop-shadow(0 1px 1px rgba(8, 78, 54, 0.6)); }
+  .play { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; color: #fff; background: rgba(70, 14, 32, 0.42); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 8px 24px rgba(70, 14, 32, 0.28); }
+  .play svg { width: 28px; margin-left: 1px; }
 
   .story { padding-top: 140px; }
   .split { --x: 50%; position: relative; aspect-ratio: 2 / 1; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); }
@@ -441,9 +450,14 @@ const ld = [
 
   @media (max-width: 860px) {
     .check { padding-top: 96px; }
-    .check-card { grid-template-columns: 1fr; gap: 26px; padding: 30px 20px 20px; }
+    .check-card { grid-template-columns: 1fr; gap: 22px; padding: 16px 16px 18px; border-radius: 32px; text-align: center; }
+    .check-card .lead { margin: 10px auto 20px; }
     .check-card .btn { width: 100%; justify-content: center; }
-    .check-card ul { gap: 10px; }
+    .check-pic { min-height: 0; height: auto; aspect-ratio: 1.76; border-radius: 20px; }
+    .premium { top: 12px; left: 12px; height: 30px; padding: 0 13px 0 10px; font-size: 14px; }
+    .premium svg { height: 14px; }
+    .play { right: 12px; bottom: 12px; width: 52px; height: 52px; }
+    .play svg { width: 22px; }
     .veil { background: linear-gradient(180deg, rgba(64, 20, 30, 0.72), rgba(64, 20, 30, 0.5) 55%, rgba(64, 20, 30, 0.1)); }
     .hero-grid { grid-template-columns: 1fr; gap: 36px; padding: 100px 0 48px; min-height: 0; text-align: center; }
     .hero-pill { font-size: 13px; padding: 7px 12px; letter-spacing: -0.02em; margin-bottom: 16px; }
