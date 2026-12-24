@@ -19,9 +19,10 @@ const T = {
     multi: 'Plusieurs réponses possibles', step: 'Question', of: 'sur', next: 'Continuer', last: 'Terminer', back: 'Retour',
     not: 'Ce bilan n’est pas un diagnostic médical. Seul un médecin peut te dire ce que tu as.',
     doneTitle: 'C’est un bon début.', doneNote: 'Ce que tu as noté',
-    goTitle: 'La suite est dans Belli',
-    goText: 'Le bilan complet compte 9 questions. Il te montre le profil le plus proche du tien, et quoi en dire à ton médecin.',
-    where: 'Dans l’app : onglet «&nbsp;Ton ventre&nbsp;», puis «&nbsp;Commencer le bilan&nbsp;».',
+    goTitle: 'Continue dans Belli',
+    goText: 'Encore 5 questions, puis le profil le plus proche du tien, et quoi en dire à ton médecin.',
+    code: 'Ton code pour reprendre', copy: 'Copier', copied: 'Copié',
+    where: 'Dans l’app : onglet «&nbsp;Ton ventre&nbsp;», «&nbsp;Commencer le bilan&nbsp;», puis «&nbsp;J’ai un code du site&nbsp;».',
     price: 'Téléchargement gratuit sur iPhone. Accès complet sur abonnement.',
     qr: 'Scanne avec ton iPhone', edit: 'Modifier mes réponses', clear: 'Tout effacer', kept: 'Tes réponses restent sur cet appareil. On ne les reçoit pas.',
     test: '<b>N’arrête pas le gluten tout de suite.</b> Le test de la maladie cœliaque se fait quand on en mange encore. Parles-en d’abord à ton médecin.',
@@ -41,9 +42,10 @@ const T = {
     multi: 'Pick all that apply', step: 'Question', of: 'of', next: 'Continue', last: 'Finish', back: 'Back',
     not: 'This check is not a medical diagnosis. Only a doctor can tell you what you have.',
     doneTitle: 'That’s a good start.', doneNote: 'Your answers so far',
-    goTitle: 'The rest is in Belli',
-    goText: 'The full check has 9 questions. It shows the profile closest to yours, and what to tell your doctor.',
-    where: 'In the app: “Your gut” tab, then “Start the check”.',
+    goTitle: 'Carry on in Belli',
+    goText: '5 more questions, then the profile closest to yours, and what to tell your doctor.',
+    code: 'Your code to carry on', copy: 'Copy', copied: 'Copied',
+    where: 'In the app: “Your gut” tab, “Start the check”, then “I have a code from the site”.',
     price: 'Free download on iPhone. Full access is a subscription.',
     qr: 'Scan with your iPhone', edit: 'Change my answers', clear: 'Clear everything', kept: 'Your answers stay on this device. We don’t receive them.',
     test: '<b>Don’t stop eating gluten just yet.</b> Celiac testing works while you still eat it. Talk to your doctor first.',
@@ -108,6 +110,10 @@ const n = t.q.length;
             <img src="/app/icon.png" alt="" width="58" height="58" />
             <div><h3>{t.goTitle}</h3><p>{t.goText}</p></div>
           </div>
+          <div class="code">
+            <span><small>{t.code}</small><b data-code></b></span>
+            <button type="button" data-copy data-ok={t.copied}>{t.copy}</button>
+          </div>
           <div class="cta">
             <AppStoreButton campaign="site-checkup" lang={lang} />
             <p class="qr"><img src="/lancement/qr.svg" alt="" width="84" height="84" />{t.qr}</p>
@@ -124,6 +130,7 @@ const n = t.q.length;
 </Base>
 
 <script>
+  import { webCode } from '../scripts/code';
   // Mêmes identifiants que l'app. `v` change si les questions changent : une ancienne sauvegarde est alors oubliée.
   const KEY = 'belli-bilan';
   const V = 1;
@@ -183,6 +190,7 @@ const n = t.q.length;
     const fast = has('timing', 'minutes') && !allergy && !has('diagnosed', 'dx_coeliac');
     // Mêmes garde-fous que l'app : garder le gluten jusqu'au test, sauf si ça ressemble à une allergie.
     const test = has('trigger', 'bread_pasta', 'beer') && !has('timing', 'minutes') && !has('diagnosed', 'dx_coeliac', 'dx_wheat');
+    root.querySelector('[data-code]')!.textContent = webCode(s.answers);
     root.querySelector<HTMLElement>('[data-note="fast"]')!.hidden = !fast;
     root.querySelector<HTMLElement>('[data-note="test"]')!.hidden = !test;
   }
@@ -212,6 +220,13 @@ const n = t.q.length;
     q.querySelector('[data-next]')!.addEventListener('click', next);
   });
   back.addEventListener('click', () => { show(s.step - 1); save(); });
+  const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const copyLabel = copy.textContent;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(webCode(s.answers)); } catch { return; }
+    copy.textContent = copy.dataset.ok!;
+    setTimeout(() => (copy.textContent = copyLabel), 2000);
+  });
   root.querySelector('[data-edit]')!.addEventListener('click', () => { show(0); save(); });
   root.querySelector('[data-clear]')!.addEventListener('click', () => { s = fresh(); try { localStorage.removeItem(KEY); } catch {} fill(); show(0); });
 
@@ -271,6 +286,11 @@ const n = t.q.length;
   .app img { flex: none; border-radius: 15px; box-shadow: 0 6px 18px rgba(20, 19, 27, 0.16); }
   .app h3 { font-size: 21px; }
   .app p { margin-top: 5px; font-size: 15px; line-height: 1.45; color: var(--dim); }
+  .code { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 12px 12px 18px; border-radius: 20px; background: #fff; box-shadow: 0 6px 18px rgba(70, 40, 60, 0.09); }
+  .code small { display: block; font-size: 14px; font-weight: 600; color: var(--soft); line-height: 1.3; }
+  .code b { display: block; font-size: 32px; font-weight: 800; letter-spacing: 0.16em; line-height: 1.15; }
+  .code button { flex: none; min-width: 92px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: #ecebf2; cursor: pointer; }
+  .code button:hover { background: #e0dee9; }
   .cta { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
   .qr { display: flex; align-items: center; gap: 12px; max-width: 200px; font-size: 14px; font-weight: 600; line-height: 1.35; }
   .qr img { border-radius: 12px; }
@@ -298,7 +318,9 @@ const n = t.q.length;
     .note { margin-top: 12px; padding: 11px 14px; font-size: 14.5px; }
     .app { margin-top: 16px; gap: 12px; }
     .app img { width: 50px; height: 50px; }
-    .cta { margin-top: 14px; }
+    .cta { margin-top: 12px; }
+    .code { margin-top: 14px; padding: 8px 8px 8px 16px; }
+    .code b { font-size: 28px; }
     .opts { gap: 8px; margin-top: 14px; }
     .opt { min-height: 112px; font-size: 15px; padding: 10px 8px 12px; border-radius: 20px; }
     .opt img { width: 58px; height: 58px; }
