@@ -5,6 +5,7 @@ import AppStoreButton from '../components/AppStoreButton.astro';
 import ProductHuntBar from '../components/ProductHuntBar.astro';
 import Analytics from '../components/Analytics.astro';
 import { APP_ID, GA_ID, CONTACT, LEGAL, type Lang } from '../config';
+import { RUBRIQUE } from '../data/fiches';
 
 interface Props {
   title: string;
@@ -16,10 +17,13 @@ interface Props {
   alternates?: { fr: string; en: string };
   /** Adresse de référence, quand la page est servie à deux endroits (/ et l'ancienne /en/). */
   canonicalPath?: string;
+  ogType?: string;
+  /** Page à garder hors de Google (404). */
+  noindex?: boolean;
   /** Menu posé sur le décor du haut de page, avec ses liens vers les sections. */
   menu?: [string, string][];
 }
-const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates, canonicalPath, menu } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og.png', lang = 'fr', alternates, canonicalPath, menu, ogType = 'website', noindex = false } = Astro.props;
 const T = {
   fr: {
     disclaimer:
@@ -52,7 +56,8 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     {
       alternates && (
         <>
@@ -66,7 +71,7 @@ const year = new Date().getFullYear();
     <meta name="apple-itunes-app" content={`app-id=${APP_ID}`} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta property="og:site_name" content="Belli" />
     <meta property="og:title" content={title} />
@@ -84,10 +89,10 @@ const year = new Date().getFullYear();
         <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
         <nav class="nav">
           {
-            menu ? menu.map(([label, href]) => <a class="hide-sm" href={href}>{label}</a>) : lang === 'fr' && (
+            menu ? menu.map(([label, href]) => <a class="hide-sm" href={href}>{label}</a>) : (
               <>
-                <a class="hide-sm" href="/gluten/">Gluten</a>
-                <a class="hide-sm" href="/lactose/">Lactose</a>
+                <a class="hide-sm" href={RUBRIQUE[lang].gluten}>Gluten</a>
+                <a class="hide-sm" href={RUBRIQUE[lang].lactose}>Lactose</a>
               </>
             )
           }
@@ -109,23 +114,15 @@ const year = new Date().getFullYear();
         </div>
         <div>
           {
-            lang === 'fr' ? (
-              <>
-                <h4>Questions</h4>
-                <ul>
-                  <li><a href="/gluten/">Contient du gluten ?</a></li>
-                  <li><a href="/lactose/">Contient du lactose ?</a></li>
-                </ul>
-              </>
-            ) : (
-              <>
-                <h4>{T.langTitle}</h4>
-                <ul>
-                  <li><a href={other.en}>English</a></li>
-                  <li><a href={other.fr} hreflang="fr" lang="fr">Français</a></li>
-                </ul>
-              </>
-            )
+<>
+              <h4>{lang === 'fr' ? 'Questions' : 'Food questions'}</h4>
+              <ul>
+                <li><a href={RUBRIQUE[lang].gluten}>{lang === 'fr' ? 'Contient du gluten ?' : 'Is it gluten-free?'}</a></li>
+                <li><a href={RUBRIQUE[lang].lactose}>{lang === 'fr' ? 'Contient du lactose ?' : 'Is it lactose-free?'}</a></li>
+                <li><a href={lang === 'fr' ? '/fr/scanner-gluten/' : '/gluten-scanner-app/'}>{lang === 'fr' ? 'Scanner de gluten' : 'Gluten scanner app'}</a></li>
+                <li><a href={lang === 'fr' ? '/fr/bilan/' : '/checkup/'}>{lang === 'fr' ? 'Bilan du ventre' : 'Gut check'}</a></li>
+              </ul>
+            </>
           }
         </div>
         <div>

@@ -1,0 +1,89 @@
+---
+/** « Scanner de gluten » / « Gluten scanner app » : ce que fait Belli, ce qu'elle ne fait pas. */
+import Base from '../layouts/Base.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import { APP_ID, appStoreUrl, type Lang } from '../config';
+import { RUBRIQUE } from '../data/fiches';
+
+const { lang } = Astro.props as { lang: Lang };
+const P = { fr: '/fr/scanner-gluten/', en: '/gluten-scanner-app/' };
+const t = {
+  fr: {
+    title: 'Scanner de gluten et lactose : l’app iPhone Belli',
+    desc: 'Belli est un scanner de gluten et de lactose pour iPhone. Photo d’un plat, code-barres, étiquette ou menu : ce qu’elle sait lire, et ses limites.',
+    h1: 'Un scanner de gluten pour ton assiette.',
+    lead: 'Belli est une app iPhone qui repère le gluten et le lactose probables à partir d’une photo de plat, d’un code-barres, d’une étiquette ou d’un menu de restaurant.',
+    h2a: 'Ce que Belli sait lire',
+    th: ['Tu scannes', 'Belli te montre'],
+    rows: [['Un plat', 'Le gluten et le lactose probables, et l’ingrédient en cause'], ['Un code-barres', 'Si le produit contient du gluten ou du lactose'], ['Une étiquette', 'Les ingrédients à éviter dans la liste'], ['Un menu', 'Les plats où rien n’est détecté, et quoi demander pour les autres']],
+    h2b: 'Comment ça marche',
+    steps: ['Tu prends la photo avant de manger.', 'Belli répond « détecté », « possible » ou « rien détecté ».', 'Elle te dit où ça se cache, et quoi vérifier.', 'Dans le journal, tu notes ce que tu ressens, pour voir ce qui revient souvent.'],
+    h2c: 'Ce que Belli ne peut pas faire',
+    limits: 'Une photo ne montre ni une friteuse partagée, ni un ingrédient caché. Belli donne une estimation et peut se tromper. Avec la maladie cœliaque, elle ne remplace ni l’étiquette, ni la question en cuisine, ni ton médecin. Elle n’est pas faite pour les allergies.',
+    h2d: 'Qui a créé Belli ?',
+    who: 'Anthony, qui vit avec la maladie cœliaque. Deux ans et demi après son diagnostic, son intestin n’avait toujours pas guéri, alors il a créé Belli.',
+    h2f: 'Questions fréquentes',
+    faq: [['Existe-t-il une application pour détecter le gluten ?', 'Oui. Belli, sur iPhone, estime la présence de gluten et de lactose à partir d’une photo de plat, d’un code-barres, d’une étiquette ou d’un menu. Aucune app ne mesure le gluten réellement présent dans une assiette.'], ['Belli est-elle gratuite ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer.'], ['Belli convient-elle aux personnes cœliaques ?', 'Comme aide, pas comme seule vérification. Elle aide à savoir quoi regarder et quoi demander. Il faut toujours vérifier l’étiquette et interroger la cuisine.'], ['Belli détecte-t-elle aussi le lactose ?', 'Oui, le gluten et le lactose, dans le même scan.'], ['Belli existe-t-elle sur Android ?', 'Pas pour l’instant : iPhone seulement.']],
+    more: ['Contient du gluten ?', 'Contient du lactose ?'],
+  },
+  en: {
+    title: 'Gluten Scanner App for iPhone: Belli',
+    desc: 'Belli is a gluten and lactose scanner for iPhone. Snap a dish, barcode, label or menu: what it can read, how it works, and what it can’t do.',
+    h1: 'A gluten scanner for your plate.',
+    lead: 'Belli is an iPhone app that spots likely gluten and lactose from a photo of a dish, a barcode, an ingredient label or a restaurant menu.',
+    h2a: 'What Belli can read',
+    th: ['You scan', 'Belli shows you'],
+    rows: [['A dish', 'Likely gluten and lactose, and the ingredient behind it'], ['A barcode', 'Whether the product contains gluten or lactose'], ['A label', 'The ingredients to avoid in the list'], ['A menu', 'Dishes with nothing detected first, then what to ask about the rest']],
+    h2b: 'How it works',
+    steps: ['You take the photo before you eat.', 'Belli answers “detected”, “possible” or “nothing detected”.', 'It tells you where it hides, and what to check.', 'In the diary, you log how you feel and see which foods keep coming up.'],
+    h2c: 'What Belli can’t do',
+    limits: 'A photo can’t show a shared fryer or a hidden ingredient. Belli gives an estimate and can be wrong. If you have celiac disease, it doesn’t replace the label, the question to the kitchen, or your doctor. It isn’t meant for allergies.',
+    h2d: 'Who makes Belli?',
+    who: 'Anthony, who has celiac disease. Two and a half years after his diagnosis his intestine still hadn’t healed, so he built Belli.',
+    h2f: 'Common questions',
+    faq: [['Is there an app that detects gluten in food?', 'Yes. Belli, on iPhone, estimates whether food contains gluten or lactose from a photo of a dish, a barcode, a label or a menu. No app can measure the gluten actually present on a plate.'], ['Is Belli free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay.'], ['Is Belli safe for people with celiac disease?', 'Use it as a helper, not as your only check. It helps you know what to look at and what to ask. Always read the label and talk to the kitchen.'], ['Does Belli detect lactose too?', 'Yes, gluten and lactose in the same scan.'], ['Is Belli on Android?', 'Not for now: iPhone only.']],
+    more: ['Is it gluten-free?', 'Is it lactose-free?'],
+  },
+}[lang];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Belli', operatingSystem: 'iOS', applicationCategory: 'HealthApplication', description: t.lead, inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'fr' ? 'EUR' : 'USD' }, url: new URL(P[lang], Astro.site).href, downloadUrl: appStoreUrl(lang), identifier: APP_ID, author: { '@type': 'Person', name: 'Anthony' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+
+<Base title={t.title} description={t.desc} lang={lang} jsonLd={ld} alternates={P} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <article class="wrap sc">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <AppStoreButton campaign={`seo-scanner-${lang}`} lang={lang} />
+    <h2>{t.h2a}</h2>
+    <table>
+      <thead><tr>{t.th.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+      <tbody>{t.rows.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+    </table>
+    <h2>{t.h2b}</h2>
+    <ol>{t.steps.map((x) => <li>{x}</li>)}</ol>
+    <h2>{t.h2c}</h2>
+    <p>{t.limits}</p>
+    <h2>{t.h2d}</h2>
+    <p>{t.who}</p>
+    <h2>{t.h2f}</h2>
+    {t.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="more"><a href={RUBRIQUE[lang].gluten}>{t.more[0]}</a><a href={RUBRIQUE[lang].lactose}>{t.more[1]}</a></p>
+  </article>
+</Base>
+
+<style>
+  .sc { padding-top: 48px; font-size: 18px; line-height: 1.6; }
+  .sc > * { max-width: 760px; }
+  h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.04em; line-height: 1.02; }
+  .lead { margin: 22px 0 28px; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.03em; margin: 60px 0 16px; }
+  h3 { font-size: 20px; margin: 26px 0 6px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; }
+  th, td { padding: 13px 12px 13px 0; border-bottom: 1px solid rgb(0 0 0 / 0.09); vertical-align: top; }
+  thead th { font-size: 13px; color: var(--muted); }
+  tbody th { width: 32%; }
+  ol { padding-left: 22px; display: grid; gap: 8px; }
+  .more { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px 26px; font-weight: 700; }
+</style>

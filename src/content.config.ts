@@ -5,9 +5,7 @@ import { glob } from 'astro/loaders';
  * Une page aliment = une question Google (« X contient-il du gluten / du lactose ? »).
  * Chaque fait affiché doit avoir sa source dans `sources`.
  */
-const aliments = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/aliments' }),
-  schema: z.object({
+const champs = z.object({
     aliment: z.string(), // « Sauce soja »
     question: z.string(), // H1, la requête telle qu'on la tape
     description: z.string().max(165),
@@ -28,7 +26,11 @@ const aliments = defineCollection({
     lies: z.array(z.string()).default([]), // slugs d'autres pages (« gluten/biere »)
     publie: z.coerce.date(),
     misAJour: z.coerce.date().optional(),
-  }),
+    paire: z.string().optional(), // pages anglaises : l'id de la page française équivalente
 });
 
-export const collections = { aliments };
+const aliments = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/aliments' }), schema: champs });
+/** Les mêmes questions en anglais (« Are oats gluten-free? »). */
+const foods = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/foods' }), schema: champs });
+
+export const collections = { aliments, foods };

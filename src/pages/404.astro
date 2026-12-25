@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · Belli" description="This page does not exist." lang="en" noindex>
+  <section class="wrap perdu">
+    <h1>Nothing on this plate.</h1>
+    <p class="lead">This page doesn’t exist, or it has moved.</p>
+    <p><a class="btn btn-dark" href="/">Back to Belli</a></p>
+    <p><a href="/is-it-gluten-free/">Is it gluten-free?</a> · <a href="/is-it-lactose-free/">Is it lactose-free?</a></p>
+    <p lang="fr">Cette page n’existe pas. <a href="/fr/">Aller sur le site français</a></p>
+  </section>
+</Base>
+
+<style>
+  .perdu { padding: 72px 24px 40px; display: grid; gap: 22px; justify-items: start; }
+  .perdu h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -0.04em; }
+</style>
