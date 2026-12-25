@@ -6,14 +6,14 @@ import AppStoreButton from './AppStoreButton.astro';
 import FoodGrid from './FoodGrid.astro';
 import ChatScreen from './screens/ChatScreen.astro';
 import { getCollection } from 'astro:content';
+import { RUBRIQUE } from '../data/fiches';
 import { appStoreUrl, PRODUCT_HUNT_URL, type Lang } from '../config';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-// Les fiches « Est-ce que ça contient… » n'existent qu'en français.
-const aliments = lang === 'fr' ? await getCollection('aliments') : [];
+const aliments = await getCollection(lang === 'fr' ? 'aliments' : 'foods');
 
 const T = {
   fr: {
@@ -29,8 +29,8 @@ const T = {
     diaryTitle: 'Trouve ce qui dérange ton ventre.', diaryText: 'Chaque jour, note ce que tu manges et comment tu te sens. Belli te montre ce qui revient souvent. Une piste à montrer à ton médecin, pas un diagnostic.',
     check: { title: 'Découvre ce qui dérange ton ventre', text: '4 questions ici, 5 dans l’app.\nPuis ta réponse en vidéo.', go: 'Commencer le bilan', href: '/fr/bilan/' },
     faqTitle: 'Bon à savoir',
-    faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles servent à te répondre, et c’est tout. Jamais vendues, jamais utilisées pour la pub ni pour entraîner une IA. L’analyse passe par OpenAI, notre fournisseur d’IA, qui peut garder la demande jusqu’à 30 jours pour éviter les abus. Nous, on n’en garde aucune copie sur nos serveurs.', ['Lire la politique de confidentialité', '/confidentialite']], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
-    title: 'Belli · Gluten ou lactose ? Une photo suffit',
+    faq: [['Est-ce que c’est fiable ?', 'C’est une estimation à partir d’une photo. Belli peut se tromper, et une photo ne montre ni une friteuse partagée ni un ingrédient caché. C’est pour ça que « possible » existe.'], ['J’ai la maladie cœliaque. Je peux m’y fier ?', 'Pas seulement à elle. Vérifie toujours l’étiquette et demande en cuisine. Belli t’aide à savoir quoi demander. Elle n’est pas faite pour les allergies.'], ['Où vont mes photos ?', 'Elles servent à te répondre, et c’est tout. Jamais vendues, jamais utilisées pour la pub ni pour entraîner une IA. L’analyse passe par OpenAI, notre fournisseur d’IA, qui peut garder la demande jusqu’à 30 jours pour éviter les abus. Nous, on n’en garde aucune copie sur nos serveurs.', ['Lire la politique de confidentialité', '/confidentialite/']], ['C’est payant ?', 'Le téléchargement est gratuit. L’accès complet passe par un abonnement, dont le prix est affiché dans l’app avant de payer. iPhone seulement pour l’instant.']],
+    title: 'Belli : scanner gluten et lactose en photo sur iPhone',
     desc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent. Téléchargement gratuit sur iPhone.",
     appDesc: "Prends ton plat, un produit ou un menu en photo : Belli te dit s'il contient du gluten ou du lactose, et où ils se cachent.",
     currency: 'EUR',
@@ -52,7 +52,7 @@ const T = {
     ctaText: 'Prochain repas, prends la photo avant la bouchée.',
   },
   en: {
-    menu: [['The film', '#film'], ['What it does', '#features'], ['Gut check', '#check'], ['My story', '#story'], ['Good to know', '#faq']] as [string, string][],
+    menu: [['The film', '#film'], ['What it does', '#features'], ['Gut check', '#check'], ['My story', '#story'], ['Foods', '#questions'], ['Good to know', '#faq']] as [string, string][],
     pill: 'If Yuka and Whoop had a baby, for your gut',
     filmTitle: 'This isn’t another planet.', filmText: 'It’s a healthy gut. Here is what one bite of gluten can do to it.', filmPlay: 'Watch the film (36 s)',
     hideTitle: 'It tells you where it hides.', hideText: 'Belli doesn’t stop at “contains gluten”. It names the ingredient behind it.', gluten: ['Gluten', 'in the bun'], lactose: ['Lactose', 'in the cheese'], hideLabel: 'Belli’s result for a cheeseburger: gluten and lactose detected',
@@ -64,8 +64,8 @@ const T = {
     diaryTitle: 'Find what upsets your gut.', diaryText: 'Every day, log what you eat and how you feel. Belli shows you which foods keep coming up. A clue to show your doctor, not a diagnosis.',
     check: { title: 'Discover what upsets your gut', text: '4 questions here, 5 in the app.\nThen your answer on video.', go: 'Start the check', href: '/checkup/' },
     faqTitle: 'Good to know',
-    faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re used to answer you, and that’s it. Never sold, never used for ads or to train an AI. The analysis runs through OpenAI, our AI provider, which may keep the request for up to 30 days to prevent abuse. We keep no copy on our servers.', ['Read the privacy policy', '/privacy']], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
-    title: 'Belli · Gluten or lactose? Just snap a photo',
+    faq: [['How accurate is it?', 'It’s an estimate from a photo. Belli can be wrong, and a photo can’t show a shared fryer or a hidden ingredient. That’s why “possible” exists.'], ['I have celiac disease. Can I rely on it?', 'Not on its own. Always check the label and ask the kitchen. Belli helps you know what to ask. It isn’t meant for allergies.'], ['Where do my photos go?', 'They’re used to answer you, and that’s it. Never sold, never used for ads or to train an AI. The analysis runs through OpenAI, our AI provider, which may keep the request for up to 30 days to prevent abuse. We keep no copy on our servers.', ['Read the privacy policy', '/privacy/']], ['Is it free?', 'The download is free. Full access is a subscription, and the price is shown in the app before you pay. iPhone only for now.']],
+    title: 'Belli: Gluten & Lactose Food Scanner App for iPhone',
     desc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide. Free download on iPhone.',
     appDesc: 'Snap a dish, a product or a menu: Belli tells you if it contains gluten or lactose, and where they hide.',
     currency: 'USD',
@@ -87,10 +87,23 @@ const T = {
     ctaText: 'Next meal, take the photo before the bite.',
   },
 };
+// Douze fiches sur l'accueil, les autres dans les rubriques.
+const VEDETTES = lang === 'fr'
+  ? ['gluten/sauce-soja', 'gluten/avoine', 'gluten/frites', 'gluten/riz', 'gluten/biere', 'gluten/sushis', 'gluten/chocolat', 'lactose/beurre', 'lactose/parmesan', 'lactose/mozzarella', 'lactose/yaourt', 'lactose/feta']
+  : ['gluten/soy-sauce', 'gluten/oats', 'gluten/french-fries', 'gluten/rice', 'gluten/beer', 'gluten/sushi', 'gluten/chocolate', 'lactose/butter', 'lactose/parmesan', 'lactose/mozzarella', 'lactose/yogurt', 'lactose/feta'];
+const vedettes = aliments.filter((a) => VEDETTES.includes(a.id));
 const t = T[lang];
 const img = (n: string) => `/lancement/${n}-${lang}.webp`;
 
 const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Belli',
+    url: new URL('/', Astro.site).href,
+    inLanguage: lang,
+    publisher: { '@type': 'Organization', name: 'Belli', url: new URL('/', Astro.site).href, logo: new URL('/app/icon.png', Astro.site).href, sameAs: [PRODUCT_HUNT_URL.split('?')[0], appStoreUrl('en')] },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
@@ -241,6 +254,7 @@ const ld = [
       <h2 class="h2 reveal">{t.chatTitle}</h2>
       <p class="lead reveal" style="--d:1" set:html={t.chatLead} />
       {lang === 'fr' && <a class="text-link reveal" style="--d:2" href="/gluten/sauce-soja/">Lire la réponse complète →</a>}
+      {lang === 'en' && <a class="text-link reveal" style="--d:2" href="/is-it-gluten-free/soy-sauce/">Read the full answer →</a>}
     </div>
   </section>
 
@@ -261,20 +275,21 @@ const ld = [
     </div>
   </section>
 
-  <!-- QUESTIONS (français seulement) -->
+  <!-- QUESTIONS -->
   {
     aliments.length > 0 && (
       <section class="questions wrap" id="questions">
         <div class="q-head">
-          <span class="eyebrow reveal">Les questions qu'on se pose</span>
+          <span class="eyebrow reveal">{lang === 'fr' ? "Les questions qu'on se pose" : 'The questions we all ask'}</span>
           <h2 class="h2 reveal" style="--d:1">
-            Est-ce que ça contient…
+            {lang === 'fr' ? 'Est-ce que ça contient…' : 'Is it safe to eat?'}
           </h2>
           <p class="lead reveal" style="--d:2">
-            Des réponses courtes, sourcées, et les pièges à connaître.
+            {lang === 'fr' ? 'Des réponses courtes, sourcées, et les pièges à connaître.' : 'Short answers with sources, and the traps to know about.'}
           </p>
         </div>
-        <FoodGrid items={aliments} filters />
+        <FoodGrid items={vedettes} filters lang={lang} />
+        <p class="toutes"><a class="text-link" href={RUBRIQUE[lang].gluten}>{lang === 'fr' ? 'Tous les aliments : gluten ou pas ?' : 'All foods: gluten-free or not?'} →</a><a class="text-link" href={RUBRIQUE[lang].lactose}>{lang === 'fr' ? 'Tous les aliments : lactose ou pas ?' : 'All foods: lactose-free or not?'} →</a></p>
       </section>
     )
   }
@@ -331,6 +346,7 @@ const ld = [
 </script>
 
 <style>
+  .toutes { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; }
   .hero { overflow: hidden; background: #b97872; color: #fff; }
   .land { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(64, 20, 30, 0.78), rgba(64, 20, 30, 0.5) 45%, rgba(64, 20, 30, 0.08) 75%); }

@@ -1,13 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { adresse, type Fiche } from '../data/fiches';
+import type { Lang } from '../config';
 import Verdict from './Verdict.astro';
 
 interface Props {
-  items: CollectionEntry<'aliments'>[];
+  items: Fiche[];
+  lang?: Lang;
   filters?: boolean;
 }
-const { items, filters = false } = Astro.props;
-const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.aliment, 'fr'));
+const { items, filters = false, lang = 'fr' } = Astro.props;
+const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.aliment, lang));
 ---
 
 <div class="food-grid-wrap" data-food-grid>
@@ -15,7 +17,7 @@ const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.ali
     filters && (
       <div class="fg-bar reveal">
         <div class="fg-tabs" role="tablist">
-          <button class="on" data-f="all">Tout</button>
+          <button class="on" data-f="all">{lang === 'fr' ? 'Tout' : 'All'}</button>
           <button data-f="gluten">Gluten</button>
           <button data-f="lactose">Lactose</button>
         </div>
@@ -24,7 +26,7 @@ const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.ali
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
-          <input type="search" placeholder="Cherche un aliment" aria-label="Cherche un aliment" />
+          <input type="search" placeholder={lang === 'fr' ? 'Cherche un aliment' : 'Search a food'} aria-label={lang === 'fr' ? 'Cherche un aliment' : 'Search a food'} />
         </label>
       </div>
     )
@@ -33,7 +35,7 @@ const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.ali
     {
       sorted.map((a, i) => (
         <li class="reveal" style={`--d:${i % 4}`} data-a={a.data.allergene} data-name={a.data.aliment.toLowerCase()}>
-          <a class="fg-card" href={`/${a.id}/`}>
+          <a class="fg-card" href={adresse(a)}>
             <span class="fg-tag">{a.data.allergene}</span>
             <strong>{a.data.question}</strong>
             <Verdict verdict={a.data.verdict} label={a.data.verdictLabel} small />
@@ -42,7 +44,7 @@ const sorted = [...items].sort((a, b) => a.data.aliment.localeCompare(b.data.ali
       ))
     }
   </ul>
-  {filters && <p class="fg-empty" hidden>Pas encore de page pour cet aliment. Scanne-le avec Belli.</p>}
+  {filters && <p class="fg-empty" hidden>{lang === 'fr' ? 'Pas encore de page pour cet aliment. Scanne-le avec Belli.' : 'No page for this food yet. Scan it with Belli.'}</p>}
 </div>
 
 <style>

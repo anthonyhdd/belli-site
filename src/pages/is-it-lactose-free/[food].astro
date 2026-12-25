@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Fiche from '../../components/Fiche.astro';
+import { nomFiche } from '../../data/fiches';
+
+export async function getStaticPaths() {
+  const all = await getCollection('foods');
+  const fr = await getCollection('aliments');
+  return all
+    .filter((e) => e.data.allergene === 'lactose')
+    .map((entry) => ({ params: { food: nomFiche(entry.id) }, props: { entry, all, jumelle: fr.find((f) => f.id === entry.data.paire) } }));
+}
+const { entry, all, jumelle } = Astro.props;
+---
+
+<Fiche entry={entry} all={all} jumelle={jumelle} lang="en" />
