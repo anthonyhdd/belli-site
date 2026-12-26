@@ -1,31 +1,34 @@
 ---
-/** Carte restaurant gratuite (textes « strict » de l'app, src/data/cartes.json) + le scan de Belli.
+/** Carte restaurant gratuite (src/data/cartes.json, partie des textes « strict » de l'app) + le scan de Belli.
  *  Tout marche sans compte. Le choix « lactose » reste dans la page, il n'est jamais envoyé. */
 import Base from '../layouts/Base.astro';
 import AppStoreButton from './AppStoreButton.astro';
 import Phone from './Phone.astro';
-import cartes from '../data/cartes.json';
+import textes from '../data/cartes.json';
 import { type Lang } from '../config';
 
 const { lang } = Astro.props as { lang: Lang };
 const P = { fr: '/fr/carte-resto/', en: '/gluten-free-restaurant-card/' };
-const LANGUES = [
-  { id: 'fr', nom: 'Français', gluten: 'Strictement sans gluten', both: 'Sans gluten ni lactose' },
-  { id: 'en', nom: 'English', gluten: 'Strictly gluten-free', both: 'No gluten, no lactose' },
-  { id: 'es', nom: 'Español', gluten: 'Estrictamente sin gluten', both: 'Sin gluten ni lactosa' },
-  { id: 'it', nom: 'Italiano', gluten: 'Rigorosamente senza glutine', both: 'Senza glutine né lattosio' },
-  { id: 'de', nom: 'Deutsch', gluten: 'Streng glutenfrei', both: 'Ohne Gluten und Laktose' },
-  { id: 'pt', nom: 'Português', gluten: 'Estritamente sem glúten', both: 'Sem glúten nem lactose' },
-] as const;
+type Carte = { gluten: string; both: string; titre: string[] };
+/** « both » = tout le texte gluten + la phrase lactose : la carte lactose n'en dit jamais moins. */
+const cartes: Record<string, Carte> = textes;
+/** Nom de la langue dans celle de la page (« Japonais ») et dans la sienne (« 日本語 »). */
+const nom = (id: string, dans: string) => {
+  const n = new Intl.DisplayNames([dans], { type: 'language' }).of(id === 'zh' ? 'zh-Hans' : id) ?? id;
+  return n.charAt(0).toLocaleUpperCase(dans) + n.slice(1);
+};
+const LANGUES = Object.entries(cartes)
+  .map(([id, c]) => ({ id, ...c, ici: nom(id, lang), la: nom(id, id === 'zh' ? 'zh-Hans' : id), dir: id === 'ar' ? ('rtl' as const) : ('ltr' as const) }))
+  .sort((a, b) => a.ici.localeCompare(b.ici, lang));
 const t = {
   fr: {
-    title: 'Carte restaurant sans gluten gratuite, en 6 langues | Belli',
-    desc: 'Une carte à montrer au serveur quand tu es cœliaque : français, anglais, espagnol, italien, allemand, portugais. Gratuite, sans compte, à imprimer.',
+    title: 'Carte restaurant sans gluten gratuite, en 20 langues | Belli',
+    desc: 'Une carte à montrer au serveur quand tu es cœliaque, en 20 langues : anglais, espagnol, italien, japonais, thaï, grec… Gratuite, sans compte, à imprimer.',
     h1: 'Ta carte sans gluten, à montrer au serveur.',
-    lead: 'Pour les cœliaques. Gratuite, sans compte, en six langues.',
+    lead: 'Pour les cœliaques. Gratuite, sans compte, en 20 langues.',
     pick: 'Langue du serveur', lactose: 'J’évite aussi le lactose',
-    full: 'Montrer en grand', print: 'Imprimer', share: 'Partager', copied: 'Lien copié', close: 'Fermer',
-    shareText: 'Une carte sans gluten gratuite à montrer au restaurant, en 6 langues',
+    full: 'Montrer en grand', print: 'Imprimer', share: 'Partager', copied: 'Lien copié', close: 'Fermer', sens: 'Ce que dit la carte',
+    shareText: 'Une carte sans gluten gratuite à montrer au restaurant, en 20 langues',
     scanTitle: 'Et dans l’assiette ?',
     scan: 'Prends le plat ou le menu en photo : Belli repère le gluten probable et te dit dans quel ingrédient il se cache. Les croûtons d’une césar, la farine d’une sauce, la sauce soja.',
     limit: 'Une photo ne montre ni les traces, ni une friteuse partagée. Même quand Belli ne détecte rien, montre la carte.',
@@ -35,13 +38,13 @@ const t = {
     subject: 'Carte resto Belli',
   },
   en: {
-    title: 'Free Gluten-Free Restaurant Card in 6 Languages | Belli',
-    desc: 'A celiac dining card to show your server: English, French, Spanish, Italian, German, Portuguese. Free, no account, ready to print.',
+    title: 'Free Gluten-Free Restaurant Card in 20 Languages | Belli',
+    desc: 'A celiac dining card to show your server, in 20 languages: Spanish, Italian, Japanese, Thai, Greek and more. Free, no account, ready to print.',
     h1: 'Your gluten-free card, to show your server.',
-    lead: 'Made for celiacs. Free, no account, in six languages.',
+    lead: 'Made for celiacs. Free, no account, in 20 languages.',
     pick: 'Your server’s language', lactose: 'I avoid lactose too',
-    full: 'Show full screen', print: 'Print', share: 'Share', copied: 'Link copied', close: 'Close',
-    shareText: 'A free gluten-free card to show at restaurants, in 6 languages',
+    full: 'Show full screen', print: 'Print', share: 'Share', copied: 'Link copied', close: 'Close', sens: 'What the card says',
+    shareText: 'A free gluten-free card to show at restaurants, in 20 languages',
     scanTitle: 'And on the plate?',
     scan: 'Snap the dish or the menu: Belli spots likely gluten and tells you which ingredient it hides in. The croutons in a Caesar, the flour in a sauce, the soy sauce.',
     limit: 'A photo can’t show traces or a shared fryer. Even when Belli detects nothing, show the card.',
@@ -61,26 +64,28 @@ const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subje
       <div class="intro">
         <h1>{t.h1}</h1>
         <p class="lead">{t.lead}</p>
-        <fieldset>
-          <legend>{t.pick}</legend>
-          <div class="langs">
-            {LANGUES.map((l) => (
-              <label lang={l.id}><input type="radio" name="langue" value={l.id} checked={l.id === first} /><span>{l.nom}</span></label>
-            ))}
-          </div>
-        </fieldset>
+        <label class="pick" for="langue">{t.pick}</label>
+        <div class="sel">
+          <select id="langue">
+            {LANGUES.map((l) => <option value={l.id} selected={l.id === first}>{l.ici === l.la ? l.ici : `${l.ici} · ${l.la}`}</option>)}
+          </select>
+        </div>
         <label class="lac"><input type="checkbox" id="lac" /><span>{t.lactose}</span></label>
       </div>
       <div class="side">
         <div class="cartes" aria-live="polite">
-          {LANGUES.flatMap((l) => (['gluten', 'both'] as const).map((k) => (
-            <article class="carte" lang={l.id} data-carte={`${l.id}-${k}`} hidden={!(l.id === first && k === 'gluten')}>
-              <h2>{l[k]}</h2>
-              <p>{cartes[l.id][k]}</p>
+          {LANGUES.flatMap((l) => (['gluten', 'both'] as const).map((k, i) => (
+            <article class="carte" lang={l.id} dir={l.dir} data-carte={`${l.id}-${k}`} hidden={!(l.id === first && k === 'gluten')}>
+              <h2>{l.titre[i]}</h2>
+              <p>{l[k]}</p>
               <small>scanbelli.com</small>
             </article>
           )))}
         </div>
+        <details class="sens">
+          <summary>{t.sens}</summary>
+          {(['gluten', 'both'] as const).map((k) => <p data-sens={k} hidden={k !== 'gluten'}>{cartes[lang][k]}</p>)}
+        </details>
         <div class="actions">
           <button type="button" class="btn btn-dark" data-act="full">{t.full}</button>
           <button type="button" class="btn btn-light" data-act="print">{t.print}</button>
@@ -116,16 +121,19 @@ const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subje
   const root = document.querySelector<HTMLElement>('.cr')!;
   const lac = root.querySelector<HTMLInputElement>('#lac')!;
   const dlg = root.querySelector<HTMLDialogElement>('#grand')!;
-  const radios = [...root.querySelectorAll<HTMLInputElement>('[name=langue]')];
-  const langue = () => radios.find((r) => r.checked)?.value ?? root.dataset.first!;
+  const choix = root.querySelector<HTMLSelectElement>('#langue')!;
+  const langue = () => choix.value;
   const active = () => root.querySelector<HTMLElement>('.carte:not([hidden])')!;
   const maj = () => {
-    const id = `${langue()}-${lac.checked ? 'both' : 'gluten'}`;
+    const sorte = lac.checked ? 'both' : 'gluten';
+    const id = `${langue()}-${sorte}`;
+    root.querySelector<HTMLElement>('.sens')!.hidden = langue() === document.documentElement.lang;
+    root.querySelectorAll<HTMLElement>('[data-sens]').forEach((p) => (p.hidden = p.dataset.sens !== sorte));
     root.querySelectorAll<HTMLElement>('.carte').forEach((c) => (c.hidden = c.dataset.carte !== id));
   };
   // ?l=it : un lien peut ouvrir la carte directement dans une langue.
-  const voulue = radios.find((r) => r.value === new URLSearchParams(location.search).get('l'));
-  if (voulue) voulue.checked = true;
+  const voulue = new URLSearchParams(location.search).get('l');
+  if ([...choix.options].some((o) => o.value === voulue)) choix.value = voulue!;
   maj();
   root.addEventListener('change', maj);
   const mesure = (action: string) => document.dispatchEvent(new CustomEvent('belli:carte', { detail: action }));
@@ -155,20 +163,21 @@ const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subje
   .top { padding-top: 56px; display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 40px 72px; align-items: start; }
   h1 { font-size: clamp(38px, 5vw, 62px); letter-spacing: -0.04em; line-height: 1.03; }
   .intro .lead { margin: 18px 0 32px; }
-  fieldset { border: 0; padding: 0; margin: 0; }
-  legend { font-weight: 700; margin-bottom: 12px; padding: 0; }
-  .langs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .langs label { position: relative; cursor: pointer; }
-  .langs input { position: absolute; opacity: 0; inset: 0; }
-  .langs span { display: block; padding: 11px 18px; border-radius: 999px; background: #fff; font-size: 16px; font-weight: 650; }
-  .langs input:checked + span { background: var(--ink); color: #fff; }
-  .langs input:focus-visible + span { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
+  .pick { display: block; font-weight: 700; margin-bottom: 10px; }
+  .sel { position: relative; max-width: 400px; }
+  .sel::after { content: ''; position: absolute; right: 22px; top: 50%; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 58px; padding: 0 52px 0 22px; border: 0; border-radius: 18px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; font-weight: 650; cursor: pointer; }
+  select:focus-visible { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
+  .sens { margin: 16px 4px 0; color: var(--dim); font-size: 16px; }
+  .sens summary { cursor: pointer; font-weight: 650; padding: 8px 0; }
   .lac { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; min-height: 44px; cursor: pointer; font-weight: 600; }
   .lac input { width: 22px; height: 22px; accent-color: var(--ink); }
   .carte { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 34px 32px 26px; }
   .carte[hidden] { display: none; }
   .carte h2 { font-size: clamp(27px, 3.2vw, 36px); margin-bottom: 18px; }
   .carte p { font-size: 20px; line-height: 1.5; font-weight: 500; }
+  .carte:is(:lang(ar), :lang(th), :lang(ja), :lang(zh), :lang(ko)) h2 { letter-spacing: 0; line-height: 1.3; }
+  .carte:is(:lang(ar), :lang(th)) p { line-height: 1.75; }
   .carte small { display: block; margin-top: 22px; color: var(--soft); font-size: 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .btn-light { background: #fff; color: var(--ink); }
@@ -196,7 +205,7 @@ const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subje
     .actions .btn-light { flex: 1; justify-content: center; }
   }
   @media print {
-    :global(body > :not(main)), :global(.site-header), :global(.site-footer), :global(.ck), :global(main ~ *), .intro, .actions, .scan, .asso, dialog { display: none !important; }
+    :global(body > :not(main)), :global(.site-header), :global(.site-footer), :global(.ck), :global(main ~ *), .intro, .sens, .actions, .scan, .asso, dialog { display: none !important; }
     :global(body), :global(html) { background: #fff !important; }
     .top { display: block; padding: 0; width: 100%; }
     .carte { box-shadow: none; border: 1px dashed #777; border-radius: 5mm; width: 105mm; padding: 7mm; break-inside: avoid; }
