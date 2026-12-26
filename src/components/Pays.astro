@@ -1,0 +1,111 @@
+---
+/** Un guide pays : la carte dans la langue du serveur, les plats pièges, l'étiquetage. */
+import Base from '../layouts/Base.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import cartes from '../data/cartes.json';
+import { PAYS, RUBRIQUE_PAYS, adressePays, type Pays } from '../data/pays';
+import type { Lang } from '../config';
+
+const { pays: p, lang } = Astro.props as { pays: Pays; lang: Lang };
+const T = {
+  fr: { home: '/fr/', crumbs: "Fil d'Ariane", rubrique: 'Voyager sans gluten', h1: `Manger sans gluten ${p.lieu.fr}`, by: 'Par Anthony, cœliaque et créateur de Belli.', updated: 'Mis à jour le', card: 'La carte à montrer en cuisine', cardNote: 'Traduction pas encore relue par un natif. Une erreur ? Écris-moi.', full: 'Montrer en grand ou imprimer', traps: 'Les plats pièges', options: 'Ce que tu peux demander', optionsNote: 'Ces plats se font souvent sans gluten, mais la recette change d’une cuisine à l’autre. Montre la carte à chaque fois.', labels: 'Lire les étiquettes', words: 'Les mots à reconnaître', asso: 'Sur place', sources: 'Sources', more: 'Autres pays', appTitle: 'Un doute devant l’assiette ?', app: 'Prends le plat en photo : Belli te dit s’il contient probablement du gluten, et dans quel ingrédient. Une photo ne montre pas les traces, alors montre aussi la carte.', note: 'Cette page donne des repères généraux et ne remplace pas l’avis d’un médecin ou d’un diététicien. Les recettes et les règles changent : vérifie toujours sur place.' },
+  en: { home: '/', crumbs: 'Breadcrumb', rubrique: 'Gluten-free travel', h1: `Eating gluten-free ${p.lieu.en}`, by: 'By Anthony, who has celiac disease and makes Belli.', updated: 'Updated', card: 'The card to show the kitchen', cardNote: 'Not yet checked by a native speaker. Spotted a mistake? Email me.', full: 'Show full screen or print', traps: 'Dishes that catch people out', options: 'What you can ask for', optionsNote: 'These dishes are often made without gluten, but recipes change from one kitchen to the next. Show the card every time.', labels: 'Reading labels', words: 'Words to recognize', asso: 'Local help', sources: 'Sources', more: 'Other countries', appTitle: 'Not sure about your plate?', app: 'Take a photo of the dish: Belli tells you if it likely contains gluten, and in which ingredient. A photo can’t show traces, so show the card too.', note: 'This page is general information and does not replace advice from a doctor or dietitian. Recipes and rules change: always check on the spot.' },
+}[lang];
+const carte = (cartes as Record<string, { gluten: string; titre: string[] }>)[p.carte];
+const lienCarte = `${lang === 'fr' ? '/fr/carte-resto/' : '/gluten-free-restaurant-card/'}?l=${p.carte}`;
+const url = new URL(adressePays(p, lang), Astro.site).href;
+const date = new Date(p.publie);
+const editeur = { '@type': 'Organization', name: 'Belli', url: new URL('/', Astro.site).href, logo: new URL('/app/icon.png', Astro.site).href };
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Belli', item: new URL(T.home, Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: T.rubrique, item: new URL(RUBRIQUE_PAYS[lang], Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: p.nom[lang], item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: T.h1, description: p.description[lang], datePublished: date.toISOString(), dateModified: date.toISOString(), inLanguage: lang, image: new URL(lang === 'fr' ? '/og.png' : '/og-en.jpg', Astro.site).href, author: editeur, publisher: editeur, citation: p.sources.map((s) => s.url), mainEntityOfPage: url },
+];
+const autres = PAYS.filter((x) => x.id !== p.id);
+---
+
+<Base title={`${T.h1} · Belli`} description={p.description[lang]} jsonLd={ld} lang={lang} alternates={{ fr: adressePays(p, 'fr'), en: adressePays(p, 'en') }} ogType="article" ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <article class="wrap pays">
+    <nav class="crumbs" aria-label={T.crumbs}><a href={T.home}>Belli</a><span>›</span><a href={RUBRIQUE_PAYS[lang]}>{T.rubrique}</a><span>›</span><span aria-current="page">{p.nom[lang]}</span></nav>
+    <header>
+      <h1 set:html={T.h1.replace('gluten-free', '<span class="uni">gluten-free</span>')} />
+      <p class="short">{p.reponse[lang]}</p>
+      <p class="maj">{T.updated} {date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })}. {T.by}</p>
+    </header>
+    <div class="corps">
+      <aside>
+        <h2>{T.card}</h2>
+        <div class="carte" lang={p.carte}><strong>{carte.titre[0]}</strong><p>{carte.gluten}</p></div>
+        <a class="btn btn-dark" href={lienCarte}>{T.full}</a>
+        <p class="petit"><a href="mailto:anthony@blisscoach.app?subject=Carte%20Belli">{T.cardNote}</a></p>
+      </aside>
+      <div class="texte">
+        <section>
+          <h2>{T.traps}</h2>
+          <ul>{p.pieges.map((x) => <li><h3>{x.nom[lang]} {x.local && x.local !== x.nom[lang] && <span lang={p.carte}>{x.local}</span>}</h3><p>{x.detail[lang]} <a class="n" href={`#s${x.src}`}>[{x.src}]</a></p></li>)}</ul>
+        </section>
+        <section>
+          <h2>{T.options}</h2>
+          <p class="avant">{T.optionsNote}</p>
+          <ul>{p.options.map((x) => <li><h3>{x.nom[lang]} {x.local && x.local !== x.nom[lang] && <span lang={p.carte}>{x.local}</span>}</h3><p>{x.detail[lang]} <a class="n" href={`#s${x.src}`}>[{x.src}]</a></p></li>)}</ul>
+        </section>
+        <section>
+          <h2>{T.labels}</h2>
+          {p.etiquettes.map((x) => <p>{x.texte[lang]} <a class="n" href={`#s${x.src}`}>[{x.src}]</a></p>)}
+          {p.mots.length > 0 && <><h3 class="mots-t">{T.words}</h3><dl>{p.mots.map((m) => <div><dt lang={p.carte}>{m.local}</dt><dd>{m.sens[lang]}</dd></div>)}</dl></>}
+        </section>
+        {p.association && <section><h2>{T.asso}</h2><p>{p.association.texte[lang]} <a href={p.association.url} rel="noopener">{p.association.nom}</a></p></section>}
+        <section class="app"><h2>{T.appTitle}</h2><p>{T.app}</p><AppStoreButton campaign={`pays-${lang}-${p.id}`} lang={lang} /></section>
+        <section class="sources"><h2>{T.sources}</h2><ol>{p.sources.map((s, i) => <li id={`s${i + 1}`}><a href={s.url} rel="noopener">{s.titre}</a></li>)}</ol><p class="petit">{T.note}</p></section>
+      </div>
+    </div>
+    <nav class="autres" aria-label={T.more}><h2>{T.more}</h2><p>{autres.map((x) => <a href={adressePays(x, lang)}>{x.nom[lang]}</a>)}</p></nav>
+  </article>
+</Base>
+
+<style>
+  .pays { padding-top: 28px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 40px; }
+  .crumbs a { text-decoration: none; }
+  h1 { font-size: clamp(38px, 5.6vw, 68px); letter-spacing: -0.04em; line-height: 1.03; max-width: 14ch; }
+  h1 :global(.uni) { white-space: nowrap; }
+  .short { font-size: 21px; line-height: 1.5; color: var(--dim); max-width: 56ch; margin-top: 22px; }
+  .maj { margin-top: 18px; font-size: 14px; color: var(--soft); }
+  .corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px 72px; margin-top: 60px; align-items: start; }
+  aside { grid-column: 2; grid-row: 1; position: sticky; top: 88px; }
+  .texte { grid-column: 1; grid-row: 1; }
+  aside h2 { font-size: 22px; margin-bottom: 16px; }
+  .carte { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 26px 24px; margin-bottom: 18px; }
+  .carte strong { display: block; font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
+  .carte p { font-size: 17px; line-height: 1.55; }
+  .carte:lang(th) p { line-height: 1.75; }
+  .petit { font-size: 14px; color: var(--soft); margin-top: 14px; }
+  .petit a { color: inherit; }
+  section { margin-bottom: 60px; }
+  section h2, .autres h2 { font-size: 30px; margin-bottom: 18px; }
+  section ul { list-style: none; margin: 0; padding: 0; }
+  section li h3 { font-size: 19px; }
+  section ul li { padding: 18px 0; border-top: 1px solid var(--hair); }
+  section li h3 span { font-weight: 500; color: var(--soft); margin-left: 6px; }
+  section p { color: var(--dim); line-height: 1.6; margin-top: 6px; max-width: 62ch; }
+  .avant { margin-bottom: 16px; }
+  .n { font-size: 13px; color: var(--soft); text-decoration: none; }
+  .mots-t { font-size: 19px; margin-top: 28px; }
+  dl { margin: 10px 0 0; }
+  dl div { display: flex; gap: 20px; padding: 12px 0; border-top: 1px solid var(--hair); }
+  dt { font-weight: 700; min-width: 9ch; font-size: 19px; }
+  dd { margin: 0; color: var(--dim); }
+  .app :global(a) { margin-top: 20px; }
+  .sources ol { padding-left: 22px; margin: 0; display: grid; gap: 8px; font-size: 15px; }
+  .sources li { scroll-margin-top: 90px; overflow-wrap: anywhere; }
+  .sources a { color: var(--dim); }
+  .autres p { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .autres a { font-weight: 650; padding: 8px 0; }
+  @media (max-width: 960px) {
+    .corps { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+    aside, .texte { grid-column: 1; grid-row: auto; position: static; }
+  }
+</style>

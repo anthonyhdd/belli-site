@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { PAYS, RUBRIQUE_PAYS, adressePays } from '../data/pays';
+import type { Lang } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  fr: { title: 'Voyager sans gluten : guides par pays et carte resto · Belli', desc: 'Plats pièges, mots à reconnaître et carte gratuite à montrer en cuisine : 10 guides pour voyager quand on est cœliaque.', h1: 'Voyager sans gluten', lead: 'Les plats pièges de chaque pays, et la carte à montrer en cuisine dans la bonne langue.', carte: 'Voir la carte dans les 20 langues', lien: '/fr/carte-resto/' },
+  en: { title: 'Gluten-free travel: country guides and dining card · Belli', desc: 'Dishes to watch for, words to recognize and a free card to show the kitchen: 10 guides for traveling with celiac disease.', h1: 'Gluten-free travel', lead: 'The dishes that catch people out in each country, and the card to show the kitchen in the right language.', carte: 'See the card in all 20 languages', lien: '/gluten-free-restaurant-card/' },
+}[lang];
+const tries = [...PAYS].sort((a, b) => a.nom[lang].localeCompare(b.nom[lang], lang));
+---
+
+<Base title={t.title} description={t.desc} lang={lang} alternates={RUBRIQUE_PAYS} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <div class="wrap idx">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <ul>{tries.map((p) => <li><a href={adressePays(p, lang)}><strong>{p.nom[lang]}</strong><span>{p.pieges.slice(0, 3).map((x) => x.nom[lang]).join(', ')}</span></a></li>)}</ul>
+    <a class="btn btn-dark" href={t.lien}>{t.carte}</a>
+  </div>
+</Base>
+
+<style>
+  .idx { padding-top: 56px; }
+  h1 { font-size: clamp(38px, 5.6vw, 68px); letter-spacing: -0.04em; line-height: 1.03; }
+  .lead { margin: 18px 0 40px; max-width: 48ch; }
+  ul { list-style: none; margin: 0 0 40px; padding: 0; }
+  li { border-top: 1px solid var(--hair); }
+  li a { display: grid; grid-template-columns: 200px 1fr; gap: 6px 32px; padding: 22px 0; text-decoration: none; }
+  li strong { font-size: 22px; }
+  li a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  li span { color: var(--soft); align-self: center; }
+  @media (max-width: 640px) { li a { grid-template-columns: 1fr; } }
+</style>

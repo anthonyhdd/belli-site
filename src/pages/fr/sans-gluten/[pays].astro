@@ -1,0 +1,8 @@
+---
+import Pays from '../../../components/Pays.astro';
+import { PAYS } from '../../../data/pays';
+export const getStaticPaths = () => PAYS.map((pays) => ({ params: { pays: pays.slug.fr }, props: { pays } }));
+const { pays } = Astro.props;
+---
+
+<Pays pays={pays} lang="fr" />
