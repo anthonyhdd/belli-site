@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import '../styles/screens.css';
 import AppStoreButton from '../components/AppStoreButton.astro';
-import ProductHuntBar from '../components/ProductHuntBar.astro';
 import Analytics from '../components/Analytics.astro';
 import { APP_ID, GA_ID, CONTACT, LEGAL, type Lang } from '../config';
 import { RUBRIQUE } from '../data/fiches';
@@ -83,7 +82,6 @@ const year = new Date().getFullYear();
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
   <body class:list={{ 'over-hero': menu }}>
-    <ProductHuntBar lang={lang} />
     <header class:list={['site-header', { 'on-hero': menu }]}>
       <div class="wrap">
         <a class="brand" href={home}><img src="/app/icon.png" alt="" width="34" height="34" />Belli</a>
