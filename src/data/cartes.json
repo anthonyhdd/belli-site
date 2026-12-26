@@ -5,7 +5,7 @@
       "No gluten, no lactose"
     ],
     "gluten": "I must avoid gluten as strictly as someone with celiac disease: even a crumb makes me sick. No wheat, barley, rye, spelt or anything made with them: bread, pasta, flour, breadcrumbs, batter, regular soy sauce, beer. Please use clean utensils and a separate fryer. Thank you!",
-    "both": "I must avoid gluten as strictly as someone with celiac disease: even a crumb makes me sick. No wheat, barley, rye, spelt or anything made with them: bread, pasta, flour, breadcrumbs, batter, regular soy sauce, beer. I cannot have lactose either: no milk, cream, butter, fresh cheese or yogurt, even in sauces. Please use clean utensils and a separate fryer. Thank you!"
+    "both": "I must avoid gluten as strictly as someone with celiac disease: even a crumb makes me sick. No wheat, barley, rye, spelt or anything made with them: bread, pasta, flour, breadcrumbs, batter, regular soy sauce, beer. I cannot have lactose either: no milk, cream, butter, fresh cheese, yogurt or ice cream, even in sauces and desserts. Please use clean utensils and a separate fryer. Thank you!"
   },
   "fr": {
     "titre": [
@@ -13,7 +13,7 @@
       "Sans gluten ni lactose"
     ],
     "gluten": "Je dois éviter le gluten aussi strictement qu'un cœliaque : une miette suffit à me rendre malade. Pas de blé, d'orge, de seigle, d'épeautre ni rien qui en contient : pain, pâtes, farine, chapelure, pâte à frire, sauce soja classique, bière. Merci d'utiliser des ustensiles propres et une friteuse à part.",
-    "both": "Je dois éviter le gluten aussi strictement qu'un cœliaque : une miette suffit à me rendre malade. Pas de blé, d'orge, de seigle, d'épeautre ni rien qui en contient : pain, pâtes, farine, chapelure, pâte à frire, sauce soja classique, bière. Je ne peux pas non plus consommer de lactose : pas de lait, de crème, de beurre, de fromage frais ni de yaourt, même dans les sauces. Merci d'utiliser des ustensiles propres et une friteuse à part."
+    "both": "Je dois éviter le gluten aussi strictement qu'un cœliaque : une miette suffit à me rendre malade. Pas de blé, d'orge, de seigle, d'épeautre ni rien qui en contient : pain, pâtes, farine, chapelure, pâte à frire, sauce soja classique, bière. Je ne peux pas non plus consommer de lactose : pas de lait, de crème, de beurre, de fromage frais, de yaourt ni de glace, même dans les sauces et les desserts. Merci d'utiliser des ustensiles propres et une friteuse à part."
   },
   "es": {
     "titre": [
@@ -21,7 +21,7 @@
       "Sin gluten ni lactosa"
     ],
     "gluten": "Debo evitar el gluten tan estrictamente como una persona celíaca: una miga basta para hacerme daño. Nada de trigo, cebada, centeno, espelta ni nada que los contenga: pan, pasta, harina, pan rallado, rebozados, salsa de soja normal, cerveza. Por favor, use utensilios limpios y una freidora aparte. ¡Gracias!",
-    "both": "Debo evitar el gluten tan estrictamente como una persona celíaca: una miga basta para hacerme daño. Nada de trigo, cebada, centeno, espelta ni nada que los contenga: pan, pasta, harina, pan rallado, rebozados, salsa de soja normal, cerveza. Tampoco puedo tomar lactosa: nada de leche, nata (crema), mantequilla, queso fresco ni yogur, ni siquiera en salsas. Por favor, use utensilios limpios y una freidora aparte. ¡Gracias!"
+    "both": "Debo evitar el gluten tan estrictamente como una persona celíaca: una miga basta para hacerme daño. Nada de trigo, cebada, centeno, espelta ni nada que los contenga: pan, pasta, harina, pan rallado, rebozados, salsa de soja normal, cerveza. Tampoco puedo tomar lactosa: nada de leche, nata (crema), mantequilla, queso fresco, yogur ni helado, ni siquiera en salsas y postres. Por favor, use utensilios limpios y una freidora aparte. ¡Gracias!"
   },
   "it": {
     "titre": [
@@ -29,7 +29,7 @@
       "Senza glutine né lattosio"
     ],
     "gluten": "Devo evitare il glutine in modo rigoroso, come una persona celiaca: basta una briciola per farmi stare male. Niente grano, orzo, segale, farro né nulla che li contenga: pane, pasta, farina, pangrattato, pastella, salsa di soia classica, birra. Per favore usate utensili puliti e una friggitrice a parte. Grazie!",
-    "both": "Devo evitare il glutine in modo rigoroso, come una persona celiaca: basta una briciola per farmi stare male. Niente grano, orzo, segale, farro né nulla che li contenga: pane, pasta, farina, pangrattato, pastella, salsa di soia classica, birra. Non posso assumere nemmeno il lattosio: niente latte, panna, burro, formaggi freschi o yogurt, nemmeno nelle salse. Per favore usate utensili puliti e una friggitrice a parte. Grazie!"
+    "both": "Devo evitare il glutine in modo rigoroso, come una persona celiaca: basta una briciola per farmi stare male. Niente grano, orzo, segale, farro né nulla che li contenga: pane, pasta, farina, pangrattato, pastella, salsa di soia classica, birra. Non posso assumere nemmeno il lattosio: niente latte, panna, burro, formaggi freschi, yogurt o gelato, nemmeno nelle salse e nei dolci. Per favore usate utensili puliti e una friggitrice a parte. Grazie!"
   },
   "de": {
     "titre": [
@@ -37,7 +37,7 @@
       "Ohne Gluten und Laktose"
     ],
     "gluten": "Ich muss Gluten so streng meiden wie jemand mit Zöliakie: Schon ein Krümel macht mich krank. Kein Weizen, keine Gerste, kein Roggen, kein Dinkel und nichts daraus: Brot, Nudeln, Mehl, Paniermehl, Backteig, normale Sojasauce, Bier. Bitte sauberes Kochgeschirr und Besteck sowie eine separate Fritteuse verwenden. Vielen Dank!",
-    "both": "Ich muss Gluten so streng meiden wie jemand mit Zöliakie: Schon ein Krümel macht mich krank. Kein Weizen, keine Gerste, kein Roggen, kein Dinkel und nichts daraus: Brot, Nudeln, Mehl, Paniermehl, Backteig, normale Sojasauce, Bier. Ich vertrage auch keine Laktose: keine Milch, keine Sahne, keine Butter, kein Frischkäse und kein Joghurt, auch nicht in Saucen. Bitte sauberes Kochgeschirr und Besteck sowie eine separate Fritteuse verwenden. Vielen Dank!"
+    "both": "Ich muss Gluten so streng meiden wie jemand mit Zöliakie: Schon ein Krümel macht mich krank. Kein Weizen, keine Gerste, kein Roggen, kein Dinkel und nichts daraus: Brot, Nudeln, Mehl, Paniermehl, Backteig, normale Sojasauce, Bier. Ich vertrage auch keine Laktose: keine Milch, keine Sahne, keine Butter, kein Frischkäse, kein Joghurt und kein Eis, auch nicht in Saucen und Desserts. Bitte sauberes Kochgeschirr und Besteck sowie eine separate Fritteuse verwenden. Vielen Dank!"
   },
   "pt": {
     "titre": [
@@ -45,7 +45,7 @@
       "Sem glúten nem lactose"
     ],
     "gluten": "Tenho de evitar o glúten com o mesmo rigor de uma pessoa celíaca: basta uma migalha para me fazer mal. Nada de trigo, cevada, centeio, espelta nem nada que os contenha: pão, massa (macarrão), farinha, pão ralado (farinha de rosca), polme (massa para fritar), molho de soja normal, cerveja. Por favor, use utensílios limpos e uma fritadeira à parte. Agradeço a sua ajuda!",
-    "both": "Tenho de evitar o glúten com o mesmo rigor de uma pessoa celíaca: basta uma migalha para me fazer mal. Nada de trigo, cevada, centeio, espelta nem nada que os contenha: pão, massa (macarrão), farinha, pão ralado (farinha de rosca), polme (massa para fritar), molho de soja normal, cerveja. Também não posso consumir lactose: nada de leite, natas (creme de leite), manteiga, queijo fresco nem iogurte, nem mesmo em molhos. Por favor, use utensílios limpos e uma fritadeira à parte. Agradeço a sua ajuda!"
+    "both": "Tenho de evitar o glúten com o mesmo rigor de uma pessoa celíaca: basta uma migalha para me fazer mal. Nada de trigo, cevada, centeio, espelta nem nada que os contenha: pão, massa (macarrão), farinha, pão ralado (farinha de rosca), polme (massa para fritar), molho de soja normal, cerveja. Também não posso consumir lactose: nada de leite, natas (creme de leite), manteiga, queijo fresco, iogurte nem gelado (sorvete), nem mesmo em molhos e sobremesas. Por favor, use utensílios limpos e uma fritadeira à parte. Agradeço a sua ajuda!"
   },
   "nl": {
     "titre": [
@@ -53,7 +53,7 @@
       "Geen gluten, geen lactose"
     ],
     "gluten": "Ik moet gluten net zo strikt vermijden als iemand met coeliakie: zelfs een kruimel maakt me ziek. Geen tarwe, gerst, rogge, spelt of iets wat daarvan gemaakt is: brood, pasta, bloem, paneermeel, beslag, gewone sojasaus, bier. Gebruik alstublieft schoon keukengerei en een aparte frituurpan. Dank u wel!",
-    "both": "Ik moet gluten net zo strikt vermijden als iemand met coeliakie: zelfs een kruimel maakt me ziek. Geen tarwe, gerst, rogge, spelt of iets wat daarvan gemaakt is: brood, pasta, bloem, paneermeel, beslag, gewone sojasaus, bier. Ik verdraag ook geen lactose: geen melk, room, boter, verse kaas of yoghurt, ook niet in sauzen. Gebruik alstublieft schoon keukengerei en een aparte frituurpan. Dank u wel!"
+    "both": "Ik moet gluten net zo strikt vermijden als iemand met coeliakie: zelfs een kruimel maakt me ziek. Geen tarwe, gerst, rogge, spelt of iets wat daarvan gemaakt is: brood, pasta, bloem, paneermeel, beslag, gewone sojasaus, bier. Ik verdraag ook geen lactose: geen melk, room, boter, verse kaas, yoghurt of ijs, ook niet in sauzen en desserts. Gebruik alstublieft schoon keukengerei en een aparte frituurpan. Dank u wel!"
   },
   "sv": {
     "titre": [
@@ -61,7 +61,7 @@
       "Utan gluten och laktos"
     ],
     "gluten": "Jag måste undvika gluten lika strikt som en person med celiaki: även en smula gör mig sjuk. Inget vete, korn, råg, dinkel eller något som innehåller dem: bröd, pasta, mjöl, ströbröd, frityrsmet, vanlig sojasås, öl. Använd rena köksredskap och en separat fritös. Tack!",
-    "both": "Jag måste undvika gluten lika strikt som en person med celiaki: även en smula gör mig sjuk. Inget vete, korn, råg, dinkel eller något som innehåller dem: bröd, pasta, mjöl, ströbröd, frityrsmet, vanlig sojasås, öl. Jag tål inte heller laktos: ingen mjölk, grädde, smör, färskost eller yoghurt, inte heller i såser. Använd rena köksredskap och en separat fritös. Tack!"
+    "both": "Jag måste undvika gluten lika strikt som en person med celiaki: även en smula gör mig sjuk. Inget vete, korn, råg, dinkel eller något som innehåller dem: bröd, pasta, mjöl, ströbröd, frityrsmet, vanlig sojasås, öl. Jag tål inte heller laktos: ingen mjölk, grädde, smör, färskost, yoghurt eller glass, inte heller i såser och desserter. Använd rena köksredskap och en separat fritös. Tack!"
   },
   "da": {
     "titre": [
@@ -69,7 +69,7 @@
       "Uden gluten og laktose"
     ],
     "gluten": "Jeg skal undgå gluten lige så strengt som en person med cøliaki: selv en krumme gør mig syg. Ingen hvede, byg, rug, spelt eller noget, der indeholder dem: brød, pasta, mel, rasp, frituredej, almindelig sojasauce, øl. Brug venligst rene køkkenredskaber og en separat frituregryde. Tak!",
-    "both": "Jeg skal undgå gluten lige så strengt som en person med cøliaki: selv en krumme gør mig syg. Ingen hvede, byg, rug, spelt eller noget, der indeholder dem: brød, pasta, mel, rasp, frituredej, almindelig sojasauce, øl. Jeg kan heller ikke tåle laktose: ingen mælk, fløde, smør, friskost eller yoghurt, heller ikke i saucer. Brug venligst rene køkkenredskaber og en separat frituregryde. Tak!"
+    "both": "Jeg skal undgå gluten lige så strengt som en person med cøliaki: selv en krumme gør mig syg. Ingen hvede, byg, rug, spelt eller noget, der indeholder dem: brød, pasta, mel, rasp, frituredej, almindelig sojasauce, øl. Jeg kan heller ikke tåle laktose: ingen mælk, fløde, smør, friskost, yoghurt eller is, heller ikke i saucer og desserter. Brug venligst rene køkkenredskaber og en separat frituregryde. Tak!"
   },
   "pl": {
     "titre": [
@@ -77,7 +77,7 @@
       "Bez glutenu i laktozy"
     ],
     "gluten": "Muszę unikać glutenu tak ściśle jak osoba z celiakią: nawet okruszek mi szkodzi. Żadnej pszenicy, jęczmienia, żyta, orkiszu ani niczego, co je zawiera: chleba, makaronu, mąki, bułki tartej, ciasta do smażenia, zwykłego sosu sojowego, piwa. Proszę używać czystych naczyń i przyborów oraz osobnej frytownicy. Dziękuję!",
-    "both": "Muszę unikać glutenu tak ściśle jak osoba z celiakią: nawet okruszek mi szkodzi. Żadnej pszenicy, jęczmienia, żyta, orkiszu ani niczego, co je zawiera: chleba, makaronu, mąki, bułki tartej, ciasta do smażenia, zwykłego sosu sojowego, piwa. Nie mogę też jeść laktozy: żadnego mleka, śmietany, masła, twarogu, świeżych serów ani jogurtu, także w sosach. Proszę używać czystych naczyń i przyborów oraz osobnej frytownicy. Dziękuję!"
+    "both": "Muszę unikać glutenu tak ściśle jak osoba z celiakią: nawet okruszek mi szkodzi. Żadnej pszenicy, jęczmienia, żyta, orkiszu ani niczego, co je zawiera: chleba, makaronu, mąki, bułki tartej, ciasta do smażenia, zwykłego sosu sojowego, piwa. Nie mogę też jeść laktozy: żadnego mleka, śmietany, masła, twarogu, świeżych serów, jogurtu ani lodów, także w sosach i deserach. Proszę używać czystych naczyń i przyborów oraz osobnej frytownicy. Dziękuję!"
   },
   "cs": {
     "titre": [
@@ -85,7 +85,7 @@
       "Bez lepku a laktózy"
     ],
     "gluten": "Musím se vyhýbat lepku stejně přísně jako člověk s celiakií: i drobeček mi udělá špatně. Žádná pšenice, žádný ječmen, žádné žito, žádná špalda ani nic, co je obsahuje: chléb, těstoviny, mouka, strouhanka, těstíčko na smažení, běžná sójová omáčka, pivo. Použijte prosím čisté nádobí a náčiní a samostatnou fritézu. Děkuji!",
-    "both": "Musím se vyhýbat lepku stejně přísně jako člověk s celiakií: i drobeček mi udělá špatně. Žádná pšenice, žádný ječmen, žádné žito, žádná špalda ani nic, co je obsahuje: chléb, těstoviny, mouka, strouhanka, těstíčko na smažení, běžná sójová omáčka, pivo. Nesmím ani laktózu: žádné mléko, žádná smetana, žádné máslo, žádný čerstvý sýr ani jogurt, a to ani v omáčkách. Použijte prosím čisté nádobí a náčiní a samostatnou fritézu. Děkuji!"
+    "both": "Musím se vyhýbat lepku stejně přísně jako člověk s celiakií: i drobeček mi udělá špatně. Žádná pšenice, žádný ječmen, žádné žito, žádná špalda ani nic, co je obsahuje: chléb, těstoviny, mouka, strouhanka, těstíčko na smažení, běžná sójová omáčka, pivo. Nesmím ani laktózu: žádné mléko, žádná smetana, žádné máslo, žádný čerstvý sýr, jogurt ani zmrzlina, a to ani v omáčkách a dezertech. Použijte prosím čisté nádobí a náčiní a samostatnou fritézu. Děkuji!"
   },
   "hr": {
     "titre": [
@@ -93,7 +93,7 @@
       "Bez glutena i laktoze"
     ],
     "gluten": "Moram izbjegavati gluten jednako strogo kao osoba s celijakijom: i od jedne mrvice mi pozli. Bez pšenice, ječma, raži, pira i svega što ih sadrži: kruh, tjestenina, brašno, krušne mrvice, tijesto za pohanje, obični sojin umak, pivo. Molim vas, koristite čisto posuđe i pribor te zasebnu fritezu. Hvala!",
-    "both": "Moram izbjegavati gluten jednako strogo kao osoba s celijakijom: i od jedne mrvice mi pozli. Bez pšenice, ječma, raži, pira i svega što ih sadrži: kruh, tjestenina, brašno, krušne mrvice, tijesto za pohanje, obični sojin umak, pivo. Ne smijem jesti ni laktozu: bez mlijeka, vrhnja, maslaca, svježeg sira i jogurta, ni u umacima. Molim vas, koristite čisto posuđe i pribor te zasebnu fritezu. Hvala!"
+    "both": "Moram izbjegavati gluten jednako strogo kao osoba s celijakijom: i od jedne mrvice mi pozli. Bez pšenice, ječma, raži, pira i svega što ih sadrži: kruh, tjestenina, brašno, krušne mrvice, tijesto za pohanje, obični sojin umak, pivo. Ne smijem jesti ni laktozu: bez mlijeka, vrhnja, maslaca, svježeg sira, jogurta i sladoleda, ni u umacima i desertima. Molim vas, koristite čisto posuđe i pribor te zasebnu fritezu. Hvala!"
   },
   "el": {
     "titre": [
@@ -101,7 +101,7 @@
       "Χωρίς γλουτένη και λακτόζη"
     ],
     "gluten": "Πρέπει να αποφεύγω τη γλουτένη τόσο αυστηρά όσο ένα άτομο με κοιλιοκάκη: ακόμη και ένα ψίχουλο με αρρωσταίνει. Όχι σιτάρι, κριθάρι, σίκαλη, ντίνκελ ή οτιδήποτε τα περιέχει: ψωμί, ζυμαρικά, αλεύρι, τριμμένη φρυγανιά, κουρκούτι, κοινή σάλτσα σόγιας, μπίρα. Παρακαλώ χρησιμοποιήστε καθαρά σκεύη και ξεχωριστή φριτέζα. Ευχαριστώ!",
-    "both": "Πρέπει να αποφεύγω τη γλουτένη τόσο αυστηρά όσο ένα άτομο με κοιλιοκάκη: ακόμη και ένα ψίχουλο με αρρωσταίνει. Όχι σιτάρι, κριθάρι, σίκαλη, ντίνκελ ή οτιδήποτε τα περιέχει: ψωμί, ζυμαρικά, αλεύρι, τριμμένη φρυγανιά, κουρκούτι, κοινή σάλτσα σόγιας, μπίρα. Δεν κάνει να τρώω ούτε λακτόζη: όχι γάλα, κρέμα γάλακτος, βούτυρο, φρέσκο τυρί ή γιαούρτι, ούτε μέσα σε σάλτσες. Παρακαλώ χρησιμοποιήστε καθαρά σκεύη και ξεχωριστή φριτέζα. Ευχαριστώ!"
+    "both": "Πρέπει να αποφεύγω τη γλουτένη τόσο αυστηρά όσο ένα άτομο με κοιλιοκάκη: ακόμη και ένα ψίχουλο με αρρωσταίνει. Όχι σιτάρι, κριθάρι, σίκαλη, ντίνκελ ή οτιδήποτε τα περιέχει: ψωμί, ζυμαρικά, αλεύρι, τριμμένη φρυγανιά, κουρκούτι, κοινή σάλτσα σόγιας, μπίρα. Δεν κάνει να τρώω ούτε λακτόζη: όχι γάλα, κρέμα γάλακτος, βούτυρο, φρέσκο τυρί, γιαούρτι ή παγωτό, ούτε μέσα σε σάλτσες και γλυκά. Παρακαλώ χρησιμοποιήστε καθαρά σκεύη και ξεχωριστή φριτέζα. Ευχαριστώ!"
   },
   "tr": {
     "titre": [
@@ -109,7 +109,7 @@
       "Glutensiz ve laktozsuz"
     ],
     "gluten": "Glutenden bir çölyak hastası kadar sıkı şekilde kaçınmam gerekiyor: bir kırıntı bile beni hasta eder. Buğday, arpa, çavdar, kavuzlu buğday (siyez dahil) ve bunları içeren hiçbir şey yiyemem: ekmek, makarna, bulgur, un, galeta unu, kızartma hamuru, normal soya sosu, bira. Lütfen temiz mutfak gereçleri ve ayrı bir fritöz kullanın. Teşekkür ederim!",
-    "both": "Glutenden bir çölyak hastası kadar sıkı şekilde kaçınmam gerekiyor: bir kırıntı bile beni hasta eder. Buğday, arpa, çavdar, kavuzlu buğday (siyez dahil) ve bunları içeren hiçbir şey yiyemem: ekmek, makarna, bulgur, un, galeta unu, kızartma hamuru, normal soya sosu, bira. Laktoz da tüketemiyorum: süt, krema, tereyağı, taze peynir ve yoğurt yiyemem, soslarda bile. Lütfen temiz mutfak gereçleri ve ayrı bir fritöz kullanın. Teşekkür ederim!"
+    "both": "Glutenden bir çölyak hastası kadar sıkı şekilde kaçınmam gerekiyor: bir kırıntı bile beni hasta eder. Buğday, arpa, çavdar, kavuzlu buğday (siyez dahil) ve bunları içeren hiçbir şey yiyemem: ekmek, makarna, bulgur, un, galeta unu, kızartma hamuru, normal soya sosu, bira. Laktoz da tüketemiyorum: süt, krema, tereyağı, taze peynir, yoğurt ve dondurma yiyemem, soslarda ve tatlılarda bile. Lütfen temiz mutfak gereçleri ve ayrı bir fritöz kullanın. Teşekkür ederim!"
   },
   "ar": {
     "titre": [
@@ -117,7 +117,7 @@
       "ممنوع الغلوتين واللاكتوز"
     ],
     "gluten": "يجب أن أتجنب الغلوتين بنفس صرامة المصابين بالداء البطني (السيلياك): حتى فتات الخبز يسبب لي المرض. لا قمح ولا شعير ولا جاودار ولا حنطة سبلت (العلس) ولا أي شيء يحتوي عليها: الخبز، المعكرونة، البرغل، السميد، الطحين، البقسماط، عجينة القلي، صلصة الصويا العادية، البيرة. من فضلكم استخدموا أدوات مطبخ نظيفة ومقلاة منفصلة بزيت منفصل. شكرًا لكم!",
-    "both": "يجب أن أتجنب الغلوتين بنفس صرامة المصابين بالداء البطني (السيلياك): حتى فتات الخبز يسبب لي المرض. لا قمح ولا شعير ولا جاودار ولا حنطة سبلت (العلس) ولا أي شيء يحتوي عليها: الخبز، المعكرونة، البرغل، السميد، الطحين، البقسماط، عجينة القلي، صلصة الصويا العادية، البيرة. ولا يمكنني أيضًا تناول اللاكتوز: لا حليب ولا كريمة ولا زبدة ولا جبن طازج ولا لبن زبادي، حتى في الصلصات. من فضلكم استخدموا أدوات مطبخ نظيفة ومقلاة منفصلة بزيت منفصل. شكرًا لكم!"
+    "both": "يجب أن أتجنب الغلوتين بنفس صرامة المصابين بالداء البطني (السيلياك): حتى فتات الخبز يسبب لي المرض. لا قمح ولا شعير ولا جاودار ولا حنطة سبلت (العلس) ولا أي شيء يحتوي عليها: الخبز، المعكرونة، البرغل، السميد، الطحين، البقسماط، عجينة القلي، صلصة الصويا العادية، البيرة. ولا يمكنني أيضًا تناول اللاكتوز: لا حليب ولا كريمة ولا زبدة ولا جبن طازج ولا لبن زبادي ولا آيس كريم، حتى في الصلصات والحلويات. من فضلكم استخدموا أدوات مطبخ نظيفة ومقلاة منفصلة بزيت منفصل. شكرًا لكم!"
   },
   "ja": {
     "titre": [
@@ -125,7 +125,7 @@
       "グルテン・乳糖は食べられません"
     ],
     "gluten": "私はセリアック病の人と同じように、グルテンを厳しく避けなければなりません。パンくず一つでも体調を崩します。小麦、大麦、ライ麦、スペルト小麦と、それらを含むものは一切食べられません：パン、麺類（うどん、ラーメン、パスタなど）、小麦粉、パン粉、天ぷらなどの衣、醤油（小麦不使用と表示されたものを除く）、麦茶、ビール。小麦が付いていない清潔な調理器具を使ってください。揚げ物には、小麦を使った料理と共用していない油と鍋を使ってください。よろしくお願いします。",
-    "both": "私はセリアック病の人と同じように、グルテンを厳しく避けなければなりません。パンくず一つでも体調を崩します。小麦、大麦、ライ麦、スペルト小麦と、それらを含むものは一切食べられません：パン、麺類（うどん、ラーメン、パスタなど）、小麦粉、パン粉、天ぷらなどの衣、醤油（小麦不使用と表示されたものを除く）、麦茶、ビール。乳糖も摂取できません。牛乳、生クリーム、バター、フレッシュチーズ、ヨーグルトは、ソースに入っている場合も食べられません。小麦が付いていない清潔な調理器具を使ってください。揚げ物には、小麦を使った料理と共用していない油と鍋を使ってください。よろしくお願いします。"
+    "both": "私はセリアック病の人と同じように、グルテンを厳しく避けなければなりません。パンくず一つでも体調を崩します。小麦、大麦、ライ麦、スペルト小麦と、それらを含むものは一切食べられません：パン、麺類（うどん、ラーメン、パスタなど）、小麦粉、パン粉、天ぷらなどの衣、醤油（小麦不使用と表示されたものを除く）、麦茶、ビール。乳糖も摂取できません。牛乳、生クリーム、バター、フレッシュチーズ、ヨーグルト、アイスクリームは、ソースやデザートに入っている場合も食べられません。小麦が付いていない清潔な調理器具を使ってください。揚げ物には、小麦を使った料理と共用していない油と鍋を使ってください。よろしくお願いします。"
   },
   "zh": {
     "titre": [
@@ -133,7 +133,7 @@
       "不能吃麸质和乳糖"
     ],
     "gluten": "我必须像乳糜泻患者一样严格避免麸质（面筋蛋白）：哪怕一点面包屑也会让我生病。我不能吃小麦、大麦、黑麦、斯佩尔特小麦以及任何含有它们的食物：面包、面条、意大利面、饺子皮、面粉、面包糠、油炸面糊、酱油（包括生抽、老抽）、啤酒。请使用干净的厨具，并用单独的油锅。谢谢！",
-    "both": "我必须像乳糜泻患者一样严格避免麸质（面筋蛋白）：哪怕一点面包屑也会让我生病。我不能吃小麦、大麦、黑麦、斯佩尔特小麦以及任何含有它们的食物：面包、面条、意大利面、饺子皮、面粉、面包糠、油炸面糊、酱油（包括生抽、老抽）、啤酒。我也不能摄入乳糖：不能食用牛奶、奶油、黄油、新鲜奶酪和酸奶，酱汁里也不行。请使用干净的厨具，并用单独的油锅。谢谢！"
+    "both": "我必须像乳糜泻患者一样严格避免麸质（面筋蛋白）：哪怕一点面包屑也会让我生病。我不能吃小麦、大麦、黑麦、斯佩尔特小麦以及任何含有它们的食物：面包、面条、意大利面、饺子皮、面粉、面包糠、油炸面糊、酱油（包括生抽、老抽）、啤酒。我也不能摄入乳糖：不能食用牛奶、奶油、黄油、新鲜奶酪、酸奶和冰淇淋，酱汁和甜点里也不行。请使用干净的厨具，并用单独的油锅。谢谢！"
   },
   "ko": {
     "titre": [
@@ -141,7 +141,7 @@
       "글루텐·유당 불가"
     ],
     "gluten": "저는 셀리악병 환자처럼 글루텐을 엄격하게 피해야 합니다. 빵 부스러기 하나만 먹어도 몸이 아픕니다. 밀, 보리, 호밀, 스펠트밀과 이것이 들어간 음식은 전혀 먹을 수 없습니다: 빵, 밀가루 면, 파스타, 밀가루, 빵가루, 튀김옷, 간장(진간장, 양조간장 등), 고추장, 보리차, 맥주. 깨끗한 조리 도구와 별도의 튀김기를 사용해 주세요. 감사합니다!",
-    "both": "저는 셀리악병 환자처럼 글루텐을 엄격하게 피해야 합니다. 빵 부스러기 하나만 먹어도 몸이 아픕니다. 밀, 보리, 호밀, 스펠트밀과 이것이 들어간 음식은 전혀 먹을 수 없습니다: 빵, 밀가루 면, 파스타, 밀가루, 빵가루, 튀김옷, 간장(진간장, 양조간장 등), 고추장, 보리차, 맥주. 유당도 먹을 수 없습니다: 우유, 크림, 버터, 생치즈, 요구르트는 소스에 들어간 것도 안 됩니다. 깨끗한 조리 도구와 별도의 튀김기를 사용해 주세요. 감사합니다!"
+    "both": "저는 셀리악병 환자처럼 글루텐을 엄격하게 피해야 합니다. 빵 부스러기 하나만 먹어도 몸이 아픕니다. 밀, 보리, 호밀, 스펠트밀과 이것이 들어간 음식은 전혀 먹을 수 없습니다: 빵, 밀가루 면, 파스타, 밀가루, 빵가루, 튀김옷, 간장(진간장, 양조간장 등), 고추장, 보리차, 맥주. 유당도 먹을 수 없습니다: 우유, 크림, 버터, 생치즈, 요구르트, 아이스크림은 소스나 디저트에 들어간 것도 안 됩니다. 깨끗한 조리 도구와 별도의 튀김기를 사용해 주세요. 감사합니다!"
   },
   "th": {
     "titre": [
@@ -149,7 +149,7 @@
       "ห้ามมีกลูเตนและแลคโตส"
     ],
     "gluten": "ผู้ถือบัตรนี้ต้องหลีกเลี่ยงกลูเตนอย่างเคร่งครัดเหมือนผู้ป่วยโรคเซลิแอค แม้แต่เศษขนมปังเพียงนิดเดียวก็ทำให้ป่วยได้ ห้ามใส่ข้าวสาลี ข้าวบาร์เลย์ ข้าวไรย์ ข้าวสเปลท์ หรือสิ่งที่มีส่วนผสมเหล่านี้ เช่น ขนมปัง พาสต้า บะหมี่ แป้งสาลี เกล็ดขนมปัง แป้งชุบทอด ซีอิ๊วทุกชนิด ซอสปรุงรส ซอสหอยนางรม เบียร์ กรุณาใช้อุปกรณ์ครัวที่สะอาด และใช้กระทะกับน้ำมันทอดแยกต่างหาก ขอบคุณมาก",
-    "both": "ผู้ถือบัตรนี้ต้องหลีกเลี่ยงกลูเตนอย่างเคร่งครัดเหมือนผู้ป่วยโรคเซลิแอค แม้แต่เศษขนมปังเพียงนิดเดียวก็ทำให้ป่วยได้ ห้ามใส่ข้าวสาลี ข้าวบาร์เลย์ ข้าวไรย์ ข้าวสเปลท์ หรือสิ่งที่มีส่วนผสมเหล่านี้ เช่น ขนมปัง พาสต้า บะหมี่ แป้งสาลี เกล็ดขนมปัง แป้งชุบทอด ซีอิ๊วทุกชนิด ซอสปรุงรส ซอสหอยนางรม เบียร์ และกินแลคโตสไม่ได้ ห้ามใส่นม (รวมถึงนมข้นจืดและนมข้นหวาน) ครีม เนย ชีสสด หรือโยเกิร์ต รวมถึงในซอสด้วย กรุณาใช้อุปกรณ์ครัวที่สะอาด และใช้กระทะกับน้ำมันทอดแยกต่างหาก ขอบคุณมาก"
+    "both": "ผู้ถือบัตรนี้ต้องหลีกเลี่ยงกลูเตนอย่างเคร่งครัดเหมือนผู้ป่วยโรคเซลิแอค แม้แต่เศษขนมปังเพียงนิดเดียวก็ทำให้ป่วยได้ ห้ามใส่ข้าวสาลี ข้าวบาร์เลย์ ข้าวไรย์ ข้าวสเปลท์ หรือสิ่งที่มีส่วนผสมเหล่านี้ เช่น ขนมปัง พาสต้า บะหมี่ แป้งสาลี เกล็ดขนมปัง แป้งชุบทอด ซีอิ๊วทุกชนิด ซอสปรุงรส ซอสหอยนางรม เบียร์ และกินแลคโตสไม่ได้ ห้ามใส่นม (รวมถึงนมข้นจืดและนมข้นหวาน) ครีม เนย ชีสสด โยเกิร์ต หรือไอศกรีม รวมถึงในซอสและของหวานด้วย กรุณาใช้อุปกรณ์ครัวที่สะอาด และใช้กระทะกับน้ำมันทอดแยกต่างหาก ขอบคุณมาก"
   },
   "vi": {
     "titre": [
@@ -157,6 +157,6 @@
       "Không gluten, không lactose"
     ],
     "gluten": "Tôi phải tránh gluten nghiêm ngặt như người mắc bệnh celiac: chỉ một mẩu vụn bánh mì cũng làm tôi bị bệnh. Không lúa mì, lúa mạch, lúa mạch đen, lúa mì spelt hay bất cứ món gì có chứa chúng: bánh mì, mì sợi, mì ống, bột mì, bột chiên xù, bột chiên giòn, mọi loại nước tương (xì dầu), bia. Xin hãy dùng dụng cụ nấu sạch và chảo dầu chiên riêng. Xin cảm ơn!",
-    "both": "Tôi phải tránh gluten nghiêm ngặt như người mắc bệnh celiac: chỉ một mẩu vụn bánh mì cũng làm tôi bị bệnh. Không lúa mì, lúa mạch, lúa mạch đen, lúa mì spelt hay bất cứ món gì có chứa chúng: bánh mì, mì sợi, mì ống, bột mì, bột chiên xù, bột chiên giòn, mọi loại nước tương (xì dầu), bia. Tôi cũng không ăn được lactose: không sữa, kem sữa, bơ làm từ sữa, phô mai tươi hay sữa chua, kể cả trong nước sốt. Xin hãy dùng dụng cụ nấu sạch và chảo dầu chiên riêng. Xin cảm ơn!"
+    "both": "Tôi phải tránh gluten nghiêm ngặt như người mắc bệnh celiac: chỉ một mẩu vụn bánh mì cũng làm tôi bị bệnh. Không lúa mì, lúa mạch, lúa mạch đen, lúa mì spelt hay bất cứ món gì có chứa chúng: bánh mì, mì sợi, mì ống, bột mì, bột chiên xù, bột chiên giòn, mọi loại nước tương (xì dầu), bia. Tôi cũng không ăn được lactose: không sữa, kem sữa, bơ làm từ sữa, phô mai tươi, sữa chua hay kem lạnh, kể cả trong nước sốt và món tráng miệng. Xin hãy dùng dụng cụ nấu sạch và chảo dầu chiên riêng. Xin cảm ơn!"
   }
 }
