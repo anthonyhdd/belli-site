@@ -46,7 +46,6 @@ const enabled = /^G-[A-Z0-9]+$/.test(GA_ID);
           if (!on) return;
           var a = e.target.closest('a[href]'); if (!a) return;
           if (a.dataset.appstore) gtag('event', 'app_store_click', { placement: a.dataset.appstore, transport_type: 'beacon' });
-          else if (a.href.indexOf('producthunt.com') > -1) gtag('event', 'product_hunt_click', { transport_type: 'beacon' });
         }, true);
         document.addEventListener('belli:film', function () { if (on) gtag('event', 'film_play'); });
         // Carte resto : full, print ou share, jamais la langue ni le lactose.

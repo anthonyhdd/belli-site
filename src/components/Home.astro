@@ -36,7 +36,7 @@ const T = {
     currency: 'EUR',
     h1: 'Vérifie avant la&nbsp;bouchée.',
     heroLead: "Une photo de ton plat, et Belli te montre le gluten et le lactose probables. Puis regarde où va ton repas.",
-    qr: 'Ou scanne avec ton iPhone', ph: ['Belli est sur', 'Voir Belli sur Product Hunt'],
+    qr: 'Ou scanne avec ton iPhone',
     modesLabel: 'Ce que Belli sait lire',
     modes: ['Plat', 'Code-barres', 'Étiquette', 'Menu'],
     video: { src: '/lancement/app-fr.mp4', poster: '/lancement/app-fr.jpg' },
@@ -71,7 +71,7 @@ const T = {
     currency: 'USD',
     h1: 'Check before the&nbsp;bite.',
     heroLead: 'One photo of your plate shows likely gluten and lactose. Then watch where your meal goes.',
-    qr: 'Or scan with your iPhone', ph: ['We’re live on', 'See Belli on Product Hunt'],
+    qr: 'Or scan with your iPhone',
     modesLabel: 'What Belli can read',
     modes: ['Dish', 'Barcode', 'Label', 'Menu'],
     video: { src: '/lancement/app-en.mp4', poster: '/lancement/app-en.jpg' },
@@ -142,9 +142,6 @@ const ld = [
         <ul class="modes" aria-label={t.modesLabel}>
           {t.modes.map((m) => <li>{m}</li>)}
         </ul>
-        <div class="extras">
-          <a class="ph-badge" href={PRODUCT_HUNT_URL} aria-label={t.ph[1]}><i aria-hidden="true">P</i><span><small>{t.ph[0]}</small>Product Hunt</span></a>
-        </div>
       </div>
       <div class="hero-visual">
         <Phone width={318} video={t.video} label={t.videoLabel} />
@@ -359,14 +356,8 @@ const ld = [
   .glass { min-height: 58px; color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.36); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .glass:hover { background: rgba(255, 255, 255, 0.28); }
   .modes { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 28px 0 0; font-size: 15px; font-weight: 700; text-shadow: 0 1px 12px rgba(58, 20, 32, 0.6); }
-  .extras { display: flex; margin-top: 28px; }
   .cta-card .qr { display: flex; align-items: center; gap: 12px; margin: 0; max-width: 210px; font-size: 15px; line-height: 1.35; }
   .qr img { border-radius: 12px; flex: none; }
-  .ph-badge { display: none; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; border-radius: 18px; background: #fff; color: #d9411e; text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; text-align: left; transition: transform 0.25s var(--ease); }
-  .ph-badge:hover { transform: translateY(-2px); }
-  :global(html.ph-live) .ph-badge { display: inline-flex; }
-  .ph-badge i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #d9411e; color: #fff; font-style: normal; font-size: 21px; letter-spacing: 0; }
-  .ph-badge small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--dim); }
   .hero-visual { display: grid; place-items: center; }
 
   .film { padding-top: 110px; text-align: center; }
@@ -480,7 +471,6 @@ const ld = [
     .hero h1 { margin-bottom: 16px; }
     .hero .lead { margin-inline: auto; font-size: 18px; }
     .hero-cta, .modes, .extras { justify-content: center; }
-    .extras { margin-top: 18px; }
     .cta-card .qr { display: none; }
     .get { justify-items: start; }
     .hero-cta { margin-top: 24px; }
