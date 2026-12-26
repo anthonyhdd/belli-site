@@ -196,7 +196,7 @@ const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subje
     .actions .btn-light { flex: 1; justify-content: center; }
   }
   @media print {
-    :global(.site-header), :global(.site-footer), :global(.ck), :global(main ~ *), .intro, .actions, .scan, .asso, dialog { display: none !important; }
+    :global(body > :not(main)), :global(.site-header), :global(.site-footer), :global(.ck), :global(main ~ *), .intro, .actions, .scan, .asso, dialog { display: none !important; }
     :global(body), :global(html) { background: #fff !important; }
     .top { display: block; padding: 0; width: 100%; }
     .carte { box-shadow: none; border: 1px dashed #777; border-radius: 5mm; width: 105mm; padding: 7mm; break-inside: avoid; }
