@@ -1,0 +1,26 @@
+{
+  "en": {
+    "gluten": "I must avoid gluten as strictly as someone with celiac disease: even a crumb makes me sick. No wheat, barley, rye, spelt or anything made with them: bread, pasta, flour, breadcrumbs, batter, regular soy sauce, beer. Please use clean utensils and a separate fryer. Thank you!",
+    "both": "I must avoid gluten as strictly as someone with celiac disease, and I cannot have lactose. No wheat, barley, rye or anything made with them (bread, pasta, flour, batter, soy sauce, beer), and no milk, cream, butter, fresh cheese or yogurt, even in sauces. Please use clean utensils and a separate fryer. Thank you!"
+  },
+  "fr": {
+    "gluten": "Je dois éviter le gluten aussi strictement qu'un cœliaque : une miette suffit à me rendre malade. Pas de blé, d'orge, de seigle, d'épeautre ni rien qui en contient : pain, pâtes, farine, chapelure, pâte à frire, sauce soja classique, bière. Merci d'utiliser des ustensiles propres et une friteuse à part.",
+    "both": "Je dois éviter le gluten aussi strictement qu'un cœliaque, et je ne peux pas consommer de lactose. Pas de blé, d'orge, de seigle ni rien qui en contient (pain, pâtes, farine, pâte à frire, sauce soja, bière), ni lait, crème, beurre, fromage frais ou yaourt, même dans les sauces. Merci d'utiliser des ustensiles propres et une friteuse à part."
+  },
+  "es": {
+    "gluten": "Debo evitar el gluten tan estrictamente como un celíaco: una miga basta para hacerme daño. Nada de trigo, cebada, centeno, espelta ni nada que los contenga: pan, pasta, harina, pan rallado, rebozados, salsa de soja normal, cerveza. Por favor, use utensilios limpios y una freidora aparte. ¡Gracias!",
+    "both": "Debo evitar el gluten tan estrictamente como un celíaco, y no puedo tomar lactosa. Nada de trigo, cebada, centeno ni nada que los contenga (pan, pasta, harina, rebozados, salsa de soja, cerveza), ni leche, nata, mantequilla, queso fresco o yogur, tampoco en salsas. Por favor, use utensilios limpios y una freidora aparte. ¡Gracias!"
+  },
+  "it": {
+    "gluten": "Devo evitare il glutine con la stessa attenzione di un celiaco: basta una briciola per farmi stare male. Niente grano, orzo, segale, farro né nulla che li contenga: pane, pasta, farina, pangrattato, pastella, salsa di soia classica, birra. Per favore usate utensili puliti e una friggitrice a parte. Grazie!",
+    "both": "Devo evitare il glutine con la stessa attenzione di un celiaco, e non posso assumere lattosio. Niente grano, orzo, segale né nulla che li contenga (pane, pasta, farina, pastella, salsa di soia, birra), né latte, panna, burro, formaggi freschi o yogurt, anche nelle salse. Per favore usate utensili puliti e una friggitrice a parte. Grazie!"
+  },
+  "de": {
+    "gluten": "Ich muss Gluten so streng meiden wie jemand mit Zöliakie: Schon ein Krümel macht mich krank. Kein Weizen, keine Gerste, kein Roggen, kein Dinkel und nichts daraus: Brot, Nudeln, Mehl, Paniermehl, Backteig, normale Sojasauce, Bier. Bitte saubere Küchengeräte und eine eigene Fritteuse verwenden. Vielen Dank!",
+    "both": "Ich muss Gluten so streng meiden wie jemand mit Zöliakie und vertrage keine Laktose. Kein Weizen, keine Gerste, kein Roggen und nichts daraus (Brot, Nudeln, Mehl, Backteig, Sojasauce, Bier), keine Milch, Sahne, Butter, kein Frischkäse oder Joghurt, auch nicht in Saucen. Bitte saubere Küchengeräte und eine eigene Fritteuse verwenden. Vielen Dank!"
+  },
+  "pt": {
+    "gluten": "Tenho de evitar o glúten com o mesmo rigor de um celíaco: basta uma migalha para me fazer mal. Nada de trigo, cevada, centeio, espelta nem nada que os contenha: pão, massa, farinha, pão ralado, polme, molho de soja normal, cerveja. Por favor, use utensílios limpos e uma fritadeira à parte. Obrigado!",
+    "both": "Tenho de evitar o glúten com o mesmo rigor de um celíaco, e não posso consumir lactose. Nada de trigo, cevada, centeio nem nada que os contenha (pão, massa, farinha, polme, molho de soja, cerveja), nem leite, natas, manteiga, queijo fresco ou iogurte, incluindo em molhos. Por favor, use utensílios limpos e uma fritadeira à parte. Obrigado!"
+  }
+}

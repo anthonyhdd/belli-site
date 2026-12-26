@@ -1,0 +1,207 @@
+---
+/** Carte restaurant gratuite (textes « strict » de l'app, src/data/cartes.json) + le scan de Belli.
+ *  Tout marche sans compte. Le choix « lactose » reste dans la page, il n'est jamais envoyé. */
+import Base from '../layouts/Base.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import Phone from './Phone.astro';
+import cartes from '../data/cartes.json';
+import { type Lang } from '../config';
+
+const { lang } = Astro.props as { lang: Lang };
+const P = { fr: '/fr/carte-resto/', en: '/gluten-free-restaurant-card/' };
+const LANGUES = [
+  { id: 'fr', nom: 'Français', gluten: 'Strictement sans gluten', both: 'Sans gluten ni lactose' },
+  { id: 'en', nom: 'English', gluten: 'Strictly gluten-free', both: 'No gluten, no lactose' },
+  { id: 'es', nom: 'Español', gluten: 'Estrictamente sin gluten', both: 'Sin gluten ni lactosa' },
+  { id: 'it', nom: 'Italiano', gluten: 'Rigorosamente senza glutine', both: 'Senza glutine né lattosio' },
+  { id: 'de', nom: 'Deutsch', gluten: 'Streng glutenfrei', both: 'Ohne Gluten und Laktose' },
+  { id: 'pt', nom: 'Português', gluten: 'Estritamente sem glúten', both: 'Sem glúten nem lactose' },
+] as const;
+const t = {
+  fr: {
+    title: 'Carte restaurant sans gluten gratuite, en 6 langues | Belli',
+    desc: 'Une carte à montrer au serveur quand tu es cœliaque : français, anglais, espagnol, italien, allemand, portugais. Gratuite, sans compte, à imprimer.',
+    h1: 'Ta carte sans gluten, à montrer au serveur.',
+    lead: 'Pour les cœliaques. Gratuite, sans compte, en six langues.',
+    pick: 'Langue du serveur', lactose: 'J’évite aussi le lactose',
+    full: 'Montrer en grand', print: 'Imprimer', share: 'Partager', copied: 'Lien copié', close: 'Fermer',
+    shareText: 'Une carte sans gluten gratuite à montrer au restaurant, en 6 langues',
+    scanTitle: 'Et dans l’assiette ?',
+    scan: 'Prends le plat ou le menu en photo : Belli repère le gluten probable et te dit dans quel ingrédient il se cache. Les croûtons d’une césar, la farine d’une sauce, la sauce soja.',
+    limit: 'Une photo ne montre ni les traces, ni une friteuse partagée. Même quand Belli ne détecte rien, montre la carte.',
+    scanLabel: 'Résultat d’un scan Belli : une salade césar, gluten possible dans les croûtons',
+    who: 'Je suis Anthony. Je suis cœliaque, et j’ai créé Belli deux ans et demi après mon diagnostic, parce que mon intestin n’avait toujours pas guéri.',
+    asso: 'Tu gères une association, un groupe ou un restaurant ?', assoText: 'Partage la carte librement. Je peux aussi t’en préparer une avec ton logo, gratuitement.', assoBtn: 'M’écrire',
+    subject: 'Carte resto Belli',
+  },
+  en: {
+    title: 'Free Gluten-Free Restaurant Card in 6 Languages | Belli',
+    desc: 'A celiac dining card to show your server: English, French, Spanish, Italian, German, Portuguese. Free, no account, ready to print.',
+    h1: 'Your gluten-free card, to show your server.',
+    lead: 'Made for celiacs. Free, no account, in six languages.',
+    pick: 'Your server’s language', lactose: 'I avoid lactose too',
+    full: 'Show full screen', print: 'Print', share: 'Share', copied: 'Link copied', close: 'Close',
+    shareText: 'A free gluten-free card to show at restaurants, in 6 languages',
+    scanTitle: 'And on the plate?',
+    scan: 'Snap the dish or the menu: Belli spots likely gluten and tells you which ingredient it hides in. The croutons in a Caesar, the flour in a sauce, the soy sauce.',
+    limit: 'A photo can’t show traces or a shared fryer. Even when Belli detects nothing, show the card.',
+    scanLabel: 'A Belli scan result: a Caesar salad, possible gluten in the croutons',
+    who: 'I’m Anthony. I have celiac disease, and I built Belli two and a half years after my diagnosis, because my intestine still hadn’t healed.',
+    asso: 'Do you run a charity, a group or a restaurant?', assoText: 'Share the card freely. I can also make you one with your logo, for free.', assoBtn: 'Email me',
+    subject: 'Belli restaurant card',
+  },
+}[lang];
+const first = lang === 'fr' ? 'en' : 'es';
+const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.subject)}`;
+---
+
+<Base title={t.title} description={t.desc} lang={lang} alternates={P} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <div class="cr" data-first={first} data-share={t.shareText} data-copied={t.copied}>
+    <section class="wrap top">
+      <div class="intro">
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <fieldset>
+          <legend>{t.pick}</legend>
+          <div class="langs">
+            {LANGUES.map((l) => (
+              <label lang={l.id}><input type="radio" name="langue" value={l.id} checked={l.id === first} /><span>{l.nom}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="lac"><input type="checkbox" id="lac" /><span>{t.lactose}</span></label>
+      </div>
+      <div class="side">
+        <div class="cartes" aria-live="polite">
+          {LANGUES.flatMap((l) => (['gluten', 'both'] as const).map((k) => (
+            <article class="carte" lang={l.id} data-carte={`${l.id}-${k}`} hidden={!(l.id === first && k === 'gluten')}>
+              <h2>{l[k]}</h2>
+              <p>{cartes[l.id][k]}</p>
+              <small>scanbelli.com</small>
+            </article>
+          )))}
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-dark" data-act="full">{t.full}</button>
+          <button type="button" class="btn btn-light" data-act="print">{t.print}</button>
+          <button type="button" class="btn btn-light" data-act="share">{t.share}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap scan">
+      <Phone width={270} capture={{ src: `/lancement/caesar-${lang}.webp`, dark: true }} label={t.scanLabel} />
+      <div>
+        <h2 class="h2">{t.scanTitle}</h2>
+        <p class="lead">{t.scan}</p>
+        <p class="limit">{t.limit}</p>
+        <AppStoreButton campaign={`carte-resto-${lang}`} lang={lang} />
+        <p class="who">{t.who}</p>
+      </div>
+    </section>
+
+    <section class="wrap asso">
+      <h2>{t.asso}</h2>
+      <p>{t.assoText} <a href={mail}>{t.assoBtn}</a></p>
+    </section>
+
+    <dialog id="grand" aria-label={t.full}>
+      <div class="gd"></div>
+      <button type="button" class="btn btn-dark" data-act="close">{t.close}</button>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.cr')!;
+  const lac = root.querySelector<HTMLInputElement>('#lac')!;
+  const dlg = root.querySelector<HTMLDialogElement>('#grand')!;
+  const radios = [...root.querySelectorAll<HTMLInputElement>('[name=langue]')];
+  const langue = () => radios.find((r) => r.checked)?.value ?? root.dataset.first!;
+  const active = () => root.querySelector<HTMLElement>('.carte:not([hidden])')!;
+  const maj = () => {
+    const id = `${langue()}-${lac.checked ? 'both' : 'gluten'}`;
+    root.querySelectorAll<HTMLElement>('.carte').forEach((c) => (c.hidden = c.dataset.carte !== id));
+  };
+  // ?l=it : un lien peut ouvrir la carte directement dans une langue.
+  const voulue = radios.find((r) => r.value === new URLSearchParams(location.search).get('l'));
+  if (voulue) voulue.checked = true;
+  maj();
+  root.addEventListener('change', maj);
+  const mesure = (action: string) => document.dispatchEvent(new CustomEvent('belli:carte', { detail: action }));
+
+  root.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act!;
+    if (act === 'close') return dlg.close();
+    mesure(act);
+    if (act === 'print') return print();
+    if (act === 'full') {
+      const copie = active().cloneNode(true) as HTMLElement;
+      dlg.querySelector('.gd')!.replaceChildren(copie);
+      return dlg.showModal();
+    }
+    const url = `${location.origin}${location.pathname}?l=${langue()}`;
+    if (navigator.share) return navigator.share({ text: root.dataset.share, url }).catch(() => {});
+    await navigator.clipboard.writeText(url);
+    const avant = b.textContent;
+    b.textContent = root.dataset.copied!;
+    setTimeout(() => (b.textContent = avant), 1800);
+  });
+</script>
+
+<style>
+  .top { padding-top: 56px; display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 40px 72px; align-items: start; }
+  h1 { font-size: clamp(38px, 5vw, 62px); letter-spacing: -0.04em; line-height: 1.03; }
+  .intro .lead { margin: 18px 0 32px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; margin-bottom: 12px; padding: 0; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs label { position: relative; cursor: pointer; }
+  .langs input { position: absolute; opacity: 0; inset: 0; }
+  .langs span { display: block; padding: 11px 18px; border-radius: 999px; background: #fff; font-size: 16px; font-weight: 650; }
+  .langs input:checked + span { background: var(--ink); color: #fff; }
+  .langs input:focus-visible + span { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
+  .lac { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; min-height: 44px; cursor: pointer; font-weight: 600; }
+  .lac input { width: 22px; height: 22px; accent-color: var(--ink); }
+  .carte { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 34px 32px 26px; }
+  .carte[hidden] { display: none; }
+  .carte h2 { font-size: clamp(27px, 3.2vw, 36px); margin-bottom: 18px; }
+  .carte p { font-size: 20px; line-height: 1.5; font-weight: 500; }
+  .carte small { display: block; margin-top: 22px; color: var(--soft); font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .scan { margin-top: 120px; display: grid; grid-template-columns: auto minmax(0, 560px); gap: 48px 88px; align-items: center; justify-content: center; }
+  .scan .lead { margin: 18px 0; }
+  .limit { font-weight: 700; margin-bottom: 26px; }
+  .who { margin-top: 28px; color: var(--soft); }
+  .asso { margin-top: 110px; }
+  .asso h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 12px; }
+  .asso a { font-weight: 700; }
+  dialog { border: 0; padding: 24px; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #fff; color: var(--ink); overflow: auto; }
+  dialog[open] { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  dialog .btn { align-self: center; flex: none; }
+  .gd { margin: auto; max-width: 820px; }
+  .gd :global(.carte) { box-shadow: none; padding: 0; }
+  .gd :global(.carte h2) { font-size: clamp(34px, 6vw, 64px); }
+  .gd :global(.carte p) { font-size: clamp(23px, 3.4vw, 36px); line-height: 1.42; }
+  @media (max-width: 900px) {
+    .top { grid-template-columns: minmax(0, 1fr); padding-top: 34px; }
+    .scan { grid-template-columns: minmax(0, 1fr); margin-top: 84px; }
+    .scan :global(.phone) { margin-inline: auto; order: 2; }
+    .carte { padding: 26px 24px 22px; }
+    .carte p { font-size: 18px; }
+    .actions .btn-dark { width: 100%; justify-content: center; }
+    .actions .btn-light { flex: 1; justify-content: center; }
+  }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.ck), :global(main ~ *), .intro, .actions, .scan, .asso, dialog { display: none !important; }
+    :global(body), :global(html) { background: #fff !important; }
+    .top { display: block; padding: 0; width: 100%; }
+    .carte { box-shadow: none; border: 1px dashed #777; border-radius: 5mm; width: 105mm; padding: 7mm; break-inside: avoid; }
+    .carte h2 { font-size: 17pt; margin-bottom: 3mm; }
+    .carte p { font-size: 11.5pt; line-height: 1.4; }
+    .carte small { font-size: 9pt; margin-top: 4mm; }
+  }
+</style>

@@ -49,6 +49,8 @@ const enabled = /^G-[A-Z0-9]+$/.test(GA_ID);
           else if (a.href.indexOf('producthunt.com') > -1) gtag('event', 'product_hunt_click', { transport_type: 'beacon' });
         }, true);
         document.addEventListener('belli:film', function () { if (on) gtag('event', 'film_play'); });
+        // Carte resto : full, print ou share, jamais la langue ni le lactose.
+        document.addEventListener('belli:carte', function (e) { if (on) gtag('event', 'card_use', { action: String(e.detail) }); });
         // Bilan du ventre : le numéro de l'étape, jamais une réponse (données de santé).
         document.addEventListener('belli:checkup', function (e) { if (on) gtag('event', 'checkup_step', { step: String(e.detail) }); });
         if (v) { if (v.a) start(); }
