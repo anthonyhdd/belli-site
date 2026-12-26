@@ -1,0 +1,2188 @@
+[
+ {
+  "id": "japan",
+  "carte": "ja",
+  "slug": {
+   "fr": "japon",
+   "en": "japan"
+  },
+  "nom": {
+   "fr": "Japon",
+   "en": "Japan"
+  },
+  "lieu": {
+   "fr": "au Japon",
+   "en": "in Japan"
+  },
+  "description": {
+   "fr": "Sauce soja, thé d’orge, soba : les pièges du gluten au Japon, les étiquettes, et une carte gratuite en japonais à montrer en cuisine.",
+   "en": "Soy sauce, barley tea, soba: where gluten hides in Japan, how labels work, and a free card in Japanese to show the kitchen."
+  },
+  "reponse": {
+   "fr": "C’est possible, mais il faut demander à chaque repas. La sauce soja contient du blé et se retrouve dans beaucoup de sauces, de marinades et de bouillons. Et l’orge n’est pas signalée comme allergène sur les emballages.",
+   "en": "It’s possible, but you have to ask at every meal. Soy sauce contains wheat and goes into many sauces, marinades and broths. And barley isn’t flagged as an allergen on packages."
+  },
+  "pieges": [
+   {
+    "local": "醤油 (shōyu)",
+    "nom": {
+     "fr": "Sauce soja",
+     "en": "Soy sauce"
+    },
+    "detail": {
+     "fr": "La sauce soja classique est brassée avec du blé.",
+     "en": "Regular soy sauce is brewed with wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "麦茶 (mugicha)",
+    "nom": {
+     "fr": "Thé d’orge",
+     "en": "Barley tea"
+    },
+    "detail": {
+     "fr": "Une infusion d’orge.",
+     "en": "An infusion of barley."
+    },
+    "src": 2
+   },
+   {
+    "local": "蕎麦 (soba)",
+    "nom": {
+     "fr": "Nouilles soba",
+     "en": "Soba noodles"
+    },
+    "detail": {
+     "fr": "Souvent un mélange de sarrasin et de blé, même si on parle de nouilles de sarrasin.",
+     "en": "Usually a mix of buckwheat and wheat, even though they’re called buckwheat noodles."
+    },
+    "src": 2
+   },
+   {
+    "local": "味噌 (miso)",
+    "nom": {
+     "fr": "Miso",
+     "en": "Miso"
+    },
+    "detail": {
+     "fr": "Certains contiennent de l’orge, d’autres seulement du riz et du soja. Demande lequel est utilisé.",
+     "en": "Some contain barley, others only rice and soybeans. Ask which one is used."
+    },
+    "src": 3
+   },
+   {
+    "local": "寿司飯",
+    "nom": {
+     "fr": "Riz à sushi",
+     "en": "Sushi rice"
+    },
+    "detail": {
+     "fr": "Le vinaigre qui l’assaisonne peut contenir du malt d’orge ou du blé.",
+     "en": "The vinegar that seasons it can contain barley malt or wheat."
+    },
+    "src": 2
+   },
+   {
+    "local": "麩 (fu)",
+    "nom": {
+     "fr": "Fu",
+     "en": "Fu"
+    },
+    "detail": {
+     "fr": "De petits morceaux de gluten de blé, dans les soupes et les fondues.",
+     "en": "Small pieces of wheat gluten, found in soups and hotpots."
+    },
+    "src": 2
+   }
+  ],
+  "options": [
+   {
+    "local": "刺身",
+    "nom": {
+     "fr": "Sashimi",
+     "en": "Sashimi"
+    },
+    "detail": {
+     "fr": "Du poisson cru, sans sauce. Garde la sauce soja à part.",
+     "en": "Raw fish, no sauce. Skip the soy sauce served with it."
+    },
+    "src": 2
+   },
+   {
+    "local": "焼き鳥 塩 (shio)",
+    "nom": {
+     "fr": "Brochettes au sel",
+     "en": "Salt-grilled skewers"
+    },
+    "detail": {
+     "fr": "Demande-les au sel (shio), sans sauce tare ni marinade, sur une partie du gril sans sauce.",
+     "en": "Ask for salt (shio), no tare sauce or marinade, on a part of the grill kept free of sauce."
+    },
+    "src": 2
+   },
+   {
+    "local": "枝豆",
+    "nom": {
+     "fr": "Edamame",
+     "en": "Edamame"
+    },
+    "detail": {
+     "fr": "Demande si elles ont cuit dans l’eau des nouilles.",
+     "en": "Ask if they were boiled in the noodle water."
+    },
+    "src": 2
+   },
+   {
+    "local": "梅おにぎり",
+    "nom": {
+     "fr": "Onigiri à la prune",
+     "en": "Pickled plum rice ball"
+    },
+    "detail": {
+     "fr": "La plupart des onigiri ne conviennent pas. Lis l’étiquette de chacun, même à la prune.",
+     "en": "Most onigiri are off limits. Read the label on each one, plum included."
+    },
+    "src": 2
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Le blé doit être signalé sur les produits emballés.",
+     "en": "Wheat must be declared on packaged food."
+    },
+    "src": 4
+   },
+   {
+    "texte": {
+     "fr": "L’orge et le seigle n’ont pas à être signalés comme allergènes. Un produit sans blé déclaré peut donc en contenir : cherche-les dans la liste d’ingrédients.",
+     "en": "Barley and rye don’t have to be flagged as allergens. A product with no wheat declared can still contain them: look for them in the ingredient list."
+    },
+    "src": 5
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants ne sont pas obligés d’informer sur les allergènes.",
+     "en": "Restaurants are not required to give allergen information."
+    },
+    "src": 5
+   }
+  ],
+  "mots": [
+   {
+    "local": "小麦",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "大麦",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   },
+   {
+    "local": "ライ麦",
+    "sens": {
+     "fr": "seigle",
+     "en": "rye"
+    }
+   },
+   {
+    "local": "グルテンフリー",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "titre": "Kikkoman: how soy sauce is made",
+    "url": "https://www.kikkoman.com/en/culture/soysaucemuseum/making/"
+   },
+   {
+    "titre": "Legal Nomads: Japan gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/japan/"
+   },
+   {
+    "titre": "Unseen Japan: gluten-free travel in Japan",
+    "url": "https://unseen-japan.com/gluten-free-travel-japan/"
+   },
+   {
+    "titre": "Consumer Affairs Agency, Japan: mandatory allergens (PDF)",
+    "url": "https://www.caa.go.jp/en/policy/food_labeling/assets/food_labeling_cms204_261124_09.pdf"
+   },
+   {
+    "titre": "消費者庁 (Consumer Affairs Agency, Japan): 食物アレルギー表示 (PDF)",
+    "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_261001_14.pdf"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "italy",
+  "carte": "it",
+  "slug": {
+   "fr": "italie",
+   "en": "italy"
+  },
+  "nom": {
+   "fr": "Italie",
+   "en": "Italy"
+  },
+  "lieu": {
+   "fr": "en Italie",
+   "en": "in Italy"
+  },
+  "description": {
+   "fr": "Gnocchis, pizzoccheri, café d’orge : les pièges du gluten en Italie, les restaurants accrédités, et une carte gratuite en italien.",
+   "en": "Gnocchi, pizzoccheri, barley coffee: where gluten hides in Italy, the accredited restaurants, and a free card in Italian."
+  },
+  "reponse": {
+   "fr": "L’association italienne des cœliaques accrédite des restaurants et les liste dans son application : commence par là. Ailleurs, méfie-toi des plats qui semblent sans blé, comme les gnocchis de pomme de terre.",
+   "en": "The Italian celiac association accredits restaurants and lists them in its app: start there. Elsewhere, watch for dishes that sound wheat-free, like potato gnocchi."
+  },
+  "pieges": [
+   {
+    "local": "Pizzoccheri",
+    "nom": {
+     "fr": "Pizzoccheri",
+     "en": "Pizzoccheri"
+    },
+    "detail": {
+     "fr": "Des pâtes connues pour leur sarrasin, mais interdites par l’association italienne.",
+     "en": "Pasta known for its buckwheat, but on the Italian association’s forbidden list."
+    },
+    "src": 1
+   },
+   {
+    "local": "Gnocchi di patate",
+    "nom": {
+     "fr": "Gnocchis de pomme de terre",
+     "en": "Potato gnocchi"
+    },
+    "detail": {
+     "fr": "Les gnocchis ordinaires sont dans la liste des aliments interdits.",
+     "en": "Regular gnocchi are on the forbidden list."
+    },
+    "src": 1
+   },
+   {
+    "local": "Polenta taragna",
+    "nom": {
+     "fr": "Polenta au sarrasin",
+     "en": "Buckwheat polenta"
+    },
+    "detail": {
+     "fr": "Interdite quand la farine de sarrasin est mélangée à du blé. Demande la composition.",
+     "en": "Forbidden when the buckwheat flour is mixed with wheat. Ask what’s in it."
+    },
+    "src": 1
+   },
+   {
+    "local": "Caffè d’orzo",
+    "nom": {
+     "fr": "Café d’orge",
+     "en": "Barley coffee"
+    },
+    "detail": {
+     "fr": "Une boisson à base d’orge, servie comme un café.",
+     "en": "A barley drink, served like coffee."
+    },
+    "src": 1
+   },
+   {
+    "local": "Salame, mortadella, prosciutto cotto",
+    "nom": {
+     "fr": "Salami, mortadelle, jambon cuit",
+     "en": "Salami, mortadella, cooked ham"
+    },
+    "detail": {
+     "fr": "Classés « à risque » : les ingrédients sont à vérifier.",
+     "en": "Classed “at risk”: check the ingredients."
+    },
+    "src": 1
+   },
+   {
+    "local": "Ossobuco",
+    "nom": {
+     "fr": "Osso buco",
+     "en": "Osso buco"
+    },
+    "detail": {
+     "fr": "La viande est passée dans la farine avant de mijoter.",
+     "en": "The meat is dredged in flour before braising."
+    },
+    "src": 2
+   }
+  ],
+  "options": [
+   {
+    "local": "Risotto",
+    "nom": {
+     "fr": "Risotto",
+     "en": "Risotto"
+    },
+    "detail": {
+     "fr": "Demande avec quel bouillon il est fait.",
+     "en": "Ask which broth it’s made with."
+    },
+    "src": 2
+   },
+   {
+    "local": "Prosciutto crudo",
+    "nom": {
+     "fr": "Jambon cru",
+     "en": "Raw cured ham"
+    },
+    "detail": {
+     "fr": "Dans la liste autorisée de l’association. Vérifie la trancheuse et le pain sur la planche.",
+     "en": "On the association’s permitted list. Check the slicer and any bread on the board."
+    },
+    "src": 1
+   },
+   {
+    "local": "Farinata, cecina",
+    "nom": {
+     "fr": "Galette de pois chiche",
+     "en": "Chickpea flatbread"
+    },
+    "detail": {
+     "fr": "Demande si la farine est 100 % pois chiche, et si le four sert aussi aux pizzas.",
+     "en": "Ask if the flour is 100% chickpea, and if it shares an oven with pizza."
+    },
+    "src": 2
+   },
+   {
+    "local": "Polenta",
+    "nom": {
+     "fr": "Polenta",
+     "en": "Polenta"
+    },
+    "detail": {
+     "fr": "Demande si elle est toute prête, et avec quoi elle est frite ou servie.",
+     "en": "Ask if it’s ready-made, and what it’s fried or served with."
+    },
+    "src": 2
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Dans l’Union européenne, le blé, le seigle, l’orge et l’avoine doivent être signalés sur les produits emballés.",
+     "en": "In the European Union, wheat, rye, barley and oats must be declared on packaged food."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants et les cafés doivent aussi pouvoir te dire quels allergènes sont dans chaque plat.",
+     "en": "Restaurants and cafes must also be able to tell you which allergens are in their dishes."
+    },
+    "src": 4
+   },
+   {
+    "texte": {
+     "fr": "La mention « sans gluten » est réservée aux produits qui en contiennent 20 mg/kg au maximum.",
+     "en": "“Gluten-free” may only be used for food with at most 20 mg/kg of gluten."
+    },
+    "src": 5
+   }
+  ],
+  "mots": [
+   {
+    "local": "senza glutine",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "frumento, grano",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "orzo",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   }
+  ],
+  "association": {
+   "nom": "Associazione Italiana Celiachia",
+   "url": "https://www.celiachia.it/",
+   "texte": {
+    "fr": "L’association gère un réseau de restaurants, de bars et d’hôtels accrédités (AFC), visible dans son application AIC Mobile. Préviens quand même le personnel avant de commander.",
+    "en": "The association runs a network of accredited places to eat (AFC), listed in its AIC Mobile app. Still tell the staff before you order."
+   }
+  },
+  "sources": [
+   {
+    "titre": "Associazione Italiana Celiachia: L’ABC della dieta del celiaco",
+    "url": "https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/"
+   },
+   {
+    "titre": "Legal Nomads: Italy gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/italy/"
+   },
+   {
+    "titre": "EU Regulation 1169/2011, Annex II (allergens)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/II"
+   },
+   {
+    "titre": "European Commission: food information to consumers",
+    "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en"
+   },
+   {
+    "titre": "EU Regulation 828/2014, Annex (gluten-free claims)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/annex"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "spain",
+  "carte": "es",
+  "slug": {
+   "fr": "espagne",
+   "en": "spain"
+  },
+  "nom": {
+   "fr": "Espagne",
+   "en": "Spain"
+  },
+  "lieu": {
+   "fr": "en Espagne",
+   "en": "in Spain"
+  },
+  "description": {
+   "fr": "Salmorejo, boulettes, anchois frits : les pièges du gluten en Espagne, et une carte gratuite en espagnol à montrer en cuisine.",
+   "en": "Salmorejo, meatballs, fried anchovies: where gluten hides in Spain, and a free card in Spanish to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Les restaurants doivent te renseigner sur les allergènes de leurs plats : demande à chaque fois. Les pièges sont surtout le pain qui épaissit, la farine des fritures et la charcuterie.",
+   "en": "Restaurants must tell you about the allergens in their dishes, so ask every time. The main traps are bread used as a thickener, flour on fried food, and cured meats."
+  },
+  "pieges": [
+   {
+    "local": "Salmorejo",
+    "nom": {
+     "fr": "Salmorejo",
+     "en": "Salmorejo"
+    },
+    "detail": {
+     "fr": "Cette crème froide de tomate est épaissie avec du pain.",
+     "en": "This cold tomato cream is thickened with bread."
+    },
+    "src": 1
+   },
+   {
+    "local": "Albóndigas",
+    "nom": {
+     "fr": "Boulettes de viande",
+     "en": "Meatballs"
+    },
+    "detail": {
+     "fr": "Souvent liées avec de la chapelure.",
+     "en": "Often bound with breadcrumbs."
+    },
+    "src": 2
+   },
+   {
+    "local": "Boquerones fritos",
+    "nom": {
+     "fr": "Anchois frits",
+     "en": "Fried anchovies"
+    },
+    "detail": {
+     "fr": "Souvent passés dans la farine avant la friture.",
+     "en": "Often dredged in flour before frying."
+    },
+    "src": 2
+   },
+   {
+    "local": "Morcilla, chorizo, salchichón",
+    "nom": {
+     "fr": "Boudin, chorizo, saucisson",
+     "en": "Blood sausage, chorizo, cured sausage"
+    },
+    "detail": {
+     "fr": "Ils peuvent contenir du blé : demande l’étiquette.",
+     "en": "They can contain wheat: ask to see the label."
+    },
+    "src": 2
+   },
+   {
+    "local": "Croquetas",
+    "nom": {
+     "fr": "Croquettes",
+     "en": "Croquettes"
+    },
+    "detail": {
+     "fr": "Panées puis frites.",
+     "en": "Breaded, then fried."
+    },
+    "src": 2
+   },
+   {
+    "local": "Escudella",
+    "nom": {
+     "fr": "Escudella",
+     "en": "Escudella"
+    },
+    "detail": {
+     "fr": "Un ragoût catalan qui contient des pâtes.",
+     "en": "A Catalan stew that contains pasta."
+    },
+    "src": 2
+   }
+  ],
+  "options": [
+   {
+    "local": "Tortilla de patatas",
+    "nom": {
+     "fr": "Omelette de pommes de terre",
+     "en": "Potato omelette"
+    },
+    "detail": {
+     "fr": "Œufs, pommes de terre, oignons. Demande s’il y a de la farine, et si la poêle est propre.",
+     "en": "Eggs, potatoes, onions. Ask if flour was added, and if the pan is clean."
+    },
+    "src": 2
+   },
+   {
+    "local": "Patatas bravas",
+    "nom": {
+     "fr": "Patatas bravas",
+     "en": "Patatas bravas"
+    },
+    "detail": {
+     "fr": "Demande si la friteuse est partagée, et s’il y a de la farine sur les pommes de terre ou dans la sauce.",
+     "en": "Ask about a shared fryer, and flour on the potatoes or in the sauce."
+    },
+    "src": 2
+   },
+   {
+    "local": "A la plancha",
+    "nom": {
+     "fr": "Poisson, poulet ou viande à la plancha",
+     "en": "Fish, chicken or meat a la plancha"
+    },
+    "detail": {
+     "fr": "Demande sans marinade ni sauce soja, sur une plaque propre.",
+     "en": "Ask for no marinade or soy sauce, on a clean grill."
+    },
+    "src": 2
+   },
+   {
+    "local": "Crema catalana, flan",
+    "nom": {
+     "fr": "Crème catalane, flan",
+     "en": "Crema catalana, flan"
+    },
+    "detail": {
+     "fr": "Souvent sans farine. Demande s’ils sont faits maison.",
+     "en": "Often made without flour. Ask if they’re made in house."
+    },
+    "src": 2
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Dans l’Union européenne, le blé, le seigle, l’orge et l’avoine doivent être signalés sur les produits emballés.",
+     "en": "In the European Union, wheat, rye, barley and oats must be declared on packaged food."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants doivent donner aux clients l’information sur les allergènes de leurs plats.",
+     "en": "Restaurants must give customers information on the allergens in their dishes."
+    },
+    "src": 4
+   },
+   {
+    "texte": {
+     "fr": "La mention « sans gluten » est réservée aux produits qui en contiennent 20 mg/kg au maximum.",
+     "en": "“Gluten-free” may only be used for food with at most 20 mg/kg of gluten."
+    },
+    "src": 5
+   }
+  ],
+  "mots": [
+   {
+    "local": "sin gluten",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "trigo",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "cebada",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   },
+   {
+    "local": "centeno",
+    "sens": {
+     "fr": "seigle",
+     "en": "rye"
+    }
+   }
+  ],
+  "association": {
+   "nom": "FACE",
+   "url": "https://celiacos.org/",
+   "texte": {
+    "fr": "La fédération espagnole a des établissements partenaires. On les reconnaît au badge de l’année en cours sur la porte.",
+    "en": "The Spanish federation has partner venues. Look for the badge with the current year on the door."
+   }
+  },
+  "sources": [
+   {
+    "titre": "Junta de Andalucía: recetario sin gluten (PDF)",
+    "url": "https://www.juntadeandalucia.es/sites/default/files/2020-03/1337161221MRSG_2008.pdf"
+   },
+   {
+    "titre": "Legal Nomads: Spain gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/spain/"
+   },
+   {
+    "titre": "EU Regulation 1169/2011, Annex II (allergens)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/II"
+   },
+   {
+    "titre": "FACE: en los restaurantes",
+    "url": "https://celiacos.org/recien-diagnosticados/en-los-restaurantes/"
+   },
+   {
+    "titre": "EU Regulation 828/2014, Annex (gluten-free claims)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/annex"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "portugal",
+  "carte": "pt",
+  "slug": {
+   "fr": "portugal",
+   "en": "portugal"
+  },
+  "nom": {
+   "fr": "Portugal",
+   "en": "Portugal"
+  },
+  "lieu": {
+   "fr": "au Portugal",
+   "en": "in Portugal"
+  },
+  "description": {
+   "fr": "Alheira, soupes, riz aux fruits de mer : les pièges du gluten au Portugal, et une carte gratuite en portugais.",
+   "en": "Alheira, soups, seafood rice: where gluten hides in Portugal, and a free card in Portuguese to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Cherche d’abord un restaurant certifié par l’association portugaise. Ailleurs, les soupes et les ragoûts demandent le plus d’attention, à cause des bouillons cubes et des saucisses.",
+   "en": "Look first for a restaurant certified by the Portuguese association. Elsewhere, soups and stews need the most care, because of stock cubes and sausages."
+  },
+  "pieges": [
+   {
+    "local": "Alheira, farinheira",
+    "nom": {
+     "fr": "Alheira et farinheira",
+     "en": "Alheira and farinheira"
+    },
+    "detail": {
+     "fr": "Ces saucisses contiennent du blé.",
+     "en": "These sausages contain wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "Feijoada, cozido à portuguesa",
+    "nom": {
+     "fr": "Feijoada et pot-au-feu portugais",
+     "en": "Feijoada and Portuguese boiled dinner"
+    },
+    "detail": {
+     "fr": "La farinheira et les autres saucisses cuisent avec le reste.",
+     "en": "Farinheira and other sausages cook with everything else."
+    },
+    "src": 2
+   },
+   {
+    "local": "Arroz de marisco",
+    "nom": {
+     "fr": "Riz aux fruits de mer",
+     "en": "Seafood rice"
+    },
+    "detail": {
+     "fr": "L’association met en garde contre le surimi qu’on y ajoute.",
+     "en": "The association warns about the surimi sticks added to it."
+    },
+    "src": 2
+   },
+   {
+    "local": "Caldeirada",
+    "nom": {
+     "fr": "Ragoût de poisson",
+     "en": "Fish stew"
+    },
+    "detail": {
+     "fr": "Attention aux bouillons cubes.",
+     "en": "Watch for stock cubes."
+    },
+    "src": 2
+   },
+   {
+    "local": "Sopas",
+    "nom": {
+     "fr": "Soupes",
+     "en": "Soups"
+    },
+    "detail": {
+     "fr": "Bouillon cube, pâtes ou croûtons peuvent y être sans que la carte le dise.",
+     "en": "Stock cubes, pasta or croutons may be in there without the menu saying so."
+    },
+    "src": 2
+   },
+   {
+    "local": "Bolo do caco",
+    "nom": {
+     "fr": "Bolo do caco",
+     "en": "Bolo do caco"
+    },
+    "detail": {
+     "fr": "Présenté comme un pain de patate douce, mais presque toujours fait avec du blé.",
+     "en": "Described as sweet potato bread, but almost always made with wheat flour too."
+    },
+    "src": 1
+   }
+  ],
+  "options": [
+   {
+    "local": "Frango piri-piri",
+    "nom": {
+     "fr": "Poulet piri-piri",
+     "en": "Piri-piri chicken"
+    },
+    "detail": {
+     "fr": "Demande ce qu’il y a dans la marinade, et si du pain grille au même endroit.",
+     "en": "Ask what’s in the marinade, and if bread is toasted on the same grill."
+    },
+    "src": 1
+   },
+   {
+    "local": "Peixe ou carne grelhada",
+    "nom": {
+     "fr": "Poisson ou viande grillés",
+     "en": "Grilled fish or meat"
+    },
+    "detail": {
+     "fr": "Demande un gril propre : le pain grillé dessus laisse des traces.",
+     "en": "Ask for a clean grill: bread toasted on it leaves traces."
+    },
+    "src": 1
+   },
+   {
+    "local": "Milho frito",
+    "nom": {
+     "fr": "Cubes de polenta frits",
+     "en": "Fried polenta cubes"
+    },
+    "detail": {
+     "fr": "Demande si la friteuse est partagée, et s’il y a du blé dans la semoule de maïs.",
+     "en": "Ask about a shared fryer, and wheat added to the cornmeal."
+    },
+    "src": 1
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Dans l’Union européenne, le blé, le seigle, l’orge et l’avoine doivent être signalés sur les produits emballés.",
+     "en": "In the European Union, wheat, rye, barley and oats must be declared on packaged food."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants doivent pouvoir te montrer les allergènes de chaque plat, mais ne sont pas obligés de proposer un repas sans gluten.",
+     "en": "Restaurants must have allergen information for each dish, but don’t have to offer a gluten-free meal."
+    },
+    "src": 2
+   },
+   {
+    "texte": {
+     "fr": "La mention « sans gluten » est réservée aux produits qui en contiennent 20 mg/kg au maximum.",
+     "en": "“Gluten-free” may only be used for food with at most 20 mg/kg of gluten."
+    },
+    "src": 4
+   }
+  ],
+  "mots": [
+   {
+    "local": "sem glúten, isento de glúten",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "trigo",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "cevada",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   },
+   {
+    "local": "centeio",
+    "sens": {
+     "fr": "seigle",
+     "en": "rye"
+    }
+   }
+  ],
+  "association": {
+   "nom": "Associação Portuguesa de Celíacos",
+   "url": "https://www.celiacos.org.pt/",
+   "texte": {
+    "fr": "L’association certifie des restaurants (symbole APC/Biotrab) et en publie la carte.",
+    "en": "The association certifies restaurants (APC/Biotrab symbol) and publishes a map of them."
+   }
+  },
+  "sources": [
+   {
+    "titre": "Legal Nomads: Portugal gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/portugal/"
+   },
+   {
+    "titre": "Associação Portuguesa de Celíacos: cuidados a ter na restauração",
+    "url": "https://www.celiacos.org.pt/cuidados-a-ter-na-restauracao/"
+   },
+   {
+    "titre": "EU Regulation 1169/2011, Annex II (allergens)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/II"
+   },
+   {
+    "titre": "EU Regulation 828/2014, Annex (gluten-free claims)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/annex"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "greece",
+  "carte": "el",
+  "slug": {
+   "fr": "grece",
+   "en": "greece"
+  },
+  "nom": {
+   "fr": "Grèce",
+   "en": "Greece"
+  },
+  "lieu": {
+   "fr": "en Grèce",
+   "en": "in Greece"
+  },
+  "description": {
+   "fr": "Tarama, saganaki, giouvetsi : les pièges du gluten en Grèce, et une carte gratuite en grec à montrer en cuisine.",
+   "en": "Taramosalata, saganaki, giouvetsi: where gluten hides in Greece, and a free card in Greek to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Les grillades et les légumes donnent souvent des options. Les pièges sont dans les tartinades épaissies au pain, le fromage frit et les plats aux petites pâtes qui ressemblent à du riz.",
+   "en": "Grilled food and vegetables often give you options. The traps are dips thickened with bread, fried cheese, and dishes with small pasta that looks like rice."
+  },
+  "pieges": [
+   {
+    "local": "Ταραμοσαλάτα",
+    "nom": {
+     "fr": "Tarama",
+     "en": "Taramosalata"
+    },
+    "detail": {
+     "fr": "Épaissi, souvent avec du pain ou de la farine.",
+     "en": "Thickened, often with bread or flour."
+    },
+    "src": 1
+   },
+   {
+    "local": "Μαϊντανοσαλάτα",
+    "nom": {
+     "fr": "Tartinade de persil",
+     "en": "Parsley dip"
+    },
+    "detail": {
+     "fr": "Elle contient de la chapelure.",
+     "en": "It contains breadcrumbs."
+    },
+    "src": 1
+   },
+   {
+    "local": "Σαγανάκι",
+    "nom": {
+     "fr": "Saganaki",
+     "en": "Saganaki"
+    },
+    "detail": {
+     "fr": "Le fromage est passé dans la farine avant d’être frit.",
+     "en": "The cheese is coated in flour before it’s fried."
+    },
+    "src": 1
+   },
+   {
+    "local": "Κεφτέδες",
+    "nom": {
+     "fr": "Boulettes",
+     "en": "Meatballs"
+    },
+    "detail": {
+     "fr": "Il y a de la chapelure dans la viande.",
+     "en": "There are breadcrumbs in the meat."
+    },
+    "src": 1
+   },
+   {
+    "local": "Μουσακάς",
+    "nom": {
+     "fr": "Moussaka",
+     "en": "Moussaka"
+    },
+    "detail": {
+     "fr": "La béchamel est épaissie à la farine de blé.",
+     "en": "The bechamel is thickened with wheat flour."
+    },
+    "src": 1
+   },
+   {
+    "local": "Γιουβέτσι",
+    "nom": {
+     "fr": "Giouvetsi",
+     "en": "Giouvetsi"
+    },
+    "detail": {
+     "fr": "Les grains qui ressemblent à du riz sont des pâtes de blé.",
+     "en": "The grains that look like rice are orzo, a wheat pasta."
+    },
+    "src": 1
+   }
+  ],
+  "options": [
+   {
+    "local": "Μπριάμ",
+    "nom": {
+     "fr": "Légumes au four",
+     "en": "Baked vegetables"
+    },
+    "detail": {
+     "fr": "Traditionnellement sans farine. Demande quand même : beaucoup de légumes mijotés sont épaissis.",
+     "en": "Traditionally made without flour. Still ask: many vegetable stews are thickened."
+    },
+    "src": 1
+   },
+   {
+    "local": "Φάβα",
+    "nom": {
+     "fr": "Purée de pois cassés jaunes",
+     "en": "Yellow split pea dip"
+    },
+    "detail": {
+     "fr": "Demande-la sans pain dans l’assiette.",
+     "en": "Ask for it with no bread on the plate."
+    },
+    "src": 1
+   },
+   {
+    "local": "Τζατζίκι",
+    "nom": {
+     "fr": "Tzatziki",
+     "en": "Tzatziki"
+    },
+    "detail": {
+     "fr": "Demande s’il est épaissi, et sans pain dans l’assiette.",
+     "en": "Ask if it’s thickened, and for no bread on the plate."
+    },
+    "src": 1
+   },
+   {
+    "local": "Στη σχάρα",
+    "nom": {
+     "fr": "Poisson ou viande grillés",
+     "en": "Grilled fish or meat"
+    },
+    "detail": {
+     "fr": "Demande ce qu’il y a dans la marinade, et que la viande ne touche pas de pain.",
+     "en": "Ask what’s in the marinade, and that no bread touches the meat."
+    },
+    "src": 1
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Dans l’Union européenne, le blé, le seigle, l’orge et l’avoine doivent être signalés sur les produits emballés.",
+     "en": "In the European Union, wheat, rye, barley and oats must be declared on packaged food."
+    },
+    "src": 2
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants et les cafés doivent aussi pouvoir te dire quels allergènes sont dans chaque plat.",
+     "en": "Restaurants and cafes must also be able to tell you which allergens are in their dishes."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "La mention « sans gluten » est réservée aux produits qui en contiennent 20 mg/kg au maximum.",
+     "en": "“Gluten-free” may only be used for food with at most 20 mg/kg of gluten."
+    },
+    "src": 4
+   }
+  ],
+  "mots": [
+   {
+    "local": "χωρίς γλουτένη",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "σιτάρι",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "κριθάρι",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "titre": "Legal Nomads: Greece gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/greece"
+   },
+   {
+    "titre": "EU Regulation 1169/2011, Annex II (allergens)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/II"
+   },
+   {
+    "titre": "European Commission: food information to consumers",
+    "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en"
+   },
+   {
+    "titre": "EU Regulation 828/2014, Annex (gluten-free claims)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/annex"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "thailand",
+  "carte": "th",
+  "slug": {
+   "fr": "thailande",
+   "en": "thailand"
+  },
+  "nom": {
+   "fr": "Thaïlande",
+   "en": "Thailand"
+  },
+  "lieu": {
+   "fr": "en Thaïlande",
+   "en": "in Thailand"
+  },
+  "description": {
+   "fr": "Sauce soja, sauce d’huître, khao soi : les pièges du gluten en Thaïlande, et une carte gratuite en thaï à montrer en cuisine.",
+   "en": "Soy sauce, oyster sauce, khao soi: where gluten hides in Thailand, and a free card in Thai to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Il y a du riz partout, mais le gluten est dans les sauces. Sauce soja, sauce d’huître et poudre d’assaisonnement entrent dans beaucoup de plats sautés. Montre la carte avant la cuisson.",
+   "en": "There’s rice everywhere, but the gluten is in the sauces. Soy sauce, oyster sauce and seasoning powder go into many stir-fries. Show the card before they start cooking."
+  },
+  "pieges": [
+   {
+    "local": "ซีอิ๊ว (si-io)",
+    "nom": {
+     "fr": "Sauce soja",
+     "en": "Soy sauce"
+    },
+    "detail": {
+     "fr": "Presque toujours faite avec du blé.",
+     "en": "Almost always made with wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "น้ำมันหอย",
+    "nom": {
+     "fr": "Sauce d’huître",
+     "en": "Oyster sauce"
+    },
+    "detail": {
+     "fr": "Couramment épaissie avec du blé.",
+     "en": "Commonly thickened with wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "รสดี (RosDee)",
+    "nom": {
+     "fr": "Poudre RosDee",
+     "en": "RosDee powder"
+    },
+    "detail": {
+     "fr": "Un assaisonnement courant. Plusieurs versions contiennent du blé.",
+     "en": "A common seasoning. Many versions contain wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "ผัดซีอิ๊ว",
+    "nom": {
+     "fr": "Pad see ew",
+     "en": "Pad see ew"
+    },
+    "detail": {
+     "fr": "Les nouilles sont au riz, mais cuites dans la sauce soja.",
+     "en": "The noodles are rice, but they’re cooked in soy sauce."
+    },
+    "src": 1
+   },
+   {
+    "local": "ผัดกะเพรา",
+    "nom": {
+     "fr": "Sauté au basilic sacré",
+     "en": "Holy basil stir-fry"
+    },
+    "detail": {
+     "fr": "Presque toujours fait avec de la sauce d’huître, soja ou d’assaisonnement.",
+     "en": "Nearly always made with oyster, soy or seasoning sauce."
+    },
+    "src": 1
+   },
+   {
+    "local": "ข้าวซอย",
+    "nom": {
+     "fr": "Khao soi",
+     "en": "Khao soi"
+    },
+    "detail": {
+     "fr": "Ce curry est servi avec des nouilles de blé et d’œuf.",
+     "en": "This curry is served with egg and wheat noodles."
+    },
+    "src": 1
+   }
+  ],
+  "options": [
+   {
+    "local": "ข้าวเหนียวมะม่วง",
+    "nom": {
+     "fr": "Riz gluant à la mangue",
+     "en": "Mango sticky rice"
+    },
+    "detail": {
+     "fr": "La recette traditionnelle n’a pas de blé. Vérifie la crème de coco et ce qu’on met dessus.",
+     "en": "The traditional recipe has no wheat. Check the coconut cream and any topping."
+    },
+    "src": 1
+   },
+   {
+    "local": "ต้มข่า",
+    "nom": {
+     "fr": "Soupe tom kha",
+     "en": "Tom kha soup"
+    },
+    "detail": {
+     "fr": "Demande sans bouillon cube, sans RosDee et sans sauce soja.",
+     "en": "Ask for no stock cube, no RosDee and no soy sauce."
+    },
+    "src": 1
+   },
+   {
+    "local": "ส้มตำ",
+    "nom": {
+     "fr": "Salade de papaye",
+     "en": "Green papaya salad"
+    },
+    "detail": {
+     "fr": "Demande sans sauce soja ni RosDee, dans un mortier propre.",
+     "en": "Ask for no soy sauce or RosDee, in a clean mortar."
+    },
+    "src": 1
+   },
+   {
+    "local": "ลาบ",
+    "nom": {
+     "fr": "Larb",
+     "en": "Larb"
+    },
+    "detail": {
+     "fr": "Demande qu’aucune sauce d’assaisonnement ne soit mélangée à la viande.",
+     "en": "Ask that no seasoning sauce is mixed into the meat."
+    },
+    "src": 1
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Sur les produits emballés, le blé, le seigle, l’orge et l’avoine sont dans la liste des allergènes.",
+     "en": "On packaged food, wheat, rye, barley and oats are on the allergen list."
+    },
+    "src": 2
+   },
+   {
+    "texte": {
+     "fr": "La Thaïlande a aussi une règle officielle pour la mention « sans gluten ».",
+     "en": "Thailand also has an official rule for the “gluten-free” claim."
+    },
+    "src": 3
+   }
+  ],
+  "mots": [
+   {
+    "local": "ไม่มีกลูเตน",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "ข้าวสาลี",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "titre": "Legal Nomads: Thailand gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/thailand"
+   },
+   {
+    "titre": "Thailand food labelling report (PDF, APEDA)",
+    "url": "https://agriexchange.apeda.gov.in/MarketReport/1039705082026724171352424.pdf"
+   },
+   {
+    "titre": "Thai FDA: Notification No. 384, gluten-free labelling (PDF)",
+    "url": "https://exfood.fda.moph.go.th/law/data/announ_fda/No.384.pdf"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "vietnam",
+  "carte": "vi",
+  "slug": {
+   "fr": "vietnam",
+   "en": "vietnam"
+  },
+  "nom": {
+   "fr": "Vietnam",
+   "en": "Vietnam"
+  },
+  "lieu": {
+   "fr": "au Vietnam",
+   "en": "in Vietnam"
+  },
+  "description": {
+   "fr": "Bouillon en poudre, nems, nouilles mì : les pièges du gluten au Vietnam, et une carte gratuite en vietnamien.",
+   "en": "Stock powder, fried rolls, mì noodles: where gluten hides in Vietnam, and a free card in Vietnamese to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Beaucoup de nouilles et de galettes sont au riz. Le gluten se cache surtout dans la sauce soja, le bouillon en poudre et les préparations toutes faites.",
+   "en": "Many noodles and wrappers are made from rice. Gluten mostly hides in soy sauce, stock powder and ready-made mixes."
+  },
+  "pieges": [
+   {
+    "local": "Nước tương, xì dầu",
+    "nom": {
+     "fr": "Sauce soja",
+     "en": "Soy sauce"
+    },
+    "detail": {
+     "fr": "Certaines contiennent du blé, surtout les marques importées des restaurants touristiques.",
+     "en": "Some contain wheat, especially imported brands in tourist restaurants."
+    },
+    "src": 1
+   },
+   {
+    "local": "Nem rán, chả giò",
+    "nom": {
+     "fr": "Nems",
+     "en": "Fried spring rolls"
+    },
+    "detail": {
+     "fr": "La galette n’est pas toujours au riz, et certains sont panés dans le nord.",
+     "en": "The wrapper isn’t always rice, and some northern versions are breaded."
+    },
+    "src": 1
+   },
+   {
+    "local": "Bánh xèo",
+    "nom": {
+     "fr": "Crêpe bánh xèo",
+     "en": "Bánh xèo pancake"
+    },
+    "detail": {
+     "fr": "À base de farine de riz, mais certains utilisent un mélange tout prêt qui contient du blé.",
+     "en": "Made with rice flour, but some places use ready-made mixes with wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "Hạt nêm",
+    "nom": {
+     "fr": "Bouillon en poudre",
+     "en": "Stock powder"
+    },
+    "detail": {
+     "fr": "Il sert dans beaucoup de bouillons. Un guide pour cœliaques signale du blé dans la version locale de Knorr.",
+     "en": "It goes into many broths. A celiac travel guide reports wheat in the local Knorr version."
+    },
+    "src": 2
+   },
+   {
+    "local": "Nước mắm",
+    "nom": {
+     "fr": "Sauce de poisson",
+     "en": "Fish sauce"
+    },
+    "detail": {
+     "fr": "Certaines contiennent des protéines de blé. Lis l’étiquette.",
+     "en": "Some contain hydrolyzed wheat protein. Read the label."
+    },
+    "src": 1
+   },
+   {
+    "local": "Mì, mỳ",
+    "nom": {
+     "fr": "Nouilles mì",
+     "en": "Mì noodles"
+    },
+    "detail": {
+     "fr": "Ce sont des nouilles aux œufs et au blé, à côté des nouilles de riz sur la carte.",
+     "en": "These are egg noodles with wheat, listed next to the rice noodles on menus."
+    },
+    "src": 1
+   }
+  ],
+  "options": [
+   {
+    "local": "Phở",
+    "nom": {
+     "fr": "Phở",
+     "en": "Phở"
+    },
+    "detail": {
+     "fr": "Les nouilles sont au riz. Demande sans bouillon en poudre ni sauce soja, et évite la sauce hoisin.",
+     "en": "The noodles are rice. Ask for no stock powder or soy sauce, and skip the hoisin."
+    },
+    "src": 1
+   },
+   {
+    "local": "Gỏi cuốn",
+    "nom": {
+     "fr": "Rouleaux de printemps",
+     "en": "Fresh spring rolls"
+    },
+    "detail": {
+     "fr": "La galette est au riz. Vérifie la sauce servie avec.",
+     "en": "The wrapper is rice paper. Check the dipping sauce."
+    },
+    "src": 1
+   },
+   {
+    "local": "Bún chả",
+    "nom": {
+     "fr": "Bún chả",
+     "en": "Bún chả"
+    },
+    "detail": {
+     "fr": "Demande si la marinade contient de la sauce soja, de la sauce d’huître ou du bouillon en poudre.",
+     "en": "Ask if the marinade has soy sauce, oyster sauce or stock powder."
+    },
+    "src": 1
+   },
+   {
+    "local": "Cơm tấm",
+    "nom": {
+     "fr": "Riz brisé au porc grillé",
+     "en": "Broken rice with grilled pork"
+    },
+    "detail": {
+     "fr": "Demande ce qu’il y a dans la marinade du porc.",
+     "en": "Ask what’s in the pork marinade."
+    },
+    "src": 1
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Je n’ai pas pu confirmer de règle qui oblige à mettre le blé ou le gluten en évidence. Lis toute la liste d’ingrédients, classée par poids décroissant.",
+     "en": "I couldn’t confirm any rule that requires wheat or gluten to be highlighted. Read the whole ingredient list, which is in descending order of weight."
+    },
+    "src": 3
+   }
+  ],
+  "mots": [
+   {
+    "local": "không chứa gluten",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "lúa mì",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "bột mì",
+    "sens": {
+     "fr": "farine de blé",
+     "en": "wheat flour"
+    }
+   },
+   {
+    "local": "lúa mạch",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "titre": "Legal Nomads: Vietnam gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/vietnam/"
+   },
+   {
+    "titre": "How To Coeliac: Vietnam",
+    "url": "https://www.how-to-coeliac.com/vietnam"
+   },
+   {
+    "titre": "Vietnam: Decree 111/2021 on goods labels",
+    "url": "https://english.luatvietnam.vn/decree-no-111-2021-nd-cp-dated-december-09-2021-of-the-government-amending-and-supplementing-a-number-of-articles-of-the-governments-decree-no-43-213912-Doc1.html"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "south-korea",
+  "carte": "ko",
+  "slug": {
+   "fr": "coree-du-sud",
+   "en": "south-korea"
+  },
+  "nom": {
+   "fr": "Corée du Sud",
+   "en": "South Korea"
+  },
+  "lieu": {
+   "fr": "en Corée du Sud",
+   "en": "in South Korea"
+  },
+  "description": {
+   "fr": "Gochujang, sauce soja, thé d’orge : les pièges du gluten en Corée du Sud, et une carte gratuite en coréen.",
+   "en": "Gochujang, soy sauce, barley tea: where gluten hides in South Korea, and a free card in Korean to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Il faut être très prudent avec les sauces : les trois pâtes et sauces de base contiennent souvent du blé ou de l’orge. Cherche des plats grillés ou des soupes simples, sans sauce.",
+   "en": "Be very careful with sauces: the three basic sauces and pastes often contain wheat or barley. Look for grilled dishes or simple soups, without sauce."
+  },
+  "pieges": [
+   {
+    "local": "고추장 (gochujang)",
+    "nom": {
+     "fr": "Pâte de piment",
+     "en": "Red chili paste"
+    },
+    "detail": {
+     "fr": "Elle contient généralement du blé ou de l’orge, même si des versions au riz existent.",
+     "en": "It usually contains wheat or barley, although rice versions exist."
+    },
+    "src": 1
+   },
+   {
+    "local": "간장 (ganjang)",
+    "nom": {
+     "fr": "Sauce soja",
+     "en": "Soy sauce"
+    },
+    "detail": {
+     "fr": "Elle contient du blé, sauf mention contraire.",
+     "en": "It contains wheat unless stated otherwise."
+    },
+    "src": 2
+   },
+   {
+    "local": "된장 (doenjang)",
+    "nom": {
+     "fr": "Pâte de soja",
+     "en": "Soybean paste"
+    },
+    "detail": {
+     "fr": "Souvent complétée avec de la farine de blé.",
+     "en": "Wheat flour is often used as a filler."
+    },
+    "src": 2
+   },
+   {
+    "local": "보리차 (boricha)",
+    "nom": {
+     "fr": "Thé d’orge",
+     "en": "Barley tea"
+    },
+    "detail": {
+     "fr": "De l’eau infusée à l’orge.",
+     "en": "Water infused with barley."
+    },
+    "src": 2
+   },
+   {
+    "local": "떡볶이 (tteokbokki)",
+    "nom": {
+     "fr": "Tteokbokki",
+     "en": "Tteokbokki"
+    },
+    "detail": {
+     "fr": "On parle de gâteaux de riz, mais du blé peut s’y ajouter, dans la pâte comme dans la sauce.",
+     "en": "They’re called rice cakes, but wheat can be added, both in the dough and in the sauce."
+    },
+    "src": 2
+   },
+   {
+    "local": "어묵 (eomuk)",
+    "nom": {
+     "fr": "Pâte de poisson",
+     "en": "Fish cake"
+    },
+    "detail": {
+     "fr": "Elle contient généralement de la farine de blé.",
+     "en": "It generally contains wheat flour."
+    },
+    "src": 2
+   }
+  ],
+  "options": [
+   {
+    "local": "삼겹살",
+    "nom": {
+     "fr": "Poitrine de porc grillée",
+     "en": "Grilled pork belly"
+    },
+    "detail": {
+     "fr": "Sans marinade, sur un gril propre, et sans les sauces.",
+     "en": "No marinade, on a clean grill, and without the sauces."
+    },
+    "src": 2
+   },
+   {
+    "local": "삼계탕",
+    "nom": {
+     "fr": "Soupe de poulet au ginseng",
+     "en": "Ginseng chicken soup"
+    },
+    "detail": {
+     "fr": "Demande avec quoi le bouillon est assaisonné, et évite les sauces servies à côté.",
+     "en": "Ask how the broth is seasoned, and skip the sauces on the side."
+    },
+    "src": 2
+   },
+   {
+    "local": "설렁탕",
+    "nom": {
+     "fr": "Soupe d’os de bœuf",
+     "en": "Ox bone soup"
+    },
+    "detail": {
+     "fr": "Demande-la sans nouilles.",
+     "en": "Ask for it without noodles."
+    },
+    "src": 2
+   },
+   {
+    "local": "비빔밥",
+    "nom": {
+     "fr": "Bibimbap sans gochujang",
+     "en": "Bibimbap without gochujang"
+    },
+    "detail": {
+     "fr": "Demande aussi si la viande et les légumes sont assaisonnés à la sauce soja.",
+     "en": "Also ask if the meat and vegetables are seasoned with soy sauce."
+    },
+    "src": 2
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Le blé doit être signalé sur les produits emballés. L’orge et le seigle ne sont pas dans la liste officielle consultée : cherche-les dans les ingrédients.",
+     "en": "Wheat must be declared on packaged food. Barley and rye are not on the official list I read: look for them in the ingredients."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "Certaines grandes chaînes, à partir de 50 restaurants, doivent afficher les allergènes. Je n’ai pas trouvé d’obligation équivalente ailleurs.",
+     "en": "Some large chains, from 50 outlets, must show allergens. I found no equivalent rule for other restaurants."
+    },
+    "src": 4
+   },
+   {
+    "texte": {
+     "fr": "En 2021, un contrôle a trouvé trop de gluten dans 5 produits vendus en ligne comme « sans gluten ».",
+     "en": "In 2021, a check found too much gluten in 5 products sold online as gluten-free."
+    },
+    "src": 5
+   }
+  ],
+  "mots": [
+   {
+    "local": "글루텐 프리, 무글루텐",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "밀",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "보리",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "titre": "Gluten Intolerance Group (gluten.org): Korean food",
+    "url": "https://gluten.org/?p=11313"
+   },
+   {
+    "titre": "Legal Nomads: South Korea gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/south-korea"
+   },
+   {
+    "titre": "MFDS, South Korea: allergen labelling",
+    "url": "https://mfds.go.kr/eng/wpge/m_14/de011005l001.do"
+   },
+   {
+    "titre": "korea.kr: allergens in restaurant chains",
+    "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148890102"
+   },
+   {
+    "titre": "Asia Business Daily: gluten found in “gluten-free” products (2021)",
+    "url": "https://www.asiae.co.kr/en/article/2021110214200730901"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "germany",
+  "carte": "de",
+  "slug": {
+   "fr": "allemagne",
+   "en": "germany"
+  },
+  "nom": {
+   "fr": "Allemagne",
+   "en": "Germany"
+  },
+  "lieu": {
+   "fr": "en Allemagne",
+   "en": "in Germany"
+  },
+  "description": {
+   "fr": "Sauces, saucisses, galettes de pomme de terre : les pièges du gluten en Allemagne, et une carte gratuite en allemand.",
+   "en": "Gravy, sausages, potato pancakes: where gluten hides in Germany, and a free card in German to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Les allergènes sont souvent indiqués par des lettres sur la carte : lis toujours la légende. Les pièges sont surtout les sauces liées, les saucisses et les galettes de pomme de terre.",
+   "en": "Allergens are often shown as letters on the menu: always read the key. The main traps are thickened sauces, sausages and potato pancakes."
+  },
+  "pieges": [
+   {
+    "local": "Soße",
+    "nom": {
+     "fr": "Sauces",
+     "en": "Gravy and sauces"
+    },
+    "detail": {
+     "fr": "Le gluten peut servir à lier les sauces et les soupes.",
+     "en": "Gluten can be used to bind sauces and soups."
+    },
+    "src": 1
+   },
+   {
+    "local": "Wurst",
+    "nom": {
+     "fr": "Saucisses",
+     "en": "Sausages"
+    },
+    "detail": {
+     "fr": "Du pain ou de la farine peuvent servir à les garnir.",
+     "en": "Bread and flour are often used as fillers."
+    },
+    "src": 2
+   },
+   {
+    "local": "Sauerbraten",
+    "nom": {
+     "fr": "Rôti mariné",
+     "en": "Marinated pot roast"
+    },
+    "detail": {
+     "fr": "La sauce est épaissie à la farine.",
+     "en": "The gravy is thickened with flour."
+    },
+    "src": 2
+   },
+   {
+    "local": "Kartoffelpuffer",
+    "nom": {
+     "fr": "Galettes de pomme de terre",
+     "en": "Potato pancakes"
+    },
+    "detail": {
+     "fr": "La pâte est épaissie à la farine.",
+     "en": "Flour is used to thicken the batter."
+    },
+    "src": 2
+   },
+   {
+    "local": "Frikadellen",
+    "nom": {
+     "fr": "Boulettes de viande",
+     "en": "Meat patties"
+    },
+    "detail": {
+     "fr": "Généralement faites avec de la chapelure.",
+     "en": "Usually made with breadcrumbs."
+    },
+    "src": 2
+   },
+   {
+    "local": "Senf",
+    "nom": {
+     "fr": "Moutarde",
+     "en": "Mustard"
+    },
+    "detail": {
+     "fr": "Un guide signale du gluten dans des moutardes allemandes. Lis l’étiquette.",
+     "en": "One guide reports gluten in German mustards. Read the label."
+    },
+    "src": 2
+   }
+  ],
+  "options": [
+   {
+    "local": "Kartoffelsalat",
+    "nom": {
+     "fr": "Salade de pommes de terre",
+     "en": "Potato salad"
+    },
+    "detail": {
+     "fr": "Demande ce qu’il y a dans la mayonnaise au nord, dans le bouillon au sud.",
+     "en": "Ask about the mayonnaise in the north, and the broth in the south."
+    },
+    "src": 2
+   },
+   {
+    "local": "Erbsensuppe",
+    "nom": {
+     "fr": "Soupe de pois cassés",
+     "en": "Split pea soup"
+    },
+    "detail": {
+     "fr": "Traditionnellement sans farine. Fais confirmer, et demande sans saucisse.",
+     "en": "Traditionally flour-free. Get that confirmed, and ask for no sausage."
+    },
+    "src": 2
+   },
+   {
+    "local": "Vom Grill",
+    "nom": {
+     "fr": "Viande grillée",
+     "en": "Grilled meat"
+    },
+    "detail": {
+     "fr": "Sans marinade, sans panure et sans sauce.",
+     "en": "No marinade, no breading, no gravy."
+    },
+    "src": 2
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Dans l’Union européenne, le blé, le seigle, l’orge et l’avoine doivent être signalés sur les produits emballés.",
+     "en": "In the European Union, wheat, rye, barley and oats must be declared on packaged food."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "Les restaurants et les cafés doivent aussi pouvoir te dire quels allergènes sont dans chaque plat.",
+     "en": "Restaurants and cafes must also be able to tell you which allergens are in their dishes."
+    },
+    "src": 4
+   },
+   {
+    "texte": {
+     "fr": "La mention « sans gluten » est réservée aux produits qui en contiennent 20 mg/kg au maximum.",
+     "en": "“Gluten-free” may only be used for food with at most 20 mg/kg of gluten."
+    },
+    "src": 5
+   },
+   {
+    "texte": {
+     "fr": "Si l’information est donnée à l’oral, le restaurant doit avoir un document écrit. Demande à le voir.",
+     "en": "If the information is given orally, the restaurant must have it in writing. Ask to see it."
+    },
+    "src": 6
+   },
+   {
+    "texte": {
+     "fr": "Sur les cartes, la lettre « A » désigne souvent le gluten, mais pas partout.",
+     "en": "On menus, the letter “A” often means gluten, but not everywhere."
+    },
+    "src": 2
+   }
+  ],
+  "mots": [
+   {
+    "local": "glutenfrei",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "Weizen",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "Gerste",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   },
+   {
+    "local": "Roggen",
+    "sens": {
+     "fr": "seigle",
+     "en": "rye"
+    }
+   }
+  ],
+  "association": {
+   "nom": "Deutsche Zöliakie-Gesellschaft",
+   "url": "https://dzg-online.de/glutenfrei-ausser-haus/visitors-coeliac-disease",
+   "texte": {
+    "fr": "L’association a une page en anglais pour les visiteurs. Elle peut t’envoyer par email les adresses de sa carte pour les villes où tu vas.",
+    "en": "The association has a page in English for visitors. It can email you the places on its map for the cities you’re visiting."
+   }
+  },
+  "sources": [
+   {
+    "titre": "BfR, Germany: Gluten und glutenhaltige Getreide",
+    "url": "https://www.bfr.bund.de/mitteilung/gluten-und-glutenhaltige-getreide-vorkommen-und-gesundheitliche-relevanz/"
+   },
+   {
+    "titre": "Legal Nomads: Germany gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/germany/"
+   },
+   {
+    "titre": "EU Regulation 1169/2011, Annex II (allergens)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/II"
+   },
+   {
+    "titre": "European Commission: food information to consumers",
+    "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en"
+   },
+   {
+    "titre": "EU Regulation 828/2014, Annex (gluten-free claims)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/annex"
+   },
+   {
+    "titre": "IHK Schwerin: Kennzeichnung von Allergenen",
+    "url": "https://www.ihk.de/schwerin/standort-westmecklenburg/tourismus-und-gastgewerbe/rechtliches/kennzeichnung-von-allergenen-stoffen-in-der-gastronomie-6200314"
+   }
+  ],
+  "publie": "2026-12-26"
+ },
+ {
+  "id": "turkey",
+  "carte": "tr",
+  "slug": {
+   "fr": "turquie",
+   "en": "turkey"
+  },
+  "nom": {
+   "fr": "Turquie",
+   "en": "Turkey"
+  },
+  "lieu": {
+   "fr": "en Turquie",
+   "en": "in Turkey"
+  },
+  "description": {
+   "fr": "Pilav, köfte, soupe de lentilles : les pièges du gluten en Turquie, et une carte gratuite en turc à montrer en cuisine.",
+   "en": "Pilaf, köfte, lentil soup: where gluten hides in Turkey, and a free card in Turkish to show the kitchen."
+  },
+  "reponse": {
+   "fr": "Les viandes grillées et les salades donnent des options. Mais le blé se glisse là où on ne l’attend pas : dans le riz, la soupe de lentilles et les boulettes.",
+   "en": "Grilled meat and salads give you options. But wheat turns up where you don’t expect it: in the rice, the lentil soup and the meatballs."
+  },
+  "pieges": [
+   {
+    "local": "Pilav",
+    "nom": {
+     "fr": "Riz pilaf",
+     "en": "Rice pilaf"
+    },
+    "detail": {
+     "fr": "Des vermicelles de blé (şehriye) sont souvent mélangés au riz.",
+     "en": "Wheat vermicelli or orzo (şehriye) is often mixed into the rice."
+    },
+    "src": 1
+   },
+   {
+    "local": "Köfte",
+    "nom": {
+     "fr": "Boulettes de viande",
+     "en": "Meatballs"
+    },
+    "detail": {
+     "fr": "Elles contiennent généralement du pain, du boulgour ou de la farine.",
+     "en": "They usually contain bread, bulgur or flour."
+    },
+    "src": 1
+   },
+   {
+    "local": "Mercimek çorbası",
+    "nom": {
+     "fr": "Soupe de lentilles",
+     "en": "Lentil soup"
+    },
+    "detail": {
+     "fr": "Dans la plupart des restaurants, elle est épaissie à la farine de blé.",
+     "en": "Most commercial kitchens thicken it with a wheat flour roux."
+    },
+    "src": 1
+   },
+   {
+    "local": "Dolma, sarma",
+    "nom": {
+     "fr": "Légumes et feuilles de vigne farcis",
+     "en": "Stuffed vegetables and vine leaves"
+    },
+    "detail": {
+     "fr": "La farce est au riz ou au boulgour, qui est du blé. Demande.",
+     "en": "The filling is rice or bulgur, which is wheat. Ask."
+    },
+    "src": 1
+   },
+   {
+    "local": "Muhammara, acuka",
+    "nom": {
+     "fr": "Tartinade de poivron et noix",
+     "en": "Red pepper and walnut dip"
+    },
+    "detail": {
+     "fr": "Presque toujours épaissie avec du blé.",
+     "en": "Almost always thickened with wheat."
+    },
+    "src": 1
+   },
+   {
+    "local": "Döner",
+    "nom": {
+     "fr": "Döner",
+     "en": "Döner"
+    },
+    "detail": {
+     "fr": "La viande hachée peut être liée avec de la farine ou de la chapelure.",
+     "en": "Minced-meat döner may be bound with flour or breadcrumbs."
+    },
+    "src": 1
+   }
+  ],
+  "options": [
+   {
+    "local": "Şiş kebap",
+    "nom": {
+     "fr": "Brochettes",
+     "en": "Shish kebab"
+    },
+    "detail": {
+     "fr": "Demande ce qu’il y a dans la marinade, et que la viande ne soit pas posée sur du pain.",
+     "en": "Ask what’s in the marinade, and that the meat isn’t served on bread."
+    },
+    "src": 1
+   },
+   {
+    "local": "Menemen",
+    "nom": {
+     "fr": "Œufs brouillés à la tomate",
+     "en": "Eggs with tomato and pepper"
+    },
+    "detail": {
+     "fr": "Demande-les sans pain, ni dans la poêle ni à côté.",
+     "en": "Ask for no bread, in the pan or on the side."
+    },
+    "src": 1
+   },
+   {
+    "local": "Çoban salatası, piyaz, cacık",
+    "nom": {
+     "fr": "Salade du berger, salade de haricots, concombre au yaourt",
+     "en": "Shepherd’s salad, bean salad, cucumber yogurt"
+    },
+    "detail": {
+     "fr": "Vérifie l’assaisonnement, et demande sans pain dans l’assiette.",
+     "en": "Check the dressing, and ask for no bread on the plate."
+    },
+    "src": 1
+   },
+   {
+    "local": "Sütlaç",
+    "nom": {
+     "fr": "Riz au lait",
+     "en": "Rice pudding"
+    },
+    "detail": {
+     "fr": "Traditionnellement épaissi à la farine de riz. Vérifie, surtout s’il est tout prêt.",
+     "en": "Traditionally thickened with rice flour. Check, especially if it’s ready-made."
+    },
+    "src": 1
+   }
+  ],
+  "etiquettes": [
+   {
+    "texte": {
+     "fr": "Le blé, le seigle, l’orge et l’avoine doivent être signalés comme allergènes.",
+     "en": "Wheat, rye, barley and oats must be declared as allergens."
+    },
+    "src": 2
+   },
+   {
+    "texte": {
+     "fr": "Au restaurant, les allergènes doivent figurer sur la carte, un tableau ou une brochure. Demande si tu ne les vois pas.",
+     "en": "In restaurants, allergens must be shown on the menu, a board or a leaflet. Ask if you don’t see them."
+    },
+    "src": 3
+   },
+   {
+    "texte": {
+     "fr": "« Düşük glutenli » veut dire pauvre en gluten, pas sans gluten.",
+     "en": "“Düşük glutenli” means low in gluten, not gluten-free."
+    },
+    "src": 1
+   }
+  ],
+  "mots": [
+   {
+    "local": "glutensiz",
+    "sens": {
+     "fr": "sans gluten",
+     "en": "gluten-free"
+    }
+   },
+   {
+    "local": "buğday",
+    "sens": {
+     "fr": "blé",
+     "en": "wheat"
+    }
+   },
+   {
+    "local": "arpa",
+    "sens": {
+     "fr": "orge",
+     "en": "barley"
+    }
+   },
+   {
+    "local": "çavdar",
+    "sens": {
+     "fr": "seigle",
+     "en": "rye"
+    }
+   }
+  ],
+  "association": {
+   "nom": "Çölyakla Yaşam Derneği",
+   "url": "https://colyak.org.tr/",
+   "texte": {
+    "fr": "Le site de l’association turque liste les aliments à éviter, en turc.",
+    "en": "The Turkish association’s website lists foods to avoid, in Turkish."
+   }
+  },
+  "sources": [
+   {
+    "titre": "Legal Nomads: Turkey gluten-free guide",
+    "url": "https://www.legalnomads.com/gluten-free/turkey/"
+   },
+   {
+    "titre": "Resmî Gazete, Türkiye: allergen list (PDF)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2017/01/20170126M1-6-1.pdf"
+   },
+   {
+    "titre": "Resmî Gazete, Türkiye: food labelling regulation",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2017/01/20170126M1-6.htm"
+   }
+  ],
+  "publie": "2026-12-26"
+ }
+]

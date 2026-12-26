@@ -3,6 +3,7 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { appStoreUrl } from '../config';
 import { adresse } from '../data/fiches';
+import { PAYS, adressePays } from '../data/pays';
 
 export async function GET({ site }: APIContext) {
   const abs = (p: string) => new URL(p, site).href;
@@ -27,6 +28,10 @@ export async function GET({ site }: APIContext) {
 - [Free gluten-free restaurant card in 20 languages](${abs('/gluten-free-restaurant-card/')})
 - [Gut check: 4 questions](${abs('/checkup/')})
 - [Privacy](${abs('/privacy/')})
+
+## Eating gluten-free by country (sources on each page)
+
+${PAYS.map((p) => `- [Eating gluten-free ${p.lieu.en}](${abs(adressePays(p, 'en'))}): ${p.reponse.en}`).join('\n')}
 
 ## Is it gluten-free? (sources on each page)
 

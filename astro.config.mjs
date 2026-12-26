@@ -30,6 +30,12 @@ for (const f of en) {
   infos.set(adresseEn(f.id), { date: f.date, links });
 }
 
+for (const p of JSON.parse(readFileSync('src/data/pays.json', 'utf8'))) {
+  const [f, e] = [`/fr/sans-gluten/${p.slug.fr}/`, `/gluten-free-travel/${p.slug.en}/`];
+  const links = [{ lang: 'fr', url: SITE + f }, { lang: 'en', url: SITE + e }, { lang: 'x-default', url: SITE + e }];
+  for (const u of [f, e]) infos.set(u, { date: p.publie, links });
+}
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'always',
