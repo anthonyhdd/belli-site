@@ -97,7 +97,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   const mesure = (a: string) => document.dispatchEvent(new CustomEvent('belli:map', { detail: a }));
   const plat = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   /** Ouverte depuis Belli (« Où manger ? », ?app=1) : ils ont déjà l’app, rien ne leur propose de l’installer. */
-  const dansApp = new URLSearchParams(location.search).has('app');
+  const dansApp = 'app' in document.documentElement.dataset || new URLSearchParams(location.search).has('app'); // posé par Analytics.astro
   if (dansApp) root.dataset.app = '';
   let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1, ici: number[] = [];
   let moi: [number, number] | undefined, avant = 0, vue: { center: [number, number]; zoom: number } | undefined;
