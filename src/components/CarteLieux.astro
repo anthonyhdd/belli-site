@@ -534,7 +534,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .cl .filtres [data-f='seul'][aria-pressed='true'] { background: var(--mint-ink); color: #fff; }
 
   .cl .corps { position: relative; height: calc(100svh - 190px); min-height: 560px; max-height: 920px; }
-  .cl .fond { position: absolute !important; inset: 0 0 0 calc(var(--pan) + 16px); border-radius: 28px; overflow: hidden; background: #efedf6; font: inherit; }
+  .cl .fond { position: absolute !important; isolation: isolate; inset: 0 0 0 calc(var(--pan) + 16px); border-radius: 28px; overflow: hidden; background: #efedf6; font: inherit; }
   .cl .etat { position: absolute; z-index: 5; left: calc(50% + var(--pan) / 2); top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-align: center; box-shadow: var(--shadow); }
   .cl .corps > .moi { position: absolute; z-index: 2; right: 14px; bottom: 14px; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--shadow-lg); display: grid; place-items: center; }
   .cl .moi svg { width: 22px; height: 22px; fill: currentColor; }
