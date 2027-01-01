@@ -96,6 +96,9 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   const mi = () => Math.round(innerHeight * 0.47);
   const mesure = (a: string) => document.dispatchEvent(new CustomEvent('belli:map', { detail: a }));
   const plat = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  /** Ouverte depuis Belli (« Où manger ? », ?app=1) : ils ont déjà l’app, rien ne leur propose de l’installer. */
+  const dansApp = new URLSearchParams(location.search).has('app');
+  if (dansApp) root.dataset.app = '';
   let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1, ici: number[] = [];
   let moi: [number, number] | undefined, avant = 0, vue: { center: [number, number]; zoom: number } | undefined;
   const actifs = new Set<string>();
@@ -196,7 +199,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     if (cle === vus) return;
     vus = cle;
     const cartes: Node[] = montre.map(vignette);
-    if (cartes.length) cartes.splice(Math.min(4, cartes.length), 0, root.querySelector<HTMLTemplateElement>('#pub')!.content.cloneNode(true));
+    if (cartes.length && !dansApp) cartes.splice(Math.min(4, cartes.length), 0, root.querySelector<HTMLTemplateElement>('#pub')!.content.cloneNode(true));
     liste.replaceChildren(...cartes);
     if (!plein) liste.scrollTo(0, 0);
   }
@@ -636,6 +639,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .plein .cl[data-haut] .haut { background: var(--bg); }
   .plein .cl[data-cherche] .haut { bottom: 0; background: #fff; align-content: flex-start; }
   .plein .cl[data-cherche] :is(.filtres, .appli, .maison) { display: none; }
+  .plein .cl[data-app] :is(.appli, .maison), .cl[data-app] .app [data-appstore] { display: none; }
   .plein .cl[data-cherche] input { background: var(--bg); box-shadow: none; }
   .plein .cl .props { position: fixed; top: 62px; bottom: 0; max-height: none; border-radius: 0; box-shadow: none; padding: 4px 8px 320px; }
   .plein .cl .corps { position: absolute; inset: 0; height: auto; min-height: 0; max-height: none; }
