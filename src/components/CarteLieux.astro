@@ -2,14 +2,15 @@
 /** Liste en photos + carte. Le fond (OpenFreeMap) et la liste ne se chargent qu'ici.
  *  « Près de moi » : la position reste dans la page, elle n'est jamais envoyée à Belli. */
 import AppStoreButton from './AppStoreButton.astro';
-import { CUISINES, SORTES } from '../data/villes';
-import type { Lang } from '../config';
-interface Props { lang: Lang; lat: number; lon: number; zoom: number }
-const { lang, lat, lon, zoom } = Astro.props;
+import { CUISINES, SORTES, VILLES, paysNom } from '../data/villes';
+import { appStoreUrl, type Lang } from '../config';
+/** general : la page de toutes les adresses ; elle s'ouvre sur la grande ville du fuseau horaire, sans rien demander. */
+interface Props { lang: Lang; lat: number; lon: number; zoom: number; general?: boolean }
+const { lang, lat, lon, zoom, general = false } = Astro.props;
 const t = {
   fr: {
-    chercher: 'Ville ou restaurant', moi: 'Près de moi', fermer: 'Retour', filtres: 'Filtres',
-    f: { seul: '100 % sans gluten', ouvert: 'Ouvert maintenant', resto: 'Restaurants', boul: 'Boulangeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Glaces' },
+    chercher: 'Ville ou resto', vider: 'Effacer', pres: 'Voir les restos près de toi', presS: 'Ta position reste sur ton téléphone', proches: 'Villes', app: 'L’app', moi: 'Près de moi', fermer: 'Retour', filtres: 'Filtres',
+    f: { seul: '100 % sans gluten', ouvert: 'Ouvert maintenant', boul: 'Boulangeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Glaces' },
     oui: '100 % sans gluten', ouiLong: 'Signalé 100 % sans gluten', opt: 'Options sans gluten', optLong: 'Options sans gluten signalées',
     gf: 'Leur site parle de sans gluten', cel: 'Leur site parle de la maladie cœliaque', osm: 'Signalé sur OpenStreetMap',
     appel: 'Appelle avant d’y aller\u00a0: demande comment ils évitent les contacts avec le gluten.', tel: 'Appeler', y: 'Itinéraire', site: 'Site web', partager: 'Partager', copie: 'Lien copié',
@@ -21,8 +22,8 @@ const t = {
     lieux: 'adresses', ici: 'adresses ici', une: 'adresse ici', panne: 'La carte ne s’est pas chargée. Recharge la page.', attente: 'Chargement de la carte…',
   },
   en: {
-    chercher: 'City or restaurant', moi: 'Near me', fermer: 'Back', filtres: 'Filters',
-    f: { seul: '100% gluten-free', ouvert: 'Open now', resto: 'Restaurants', boul: 'Bakeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Ice cream' },
+    chercher: 'City or place', vider: 'Clear', pres: 'See places near you', presS: 'Your location stays on your phone', proches: 'Cities', app: 'App', moi: 'Near me', fermer: 'Back', filtres: 'Filters',
+    f: { seul: '100% gluten-free', ouvert: 'Open now', boul: 'Bakeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Ice cream' },
     oui: '100% gluten-free', ouiLong: 'Reported 100% gluten-free', opt: 'Gluten-free options', optLong: 'Reported gluten-free options',
     gf: 'Their website mentions gluten-free', cel: 'Their website mentions celiac disease', osm: 'Reported on OpenStreetMap',
     appel: 'Call before you go, and ask how they avoid cross-contact.', tel: 'Call', y: 'Directions', site: 'Website', partager: 'Share', copie: 'Link copied',
@@ -37,25 +38,33 @@ const t = {
 const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
 ---
 
-<div class="cl" data-t={JSON.stringify({ ...t, sortes: SORTES[lang], cuisines: CUISINES[lang] })} data-lang={lang} data-vue={JSON.stringify([lon, lat, zoom])}>
+<div class="cl" data-t={JSON.stringify({ ...t, sortes: SORTES[lang], cuisines: CUISINES[lang] })} data-lang={lang} data-vue={JSON.stringify([lon, lat, zoom])} data-general={general ? '' : undefined} data-grandes={JSON.stringify(VILLES.map((v) => [v.nom[lang], v.region || paysNom(v, lang), v.lat, v.lon, v.total]))}>
   <div class="haut">
+    <a class="maison" href={lang === 'fr' ? '/fr/' : '/'} aria-label="Belli"><img src="/app/icon.png" alt="" width="46" height="46" /></a>
     <div class="rech">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM20 20l-4.6-4.6" /></svg>
       <input type="search" placeholder={t.chercher} aria-label={t.chercher} autocomplete="off" enterkeyhint="search" />
-      <ul hidden></ul>
+      <button type="button" class="vider" data-act="vider" aria-label={t.vider} hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      <div class="props" hidden></div>
     </div>
+    <a class="appli" href={`${appStoreUrl(lang)}?ct=map-top-${lang}`} data-appstore={`map-top-${lang}`}>{t.app}</a>
     <div class="filtres" role="group" aria-label={t.filtres}>
-      <button type="button" class="moi" data-act="moi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7Z" /></svg>{t.moi}</button>
       {Object.entries(t.f).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false">{v}</button>)}
     </div>
   </div>
   <div class="corps">
+    <div class="fond"></div>
+    <p class="etat" role="status">{t.attente}</p>
+    <button type="button" class="moi" data-act="moi" aria-label={t.moi}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7Z" /></svg></button>
     <div class="cote">
-      <p class="compte" aria-live="polite"></p>
-      <div class="liste"></div>
-      <article class="fiche" hidden tabindex="-1"></article>
+      <div class="vide" aria-hidden="true"><i></i><i></i></div>
+      <div class="pan">
+        <div class="tete"><p class="compte" aria-live="polite"></p></div>
+        <button type="button" class="pres" data-act="moi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7Z" /></svg><span><b>{t.pres}</b><small>{t.presS}</small></span></button>
+        <div class="liste"></div>
+        <article class="fiche" hidden tabindex="-1"></article>
+      </div>
     </div>
-    <div class="fond"><p class="etat" role="status">{t.attente}</p></div>
   </div>
 
   <template id="pub">
@@ -80,11 +89,15 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   const t = JSON.parse(root.dataset.t!);
   const lang = root.dataset.lang!;
   const [lon, lat, zoom] = JSON.parse(root.dataset.vue!);
-  const etat = $('.etat'), fiche = $('.fiche'), liste = $('.liste'), cote = $('.cote'), champ = $<HTMLInputElement>('input'), props = $('.rech ul');
-  const petit = matchMedia('(max-width: 859px)');
+  const etat = $('.etat'), fiche = $('.fiche'), liste = $('.liste'), cote = $('.cote'), pan = $('.pan'), champ = $<HTMLInputElement>('input'), props = $('.props'), vider = $('.vider'), rond = $('.corps > .moi');
+  /** Téléphone : carte plein écran, panneau qu'on tire (posé par le script en ligne de Restos.astro). */
+  const plein = document.documentElement.classList.contains('plein');
+  const HAUT = 122, BAS = 150;
+  const mi = () => Math.round(innerHeight * 0.47);
   const mesure = (a: string) => document.dispatchEvent(new CustomEvent('belli:map', { detail: a }));
   const plat = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1;
+  let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1, ici: number[] = [];
+  let moi: [number, number] | undefined, avant = 0, vue: { center: [number, number]; zoom: number } | undefined;
   const actifs = new Set<string>();
 
   /** Petit constructeur d'éléments : le texte des données passe toujours par textContent. */
@@ -94,10 +107,29 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     e.append(...(dedans.filter(Boolean) as (Node | string)[]));
     return e;
   }
+  const bouton = (classe: string, ...d: Parameters<typeof el>[2][]) => Object.assign(el('button', classe, ...d) as HTMLButtonElement, { type: 'button' });
   const message = (m: string) => { etat.textContent = m; etat.hidden = !m; };
   const genre = (l: Lieu, n = 2) => l[9].slice(0, n).map((c) => t.cuisines[c]).join(' · ') || t.sortes[l[3]];
+  const image = (src: string, c: number, alt = '') => Object.assign(document.createElement('img'), { src, alt, width: c, height: c, loading: 'lazy' as const, decoding: 'async' as const });
   const photo = (l: Lieu, petite = false) => `/restos/${petite ? 's/' : ''}${l[8]}.webp`;
   const hm = (m: number) => new Date(2020, 0, 1, 0, m % 1440).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+  const DESSINS = ['M7.5 3v18M4.500 3v5a3 3 0 0 0 6 0V3M17.500 21V3c-2.300 1.300-3.500 4.300-3.500 7.500V14h3.500', 'M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 2v3M12 2v3', 'M6.500 11 12 22l5.500-11M5 11a7 7 0 0 1 14 0Z', 'M5 11a4 4 0 0 1 1-7.500h12A4 4 0 0 1 19 11v9H5ZM10 8v3M14 8v3'];
+  /** Sans photo : un dessin selon la sorte d'adresse, jamais un trou gris. */
+  function dessin(l: Lieu) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    s.setAttribute('viewBox', '0 0 24 24');
+    p.setAttribute('d', DESSINS[[0, 0, 1, 2, 1, 3][l[3]]]);
+    s.append(p);
+    return s;
+  }
+  const loin = (l: Lieu, [x, y]: [number, number]) => Math.hypot(l[0] - y, (l[1] - x) * Math.cos((y * Math.PI) / 180)) * 111.2;
+  const miles = lang === 'en' && /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  function distance(l: Lieu) {
+    if (!moi) return '';
+    const km = loin(l, moi), d = miles ? km * 0.6214 : km;
+    if (d > 200) return '';
+    return !miles && d < 1 ? `${Math.max(50, Math.round((d * 1000) / 50) * 50)} m` : `${d.toLocaleString(lang, { maximumFractionDigits: d < 10 ? 1 : 0 })} ${miles ? 'mi' : 'km'}`;
+  }
 
   /** Heure du resto, estimée par sa longitude. Loin du visiteur, on ne dit pas « ouvert maintenant ». */
   function moment(l: Lieu): { ouvert?: boolean; texte: string } {
@@ -114,7 +146,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   }
 
   const TYPES: Record<string, (l: Lieu) => boolean> = {
-    resto: (l) => l[3] === 0, boul: (l) => l[3] === 5 || l[9].includes(53), pizza: (l) => l[9].includes(0), burger: (l) => l[9].includes(1),
+    boul: (l) => l[3] === 5 || l[9].includes(53), pizza: (l) => l[9].includes(0), burger: (l) => l[9].includes(1),
     cafe: (l) => l[3] === 2, glace: (l) => l[3] === 3 || l[9].includes(12),
   };
   function garde(l: Lieu) {
@@ -123,48 +155,59 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     const types = [...actifs].filter((a) => TYPES[a]);
     return !types.length || types.some((a) => TYPES[a](l));
   }
-  /** Ce qui représente le mieux un groupe sur la carte : d'abord 100 % sans gluten, puis une photo. */
-  const rang = (l: Lieu) => (l[8] ? 2 : 0) + (l[4] ? 1 : 0);
+  const rang = (l: Lieu) => (l[4] ? 2 : 0) + (l[8] ? 1 : 0);
   const geo = () => ({
     type: 'FeatureCollection' as const,
-    features: lieux.flatMap((l, i) => (garde(l) ? [{ type: 'Feature' as const, properties: { s: rang(l) * 20000 + i }, geometry: { type: 'Point' as const, coordinates: [l[1], l[0]] } }] : [])),
+    features: lieux.flatMap((l, i) => (garde(l) ? [{ type: 'Feature' as const, properties: { i, o: l[4] }, geometry: { type: 'Point' as const, coordinates: [l[1], l[0]] } }] : [])),
   });
 
-  // ---------- Carte de la liste ----------
+  // ---------- Liste ----------
   function vignette(i: number) {
     const l = lieux[i], m = moment(l);
-    const b = el('button', `vg${l[8] ? '' : ' sans'}`) as HTMLButtonElement;
-    b.type = 'button';
+    const b = bouton('vg',
+      el('span', 'ph', l[8] ? image(photo(l), 112) : dessin(l)),
+      el('span', 'tx',
+        el('span', l[4] ? 'bd oui' : 'bd', l[4] ? t.oui : t.opt),
+        el('strong', '', l[2]),
+        el('span', 'dt', [distance(l), genre(l), !moi && l[6]].filter(Boolean).join(' · ')),
+        m.texte && el('span', m.ouvert ? 'hr ok' : 'hr', m.texte),
+      ));
     b.dataset.i = String(i);
-    if (l[8]) {
-      const im = document.createElement('img');
-      Object.assign(im, { src: photo(l), alt: '', width: 640, height: 420, loading: 'lazy', decoding: 'async' });
-      b.append(el('span', 'ph', im));
-    }
-    b.append(el('span', 'tx',
-      el('span', l[4] ? 'bd oui' : 'bd', l[4] ? t.oui : t.opt),
-      el('strong', '', l[2]),
-      el('span', 'dt', [genre(l), l[6]].filter(Boolean).join(' · ')),
-      m.texte && el('span', m.ouvert ? 'hr ok' : 'hr', m.texte),
-    ));
     return b;
+  }
+  /** Ce qu'on voit vraiment : sur téléphone, la carte moins la barre du haut et le panneau. */
+  function zone() {
+    const { clientWidth: w, clientHeight: h } = carte.getContainer();
+    const a = carte.unproject([0, plein ? HAUT : 0]), b = carte.unproject([w, plein ? h - mi() : h]);
+    return (l: Lieu) => l[0] <= a.lat && l[0] >= b.lat && l[1] >= a.lng && l[1] <= b.lng;
   }
   let vus = '';
   function majListe() {
-    const b = carte.getBounds(), c = carte.getCenter();
-    const ici: number[] = [];
-    lieux.forEach((l, i) => { if (b.contains([l[1], l[0]]) && garde(l)) ici.push(i); });
-    const loin = (l: Lieu) => Math.hypot(l[0] - c.lat, (l[1] - c.lng) * Math.cos((c.lat * Math.PI) / 180));
-    ici.sort((x, y) => rang(lieux[y]) - rang(lieux[x]) || loin(lieux[x]) - loin(lieux[y]));
-    const montre = ici.slice(0, petit.matches ? 24 : 40);
+    const dans = zone(), c = carte.getCenter().toArray();
+    ici = [];
+    lieux.forEach((l, i) => { if (garde(l) && dans(l)) ici.push(i); });
+    // Position connue : le plus proche d'abord. Sinon, les 100 % sans gluten puis les photos.
+    const d = new Map(ici.map((i) => [i, loin(lieux[i], moi ?? c)]));
+    ici.sort((x, y) => (moi ? 0 : rang(lieux[y]) - rang(lieux[x])) || d.get(x)! - d.get(y)!);
+    const montre = ici.slice(0, 40);
     $('.compte').textContent = ici.length ? `${ici.length.toLocaleString(lang)} ${ici.length > 1 ? t.ici : t.une}` : t.vide;
-    const cle = montre.join();
+    reperes();
+    const cle = `${montre.join()}${moi}`;
     if (cle === vus) return;
     vus = cle;
     const cartes: Node[] = montre.map(vignette);
-    if (cartes.length) cartes.splice(Math.min(3, cartes.length), 0, root.querySelector<HTMLTemplateElement>('#pub')!.content.cloneNode(true));
+    if (cartes.length) cartes.splice(Math.min(4, cartes.length), 0, root.querySelector<HTMLTemplateElement>('#pub')!.content.cloneNode(true));
     liste.replaceChildren(...cartes);
-    liste.scrollTo(0, 0);
+    if (!plein) liste.scrollTo(0, 0);
+  }
+
+  // ---------- Panneau du téléphone ----------
+  const hauteur = (px: number, doux = true) => { if (plein) cote.scrollTo({ top: px, behavior: doux ? 'smooth' : 'instant' }); };
+  function suivre() {
+    const v = BAS + cote.scrollTop;
+    rond.style.bottom = `${v + 14}px`;
+    rond.classList.toggle('loin', v > innerHeight * 0.62);
+    root.toggleAttribute('data-haut', v > innerHeight - HAUT - 40);
   }
 
   // ---------- Fiche ----------
@@ -187,8 +230,11 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     });
     return d;
   }
-  function ouvrir(i: number, bouge = true) {
+  function ouvrir(i: number, bouge = true, histoire = true) {
     const l = lieux[i];
+    // Le retour du téléphone referme la fiche au lieu de quitter la carte.
+    if (histoire) history[ouvert < 0 ? 'pushState' : 'replaceState']({ fiche: 1 }, '', `?at=${l[0]},${l[1]}`);
+    if (ouvert < 0) { avant = cote.scrollTop; vue = bouge ? { center: carte.getCenter().toArray(), zoom: carte.getZoom() } : undefined; }
     ouvert = i;
     const x = el('button', 'retour', t.fermer) as HTMLButtonElement;
     x.type = 'button';
@@ -211,7 +257,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
       el('div', 'in',
         el('p', l[4] ? 'bd oui' : 'bd', l[4] ? t.ouiLong : t.optLong),
         el('h2', '', l[2]),
-        el('p', 'dt', genre(l, 3)),
+        el('p', 'dt', [distance(l), genre(l, 3)].filter(Boolean).join(' · ')),
         el('div', 'act', a(t.y, `https://maps.apple.com/?q=${encodeURIComponent(l[2])}&ll=${l[0]},${l[1]}`, 'fort'), l[11] && a(t.tel, `tel:${l[11].replace(/[^\d+]/g, '')}`, '', false), l[7] && a(t.site, l[7]), partage),
         el('ul', 'preuves', el('li', '', t.osm), !!(l[10] & 1) && el('li', 'ok', t.gf), !!(l[10] & 2) && el('li', 'ok', t.cel)),
         el('p', 'appel', t.appel),
@@ -224,58 +270,56 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     ].filter(Boolean) as Node[]));
     fiche.hidden = false;
     fiche.scrollTop = 0;
-    cote.dataset.fiche = '';
-    if (bouge) carte.easeTo({ center: [l[1], l[0]], zoom: Math.max(carte.getZoom(), 14.5), offset: petit.matches ? [0, -190] : [0, 0] });
-    reperes();
-    if (petit.matches) $('.corps').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    pan.dataset.fiche = '';
+    hauteur(mi() - BAS);
+    if (bouge) carte.easeTo({ center: [l[1], l[0]], zoom: Math.max(carte.getZoom(), 14.5) });
+    else reperes();
     mesure('place');
   }
-  function fermer() {
-    fiche.hidden = true;
-    delete cote.dataset.fiche;
+  function replier() {
+    if (ouvert < 0) return;
     ouvert = -1;
-    reperes();
+    fiche.hidden = true;
+    delete pan.dataset.fiche;
+    hauteur(avant, false);
+    // Ouverte depuis la liste : on retrouve la carte d'avant.
+    if (vue) carte.easeTo({ ...vue, duration: 500 });
+    vue = undefined;
     majListe();
   }
+  /** Le bouton Retour et un tap à côté font comme le retour du navigateur. */
+  function fermer() {
+    if (history.state?.fiche) return history.back();
+    history.replaceState(null, '', location.pathname);
+    replier();
+  }
 
-  // ---------- Repères en photo ----------
+  // ---------- Repères : une photo et un nom pour les meilleures adresses, un point pour les autres ----------
   let ml: typeof import('maplibre-gl');
-  const poses = new Map<string, Marker>();
-  function repere(i: number, n: number) {
+  const poses = new Map<number, Marker>();
+  function repere(i: number) {
     const l = lieux[i];
-    const b = el('button', `rp${l[4] ? ' oui' : ''}${n > 1 ? ' gr' : ''}`) as HTMLButtonElement;
-    b.type = 'button';
-    b.setAttribute('aria-label', n > 1 ? `${n} ${t.lieux}` : l[2]);
-    if (l[8]) {
-      const im = document.createElement('img');
-      Object.assign(im, { src: photo(l, true), alt: '', width: 52, height: 52, decoding: 'async' });
-      b.append(im);
-    } else if (n === 1) b.classList.add('pt');
-    if (n > 1) b.append(el('span', l[8] ? 'nb' : 'nb seul', n > 999 ? `${Math.round(n / 1000)}k` : String(n)));
+    const b = bouton(`rp${l[4] ? ' oui' : ''}`, el('span', 'rd', l[8] ? image(photo(l, true), 52) : dessin(l)), el('span', 'nm', l[2]));
+    b.setAttribute('aria-label', l[2]);
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (i !== ouvert) ouvrir(i, false); });
     return b;
   }
   function reperes() {
-    if (!carte?.getSource('l')) return;
-    const voulus = new Set<string>();
-    for (const f of carte.querySourceFeatures('l')) {
-      const p = f.properties, n = p.point_count ?? 1, i = (n > 1 ? p.b : p.s) % 20000, cle = n > 1 ? `g${p.cluster_id}-${n}` : `p${i}`;
-      if (voulus.has(cle)) continue;
-      const c = (f.geometry as GeoJSON.Point).coordinates as [number, number];
-      if (!carte.getBounds().contains(c)) continue;
-      voulus.add(cle);
-      if (poses.has(cle)) continue;
-      const e = repere(i, n);
-      e.addEventListener('click', async (ev) => {
-        ev.stopPropagation();
-        if (n === 1) return ouvrir(i);
-        const z = await (carte.getSource('l') as GeoJSONSource).getClusterExpansionZoom(p.cluster_id);
-        if (z > 17) return ouvrir(i);
-        carte.easeTo({ center: c, zoom: z + 0.3 });
-      });
-      poses.set(cle, new ml.Marker({ element: e }).setLngLat(c).addTo(carte));
+    const z = carte.getZoom(), noms = z > 11.5, voulus = new Set<number>(), pris: { x: number; y: number }[] = [];
+    root.toggleAttribute('data-noms', noms);
+    const ordre = [...ici].sort((x, y) => rang(lieux[y]) - rang(lieux[x]));
+    for (const i of [...(ouvert >= 0 ? [ouvert] : []), ...ordre]) {
+      const l = lieux[i];
+      if (voulus.size >= (plein ? 14 : 34)) break;
+      if (i !== ouvert && !rang(l) && z < 13) continue;
+      const p = carte.project([l[1], l[0]]);
+      if (pris.some((q) => Math.abs(q.x - p.x) < (noms ? 96 : 62) && Math.abs(q.y - p.y) < (noms ? 78 : 62))) continue;
+      pris.push(p);
+      voulus.add(i);
+      if (!poses.has(i)) poses.set(i, new ml.Marker({ element: repere(i), anchor: 'center' }).setLngLat([l[1], l[0]]).addTo(carte));
     }
-    for (const [k, m] of poses) {
-      if (!voulus.has(k)) { m.remove(); poses.delete(k); } else m.getElement().classList.toggle('sel', k === `p${ouvert}`);
+    for (const [i, m] of poses) {
+      if (!voulus.has(i)) { m.remove(); poses.delete(i); } else m.getElement().classList.toggle('sel', i === ouvert);
     }
   }
 
@@ -296,25 +340,69 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     return s;
   }
 
+  // ---------- Recherche ----------
+  function finir() {
+    props.hidden = true;
+    vider.hidden = !champ.value;
+    champ.blur();
+    root.removeAttribute('data-cherche');
+  }
   function chercher() {
     const q = plat(champ.value.trim());
     props.replaceChildren();
-    props.hidden = q.length < 2;
-    if (props.hidden) return;
-    const ajoute = (nom: string, detail: string, im: string, go: () => void) => {
-      const b = el('button', '', el('span', '', nom, el('small', '', detail))) as HTMLButtonElement;
-      b.type = 'button';
-      if (im) { const x = document.createElement('img'); Object.assign(x, { src: im, alt: '', width: 42, height: 42 }); b.prepend(x); }
-      b.onclick = () => { props.hidden = true; champ.value = nom; champ.blur(); go(); };
-      props.append(el('li', '', b));
+    props.hidden = false;
+    vider.hidden = false;
+    root.setAttribute('data-cherche', '');
+    const ajoute = (nom: string, detail: string, devant: Node | false, go: () => void) => {
+      const b = bouton('', devant, el('span', '', nom, detail && el('small', '', detail)));
+      b.onclick = () => { finir(); go(); };
+      props.append(b);
     };
+    const ville = (v: Ville) => ajoute(v[0], `${v[1]} · ${v[4]} ${t.lieux}`, false, () => { champ.value = v[0]; vider.hidden = false; vue = undefined; replier(); carte.flyTo({ center: [v[3], v[2]], zoom: 12, duration: 1400 }); hauteur(mi() - BAS); mesure('city'); });
+    const c = carte.getCenter().toArray();
+    if (!q) {
+      ajoute(t.moi, '', $('.moi svg').cloneNode(true), localiser);
+      props.append(el('p', '', t.proches));
+      const grandes: Ville[] = JSON.parse(root.dataset.grandes!);
+      const ecart = (v: Ville) => Math.hypot(v[2] - c[1], v[3] - c[0]);
+      grandes.sort((x, y) => ecart(x) - ecart(y)).slice(0, 8).forEach(ville);
+      return;
+    }
     const mot = (n: string) => { const p = plat(n); return p.startsWith(q) || p.includes(` ${q}`); };
-    villes.filter((v) => mot(v[0])).slice(0, 4).forEach((v) => ajoute(v[0], `${v[1]} · ${v[4]} ${t.lieux}`, '', () => { if (ouvert >= 0) fermer(); carte.flyTo({ center: [v[3], v[2]], zoom: 12, duration: 1800 }); mesure('city'); }));
-    const c = carte.getCenter();
-    const loin = (l: Lieu) => Math.hypot(l[0] - c.lat, (l[1] - c.lng) * Math.cos((c.lat * Math.PI) / 180));
-    lieux.map((l, i) => [l, i] as const).filter(([l]) => mot(l[2])).sort((x, y) => loin(x[0]) - loin(y[0])).slice(0, 6)
-      .forEach(([l, i]) => ajoute(l[2], [genre(l, 1), l[6]].filter(Boolean).join(' · '), l[8] && photo(l, true), () => ouvrir(i)));
-    if (!props.children.length) props.append(el('li', 'rien', t.rien));
+    villes.filter((v) => mot(v[0])).slice(0, 4).forEach(ville);
+    lieux.map((l, i) => [l, i] as const).filter(([l]) => mot(l[2])).sort((x, y) => loin(x[0], c as [number, number]) - loin(y[0], c as [number, number])).slice(0, 8)
+      .forEach(([l, i]) => ajoute(l[2], [distance(l), genre(l, 1), l[6]].filter(Boolean).join(' · '), l[8] ? image(photo(l, true), 44) : dessin(l), () => ouvrir(i)));
+    if (!props.children.length) props.append(el('p', '', t.rien));
+  }
+
+  let point: Marker | undefined;
+  function localiser() {
+    mesure('near');
+    rond.classList.add('cherche');
+    const rate = () => { rond.classList.remove('cherche'); message(t.refus); setTimeout(() => message(''), 4000); };
+    if (!navigator.geolocation) return rate();
+    navigator.geolocation.getCurrentPosition(({ coords: p }) => {
+      rond.classList.remove('cherche');
+      moi = [p.longitude, p.latitude];
+      point ??= new ml.Marker({ element: el('div', 'toi') }).setLngLat(moi).addTo(carte);
+      point.setLngLat(moi);
+      root.dataset.moi = '';
+      champ.value = '';
+      vider.hidden = true;
+      vue = undefined;
+      replier();
+      // Assez large pour montrer au moins huit adresses.
+      const d = lieux.filter(garde).map((l) => loin(l, moi!)).sort((x, y) => x - y)[7] ?? 5;
+      carte.flyTo({ center: moi, zoom: Math.max(7, Math.min(14, 13.6 - Math.log2(Math.max(d, 1)))), duration: 1400 });
+      hauteur(mi() - BAS);
+    }, rate, { maximumAge: 600000, timeout: 10000 });
+  }
+
+  /** La grande ville du fuseau horaire : un bon point de départ sans demander la position. */
+  function depart(): { center: [number, number]; zoom: number } {
+    const nom = plat(Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()!.replace(/_/g, ' '));
+    const v = villes.filter((x) => plat(x[0]).startsWith(nom) && x[4] >= 15 && Math.abs(-new Date().getTimezoneOffset() / 60 - x[3] / 15) < 3.5).sort((x, y) => Number(plat(y[0]) === nom) - Number(plat(x[0]) === nom) || y[4] - x[4])[0]; // « Paris » avant « Paris 13 »
+    return v ? { center: [v[3], v[2]], zoom: 12 } : { center: [lon, lat], zoom };
   }
 
   async function demarrer() {
@@ -325,36 +413,35 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     lieux = p.places;
     heures = p.hours;
     villes = v.cities;
-    const at = new URLSearchParams(location.search).get('at')?.split(',').map(Number);
-    const cible = at ? lieux.findIndex((l) => l[0] === at[0] && l[1] === at[1]) : -1;
-    const ou = lieux[cible];
+    const cherche = () => { const a = new URLSearchParams(location.search).get('at')?.split(',').map(Number); return a ? lieux.findIndex((l) => l[0] === a[0] && l[1] === a[1]) : -1; };
+    const cible = cherche(), ou = lieux[cible];
     carte = new ml.Map({
-      container: $('.fond'), style: peindre(style), center: ou ? [ou[1], ou[0]] : [lon, lat], zoom: ou ? 15 : zoom - (petit.matches ? 0.6 : 0), minZoom: 1.5,
-      cooperativeGestures: matchMedia('(pointer: coarse)').matches, attributionControl: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false,
+      container: $('.fond'), style: peindre(style), ...(ou ? { center: [ou[1], ou[0]] as [number, number], zoom: 15 } : 'general' in root.dataset ? depart() : { center: [lon, lat] as [number, number], zoom }), minZoom: 1.5,
+      // Un doigt suffit quand la carte remplit l'écran ; dans une page qui défile (tablette), il en faut deux.
+      cooperativeGestures: !plein && matchMedia('(pointer: coarse)').matches, attributionControl: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false,
     });
-    carte.addControl(new ml.AttributionControl({ compact: false }), petit.matches ? 'top-right' : 'bottom-right');
+    if (plein) {
+      const centre = carte.getCenter();
+      carte.setPadding({ top: HAUT, bottom: mi(), left: 0, right: 0 });
+      carte.jumpTo({ center: centre, zoom: carte.getZoom() - 0.5 });
+    }
+    carte.addControl(new ml.AttributionControl({ compact: false }), plein ? 'top-right' : 'bottom-left');
     carte.touchZoomRotate.disableRotation();
-    if (!petit.matches) carte.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
+    if (!plein) carte.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
     majListe(); // les photos d'abord, sans attendre le fond de carte
-    await new Promise<void>((ok) => carte.once('style.load', () => ok()));
-    carte.addSource('l', { type: 'geojson', data: geo(), cluster: true, clusterRadius: petit.matches ? 62 : 72, clusterMaxZoom: 16, clusterProperties: { b: ['max', ['get', 's']] } });
-    // Une couche invisible garde la source chargée ; les repères sont des boutons, accessibles au clavier.
-    carte.addLayer({ id: 'p', type: 'circle', source: 'l', paint: { 'circle-radius': 1, 'circle-opacity': 0 } });
-    carte.on('render', () => { if (carte.isSourceLoaded('l')) reperes(); });
-    carte.on('moveend', majListe);
-    carte.on('click', () => { if (ouvert >= 0) fermer(); });
     message('');
     root.dataset.pret = '';
-    majListe();
-    if (ou) ouvrir(cible, petit.matches);
+    carte.on('moveend', majListe);
+    if (ou) ouvrir(cible, false, false);
+    addEventListener('popstate', () => { const i = cherche(); if (i >= 0) ouvrir(i, true, false); else replier(); });
 
     champ.addEventListener('input', chercher);
-    champ.addEventListener('focus', chercher);
+    champ.addEventListener('focus', () => { champ.select(); chercher(); });
     champ.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') props.querySelector('button')?.click();
-      if (e.key === 'Escape') props.hidden = true;
+      if (e.key === 'Escape') finir();
     });
-    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.rech')) props.hidden = true; });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.rech') && !props.hidden) finir(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert >= 0) fermer(); });
     root.addEventListener('click', async (e) => {
       const c = e.target as HTMLElement;
@@ -366,21 +453,15 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
         if (!actifs.delete(k)) actifs.add(k);
         f.setAttribute('aria-pressed', String(actifs.has(k)));
         if (ouvert >= 0) fermer();
-        (carte.getSource('l') as GeoJSONSource).setData(geo());
+        (carte.getSource('l') as GeoJSONSource | undefined)?.setData(geo());
         majListe();
         return mesure(`filter-${k}`);
       }
       const b = c.closest<HTMLElement>('[data-act]');
       if (!b) return;
       if (b.dataset.act === 'fermer') fermer();
-      if (b.dataset.act === 'moi') {
-        mesure('near');
-        navigator.geolocation?.getCurrentPosition(
-          ({ coords: p }) => { message(''); if (ouvert >= 0) fermer(); carte.flyTo({ center: [p.longitude, p.latitude], zoom: 12.5, duration: 1800 }); },
-          () => { message(t.refus); setTimeout(() => message(''), 4000); },
-          { maximumAge: 600000, timeout: 10000 },
-        );
-      }
+      if (b.dataset.act === 'moi') localiser();
+      if (b.dataset.act === 'vider') { const plus = !!champ.value; champ.value = ''; if (plus && !props.hidden) { champ.focus(); chercher(); } else finir(); }
       if (b.dataset.act === 'partager' && ouvert >= 0) {
         mesure('share');
         const l = lieux[ouvert];
@@ -391,9 +472,30 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
       }
     });
     liste.addEventListener('pointerover', (e) => {
-      const i = (e.target as HTMLElement).closest<HTMLElement>('.vg')?.dataset.i;
-      poses.forEach((m, k) => m.getElement().classList.toggle('vise', k === `p${i}`));
+      const i = Number((e.target as HTMLElement).closest<HTMLElement>('.vg')?.dataset.i ?? -1);
+      poses.forEach((m, k) => m.getElement().classList.toggle('vise', k === i));
     });
+    if (plein) cote.addEventListener('scroll', suivre, { passive: true });
+
+    await new Promise<void>((ok) => carte.once('style.load', () => ok()));
+    carte.addSource('l', { type: 'geojson', data: geo() });
+    carte.addLayer({
+      id: 'p', type: 'circle', source: 'l', layout: { 'circle-sort-key': ['get', 'o'] },
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 2.5, 10, 4.5, 14, 7.5], 'circle-color': ['case', ['==', ['get', 'o'], 1], '#1fae7c', '#8b7bf0'], 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 12, 2] },
+    });
+    carte.on('click', (e) => {
+      const r = 16, f = carte.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['p'] });
+      const d = (i: number) => { const q = carte.project([lieux[i][1], lieux[i][0]]); return Math.hypot(q.x - e.point.x, q.y - e.point.y); };
+      const i = f.map((x) => x.properties.i as number).sort((x, y) => d(x) - d(y))[0];
+      if (i === undefined) { if (ouvert >= 0) fermer(); return; }
+      // De loin, un tap rapproche ; de près, il ouvre la fiche.
+      if (carte.getZoom() < 9) carte.easeTo({ center: [lieux[i][1], lieux[i][0]], zoom: 11.5 });
+      else if (i !== ouvert) ouvrir(i, false);
+    });
+    carte.on('mousemove', 'p', () => (carte.getCanvas().style.cursor = 'pointer'));
+    carte.on('mouseleave', 'p', () => (carte.getCanvas().style.cursor = ''));
+    // Position déjà autorisée lors d'une visite : on ouvre directement autour de soi.
+    if (!ou && 'general' in root.dataset) navigator.permissions?.query({ name: 'geolocation' }).then((x) => { if (x.state === 'granted') localiser(); }).catch(() => {});
   }
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
@@ -409,39 +511,56 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .cl button { font: inherit; color: inherit; cursor: pointer; }
   .cl :is(input, button, a, summary):focus-visible { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
   .cl .haut { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; position: relative; z-index: 6; }
+  .cl :is(.maison, .appli, .vide) { display: none; }
   .cl .rech { position: relative; flex: 0 0 var(--pan); }
-  .cl .rech > svg { position: absolute; left: 18px; top: 16px; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
-  .cl input { width: 100%; height: 54px; border: 0; border-radius: 18px; padding: 0 18px 0 50px; font: inherit; font-weight: 600; color: var(--ink); background: #fff; box-shadow: var(--shadow); }
+  .cl .rech > svg { position: absolute; z-index: 1; left: 18px; top: 16px; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+  .cl input { width: 100%; height: 54px; border: 0; border-radius: 18px; padding: 0 50px; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); background: #fff; box-shadow: var(--shadow); -webkit-appearance: none; appearance: none; }
+  .cl input::-webkit-search-cancel-button { display: none; }
   .cl input::placeholder { color: var(--soft); }
-  .cl .rech ul { position: absolute; top: 62px; left: 0; right: 0; list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); max-height: 400px; overflow: auto; }
-  .cl .rech li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; text-align: left; border: 0; background: none; border-radius: 14px; padding: 6px 10px; font-size: 16px; font-weight: 700; line-height: 1.3; }
-  .cl .rech li button:hover { background: var(--bg); }
-  .cl .rech li img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex: none; }
-  .cl .rech small { display: block; font-size: 14px; font-weight: 500; color: var(--soft); }
-  .cl .rien { padding: 12px; color: var(--soft); }
+  .cl .vider { position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; padding: 13px; border: 0; background: none; }
+  .cl .vider svg { width: 18px; height: 18px; fill: none; stroke: var(--soft); stroke-width: 2.6; stroke-linecap: round; display: block; }
+  .cl .props { position: absolute; top: 62px; left: 0; right: 0; padding: 8px; background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); max-height: 440px; overflow: auto; overscroll-behavior: contain; }
+  .cl .props button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; text-align: left; border: 0; background: none; border-radius: 14px; padding: 6px 10px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .cl .props button:hover { background: var(--bg); }
+  .cl .props :is(img, svg) { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex: none; }
+  .cl .props svg { padding: 11px; background: #ece8ff; fill: none; stroke: #6353cf; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cl .props small { display: block; font-size: 14px; font-weight: 500; color: var(--soft); }
+  .cl .props p { padding: 12px 10px 4px; font-size: 14px; font-weight: 700; color: var(--soft); }
   .cl .filtres { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px; margin: -6px -4px; }
   .cl .filtres::-webkit-scrollbar { display: none; }
-  .cl .filtres button { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; transition: background 0.2s, color 0.2s; }
+  .cl .filtres button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; transition: background 0.2s, color 0.2s; }
   .cl .filtres [aria-pressed='true'] { background: var(--ink); color: #fff; }
   .cl .filtres [data-f='seul'] { color: var(--mint-ink); }
   .cl .filtres [data-f='seul'][aria-pressed='true'] { background: var(--mint-ink); color: #fff; }
-  .cl .moi svg { width: 17px; height: 17px; fill: currentColor; }
-  .cl .corps { display: grid; grid-template-columns: var(--pan) minmax(0, 1fr); gap: 16px; height: calc(100svh - 190px); min-height: 560px; max-height: 920px; }
-  .cl .cote { position: relative; display: flex; flex-direction: column; min-height: 0; }
+
+  .cl .corps { position: relative; height: calc(100svh - 190px); min-height: 560px; max-height: 920px; }
+  .cl .fond { position: absolute !important; inset: 0 0 0 calc(var(--pan) + 16px); border-radius: 28px; overflow: hidden; background: #efedf6; font: inherit; }
+  .cl .etat { position: absolute; z-index: 5; left: calc(50% + var(--pan) / 2); top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-align: center; box-shadow: var(--shadow); }
+  .cl .corps > .moi { position: absolute; z-index: 2; right: 14px; bottom: 14px; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--shadow-lg); display: grid; place-items: center; }
+  .cl .moi svg { width: 22px; height: 22px; fill: currentColor; }
+  .cl[data-moi] .corps > .moi { color: #2f7cf6; }
+  .cl .moi.cherche svg { animation: cl-pouls 0.9s ease-in-out infinite alternate; }
+  @keyframes cl-pouls { to { opacity: 0.25; } }
+  .cl .cote { position: absolute; inset: 0 auto 0 0; width: var(--pan); }
+  .cl .pan { height: 100%; display: flex; flex-direction: column; position: relative; }
   .cl .compte { font-weight: 700; padding: 4px 4px 12px; }
-  .cl .liste { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 2px 6px 24px 2px; scrollbar-width: thin; }
-  .cl .vg { flex: none; display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: #fff; text-align: left; transition: transform 0.25s var(--ease), box-shadow 0.25s; }
-  .cl .vg:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-  .cl .ph { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #e4e2ec; }
-  .cl .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-  .cl .vg:hover .ph img { transform: scale(1.04); }
-  .cl .tx { display: block; padding: 15px 18px 17px; }
+  .cl .pres { flex: none; display: flex; align-items: center; gap: 14px; text-align: left; border: 0; border-radius: 20px; background: #fff; padding: 12px 16px; margin: 0 6px 12px 2px; }
+  .cl .pres svg { width: 44px; height: 44px; padding: 12px; border-radius: 14px; background: #2f7cf6; fill: #fff; flex: none; }
+  .cl .pres :is(b, small) { display: block; line-height: 1.35; }
+  .cl .pres small { font-size: 14px; color: var(--soft); }
+  .cl[data-moi] .pres { display: none; }
+  .cl .liste { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 2px 6px 24px 2px; scrollbar-width: thin; }
+  .cl .vg { flex: none; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 24px; background: #fff; text-align: left; transition: box-shadow 0.25s; }
+  .cl .vg:hover { box-shadow: var(--shadow); }
+  .cl .ph { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 18px; overflow: hidden; background: #ece8ff; }
+  .cl .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .cl .ph svg, .cl .rd svg { width: 38px; height: 38px; fill: none; stroke: #6353cf; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .cl .tx > * { display: block; line-height: 1.35; }
-  .cl .tx strong { font-size: 20px; letter-spacing: -0.02em; margin: 3px 0; overflow-wrap: anywhere; }
+  .cl .tx strong { font-size: 18px; letter-spacing: -0.02em; margin: 2px 0; overflow-wrap: anywhere; }
   .cl .bd { font-size: 14px; font-weight: 750; color: #6353cf; }
   .cl .bd.oui { color: var(--mint-ink); }
   .cl .dt { color: var(--soft); font-size: 15px; }
-  .cl .hr { margin-top: 3px; font-size: 15px; font-weight: 650; color: var(--soft); }
+  .cl .hr { margin-top: 2px; font-size: 15px; font-weight: 650; color: var(--soft); }
   .cl .hr.ok, .cl .sem .ok { color: var(--mint-ink); }
   .cl .pub { flex: none; display: grid; grid-template-columns: 1fr 132px; gap: 8px; background: #c9f5e2; border-radius: 24px; overflow: hidden; min-height: 210px; }
   .cl .pub > div { padding: 22px 0 22px 20px; align-self: center; }
@@ -479,49 +598,75 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .cl .plus span { padding: 5px 12px; border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 600; }
   .cl .faux { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--soft); }
 
-  .cl .fond { position: relative; border-radius: 28px; overflow: hidden; background: #efedf6; font: inherit; }
-  .cl .etat { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-align: center; }
-  .cl .rp { position: absolute; width: 52px; height: 52px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #8b7bf0; box-shadow: 0 3px 12px rgba(20, 19, 27, 0.28); }
-  .cl .rp:hover, .cl .rp:focus-visible { z-index: 4; }
-  .cl .rp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-  .cl .rp.oui { border-color: #2fd199; background: var(--mint-ink); }
-  .cl .rp.pt { width: 24px; height: 24px; }
-  .cl .nb { position: absolute; right: -11px; top: -9px; min-width: 27px; height: 27px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 750; line-height: 1; }
-  .cl .nb.seul { position: static; width: 100%; height: 100%; font-size: 15px; }
-  .cl .rp:is(.sel, .vise) { z-index: 5; border-color: var(--ink); outline: 4px solid rgba(20, 19, 27, 0.16); }
+  .cl .rp { width: 52px; height: 52px; padding: 0; border: 0; background: none; }
+  .cl .rp:is(:hover, :focus-visible, .vise) { z-index: 4; }
+  .cl .rd { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid #fff; border-radius: 50%; overflow: hidden; background: #ece8ff; box-shadow: 0 3px 12px rgba(20, 19, 27, 0.28); transition: transform 0.2s var(--ease); }
+  .cl .rd img { width: 100%; height: 100%; object-fit: cover; }
+  .cl .rd svg { width: 24px; height: 24px; }
+  .cl .oui .rd { border-color: #2fd199; background: #d8f8ea; }
+  .cl .oui .rd svg { stroke: var(--mint-ink); }
+  .cl .nm { display: none; position: absolute; top: 54px; left: 50%; transform: translateX(-50%); max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 750; line-height: 1.3; color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
+  .cl[data-noms] .nm, .cl .sel .nm { display: block; }
+  .cl .rp:is(.sel, .vise) .rd { transform: scale(1.22); }
+  .cl .rp.sel { z-index: 5; }
+  .cl .rp.sel .rd { border-color: var(--ink); }
+  .cl .rp.sel .nm { top: 60px; max-width: 180px; }
+  .cl .toi { width: 20px; height: 20px; border-radius: 50%; background: #2f7cf6; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(47, 124, 246, 0.2), 0 2px 8px rgba(20, 19, 27, 0.3); }
   .cl .maplibregl-ctrl-attrib { font-size: 11px; }
   .cl .maplibregl-ctrl-group { border-radius: 14px; overflow: hidden; margin: 14px 14px 0 0; box-shadow: var(--shadow); }
   .cl .maplibregl-ctrl-group button { width: 42px; height: 42px; }
-
   @media (max-width: 1100px) { .cl { --pan: 350px; } }
-  @media (max-width: 859px) {
-    .cl { margin-inline: -20px; }
-    .cl .haut { display: block; margin: 0 20px 12px; }
-    .cl .filtres { margin: 10px -20px 0; padding: 2px 20px; }
-    .cl .corps { display: block; position: relative; height: calc(100svh - 222px); min-height: 480px; max-height: 720px; }
-    .cl .fond { position: absolute; inset: 0; border-radius: 0; }
-    .cl .cote { position: absolute; inset: auto 0 0; z-index: 3; display: block; pointer-events: none; }
-    .cl .cote > * { pointer-events: auto; }
-    .cl .compte { display: inline-block; margin: 0 0 10px 16px; padding: 7px 14px; background: #fff; border-radius: 999px; font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
-    .cl .liste { flex-direction: row; align-items: stretch; gap: 10px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: 16px; padding: 0 16px 16px; scrollbar-width: none; }
-    .cl .vg, .cl .pub { width: 262px; scroll-snap-align: start; border-radius: 22px; box-shadow: var(--shadow); }
-    .cl .ph { aspect-ratio: auto; height: 118px; }
-    .cl .tx { padding: 11px 15px 13px; }
-    .cl .tx strong { font-size: 17px; margin: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cl .dt, .cl .hr { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cl .in .dt { white-space: normal; }
-    .cl .vg.sans { display: flex; align-items: center; }
-    .cl .vg.sans strong { white-space: normal; }
-    .cl .pub { width: 300px; min-height: 0; grid-template-columns: 1fr 96px; }
-    .cl .ecran img { left: -32px; width: 164px; top: 16px; }
-    .cl .act > * { padding: 0 14px; font-size: 14px; }
-    .cl .pub > div { padding: 14px 0 14px 16px; }
-    .cl .pub h3 { font-size: 18px; margin-bottom: 4px; }
-    .cl .pub p { font-size: 14px; margin-bottom: 10px; }
-    .cl .cote[data-fiche] :is(.liste, .compte) { display: none; }
-    .cl .fiche { position: relative; inset: auto; max-height: 380px; border-radius: 26px 26px 0 0; box-shadow: 0 -8px 40px rgba(20, 19, 27, 0.18); }
-    .cl .hero img { aspect-ratio: 16 / 9; }
-    .cl .in h2 { font-size: 26px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
+
+  /* Téléphone : la carte prend tout l'écran, le panneau se tire. Trois hauteurs tenues par le défilement aimanté, sans script. */
+  html.plein, html.plein body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+  html.plein .site-header { display: none; }
+  html.plein .ck { top: 128px; bottom: auto; left: 10px; right: 10px; padding: 12px 14px; gap: 8px; font-size: 13px; }
+  .plein .cl { position: fixed; inset: 0; height: 100dvh; z-index: 20; background: #f6f5fa; }
+  .plein .cl .haut { position: absolute; z-index: 6; top: 0; left: 0; right: 0; margin: 0; padding: 10px 10px 0; flex-wrap: wrap; gap: 10px 8px; pointer-events: none; }
+  .plein .cl .haut > * { pointer-events: auto; }
+  .plein .cl .maison { display: block; flex: none; }
+  .plein .cl .maison img { border-radius: 14px; box-shadow: var(--shadow); display: block; }
+  .plein .cl .appli { display: grid; place-items: center; height: 46px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 750; text-decoration: none; box-shadow: var(--shadow); }
+  .plein .cl .rech { flex: 1 1 0; min-width: 0; }
+  .plein .cl input { height: 46px; border-radius: 999px; padding: 0 40px 0 42px; box-shadow: 0 4px 18px rgba(20, 19, 27, 0.16); }
+  .plein .cl .rech > svg { left: 15px; top: 13px; width: 20px; height: 20px; }
+  .plein .cl .vider { top: 1px; right: 1px; }
+  .plein .cl .filtres { flex: 0 0 calc(100% + 20px); margin: 0 -10px; padding: 2px 10px 10px; }
+  .plein .cl .filtres button { box-shadow: 0 3px 12px rgba(20, 19, 27, 0.13); min-height: 40px; }
+  .plein .cl[data-haut] .haut { background: var(--bg); }
+  .plein .cl[data-cherche] .haut { bottom: 0; background: #fff; align-content: flex-start; }
+  .plein .cl[data-cherche] :is(.filtres, .appli, .maison) { display: none; }
+  .plein .cl[data-cherche] input { background: var(--bg); box-shadow: none; }
+  .plein .cl .props { position: fixed; top: 62px; bottom: 0; max-height: none; border-radius: 0; box-shadow: none; padding: 4px 8px 320px; }
+  .plein .cl .corps { position: absolute; inset: 0; height: auto; min-height: 0; max-height: none; }
+  .plein .cl .fond { inset: 0; border-radius: 0; }
+  .plein .cl .etat { left: 50%; top: 30%; }
+  .plein .cl .maplibregl-ctrl-top-right { top: 112px; }
+  .plein .cl .maplibregl-ctrl-attrib { background: rgba(255, 255, 255, 0.6); border-radius: 8px 0 0 8px; font-size: 10px; }
+  .plein .cl .corps > .moi { right: 12px; bottom: calc(47dvh + 14px); transition: opacity 0.2s; }
+  .plein .cl .corps > .moi.loin { opacity: 0; pointer-events: none; }
+  .plein .cl .cote { inset: 0; width: auto; z-index: 3; overflow: hidden scroll; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; pointer-events: none; }
+  .plein .cl .cote::-webkit-scrollbar { display: none; }
+  .plein .cl .vide { display: block; position: relative; height: calc(100% - 150px); }
+  .plein .cl .vide i { position: absolute; left: 0; width: 1px; height: 1px; top: 0; scroll-snap-align: start; }
+  .plein .cl .vide i + i { top: calc(47dvh - 150px); }
+  .plein .cl .pan { display: block; height: auto; min-height: calc(100dvh - 122px); pointer-events: auto; background: var(--bg); border-radius: 26px 26px 0 0; box-shadow: 0 -6px 34px rgba(20, 19, 27, 0.16); scroll-snap-align: start; scroll-margin-top: 122px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .plein .cl .pan::before { content: ''; position: absolute; z-index: 4; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: rgba(120, 118, 140, 0.45); }
+  .plein .cl .tete { padding: 24px 18px 12px; }
+  .plein .cl .tete h1 { font-size: 23px; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 3px; }
+  .plein .cl .tete .lead { display: none; }
+  .plein .cl .compte { padding: 0; font-size: 15px; font-weight: 600; color: var(--soft); }
+  .plein .cl .pres { width: calc(100% - 24px); margin: 0 12px 10px; }
+  .plein .cl .liste { overflow: visible; padding: 0 12px 24px; }
+  .plein .cl .vg { grid-template-columns: 100px minmax(0, 1fr); gap: 14px; }
+  .plein .cl .ph { width: 100px; height: 100px; }
+  .plein .cl .fiche { position: static; overflow: visible; border-radius: 26px 26px 0 0; min-height: inherit; }
+  .plein .cl .hero img { aspect-ratio: 16 / 9; border-radius: 26px 26px 0 0; }
+  .plein .cl .retour { top: 136px; }
+  .plein .cl .in h2 { font-size: 27px; }
+  .plein .cl .act > * { padding: 0 15px; }
+  .plein .cl .pan[data-fiche] > :not(.fiche) { display: none; }
+  .plein .apres { padding: 8px 18px 30px; }
+  .plein .apres .site-footer { margin-inline: -18px; }
+  @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; animation: none !important; } }
 </style>
