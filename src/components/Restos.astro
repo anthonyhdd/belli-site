@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import CarteLieux from './CarteLieux.astro';
 import AppStoreButton from './AppStoreButton.astro';
-import { CARTE, DATE, ONLY, SORTES, TOTAL, VILLES, VILLES_FR, adresseVille, paysNom, type Ville } from '../data/villes';
+import { CARTE, DATE, ONLY, TOTAL, VILLES, VILLES_FR, adresseVille, genre, paysNom, type Ville } from '../data/villes';
 import type { Lang } from '../config';
 interface Props { lang: Lang; ville?: Ville }
 const { lang, ville: v } = Astro.props;
@@ -16,7 +16,7 @@ const t = {
     desc: v ? `${v.total} adresses avec du sans gluten à ${nom}${v.only ? `, dont ${v.only} signalées 100 % sans gluten` : ''}. Carte gratuite, sans compte.` : `${n(TOTAL)} restaurants, cafés et boulangeries avec du sans gluten, dont ${n(ONLY)} signalés 100 % sans gluten. Carte gratuite, sans compte.`,
     h1: v ? `Restaurants sans gluten à ${nom}` : 'La carte des restaurants sans gluten',
     lead: v ? `${v.total} adresses autour de ${nom}${v.only ? `, dont ${v.only} signalées 100 % sans gluten` : ''}.` : `${n(TOTAL)} adresses dans le monde, dont ${n(ONLY)} signalées 100 % sans gluten.`,
-    limite: `Ces adresses viennent des contributeurs d’OpenStreetMap, relevées le ${le}. Belli ne les a pas vérifiées. « Options » ne dit rien de la cuisine : friteuse partagée, farine, ustensiles. Si tu es cœliaque, appelle avant.`,
+    limite: `Ces adresses viennent des contributeurs d’OpenStreetMap, relevées le ${le}, et les photos du site de chaque resto, retirées sur simple demande. Belli n’a pas vérifié ces adresses. « Options » ne dit rien de la cuisine : friteuse partagée, farine, ustensiles. Si tu es cœliaque, appelle avant.`,
     app: 'Et dans l’assiette ?', appP: 'Prends le menu ou le plat en photo. Belli repère le gluten probable et te dit dans quel ingrédient il se cache. Une photo ne montre pas les traces : demande toujours en cuisine.',
     pro: 'Ton adresse est sans gluten ?', proP: 'Ajoute-la ou corrige-la, c’est gratuit.', proB: 'Ajouter mon adresse', sujet: 'Ajouter mon adresse à la carte Belli', corps: 'Nom :\nAdresse :\nSite :\n100 % sans gluten, ou options :\nComment évitez-vous les contacts avec le gluten :\n',
     villes: 'Par ville', liste: 'Les adresses', only: 'Signalé 100 % sans gluten', opt: 'Options sans gluten signalées', toutes: 'Voir toute la carte', suite: (x: number) => `Et ${x} autres sur la carte.`,
@@ -26,7 +26,7 @@ const t = {
     desc: v ? `${v.total} places with gluten-free food in ${nom}${v.only ? `, including ${v.only} reported 100% gluten-free` : ''}. Free map, no account.` : `${n(TOTAL)} restaurants, cafés and bakeries with gluten-free food, including ${n(ONLY)} reported 100% gluten-free. Free map, no account.`,
     h1: v ? `Gluten-free restaurants in ${nom}` : 'The gluten-free restaurant map',
     lead: v ? `${v.total} places around ${nom}${v.only ? `, including ${v.only} reported 100% gluten-free` : ''}.` : `${n(TOTAL)} places worldwide, including ${n(ONLY)} reported 100% gluten-free.`,
-    limite: `These places come from OpenStreetMap contributors, as of ${le}. Belli has not checked them. “Options” says nothing about the kitchen: shared fryers, flour, utensils. If you have celiac disease, call first.`,
+    limite: `These places come from OpenStreetMap contributors, as of ${le}, and the photos from each restaurant’s website, removed on request. Belli has not checked these places. “Options” says nothing about the kitchen: shared fryers, flour, utensils. If you have celiac disease, call first.`,
     app: 'And on the plate?', appP: 'Snap the menu or the dish. Belli spots likely gluten and tells you which ingredient it hides in. A photo can’t show traces, so always ask the kitchen.',
     pro: 'Is your place gluten-free?', proP: 'Add it or correct it, for free.', proB: 'Add my place', sujet: 'Add my place to the Belli map', corps: 'Name:\nAddress:\nWebsite:\n100% gluten-free, or options:\nHow do you avoid cross-contact:\n',
     villes: 'By city', liste: 'The places', only: 'Reported 100% gluten-free', opt: 'Reported gluten-free options', toutes: 'See the whole map', suite: (x: number) => `And ${x} more on the map.`,
@@ -44,19 +44,23 @@ const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList
 ---
 
 <Base title={t.title} description={t.desc} lang={lang} alternates={alternates} jsonLd={jsonLd} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
-  <div class="wrap rs">
+  <div class="rs">
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
     <CarteLieux lang={lang} {...vue} />
-    <p class="legende"><span><i class="v"></i>{t.only}</span><span><i></i>{t.opt}</span></p>
     <p class="limite">{t.limite}</p>
 
     {v && (
       <section>
         <h2>{t.liste}</h2>
+        <ul class="gal">
+          {v.lieux.filter((l) => l[8]).slice(0, 12).map((l) => (
+            <li><a href={`${CARTE[lang]}?at=${l[0]},${l[1]}`} rel="nofollow"><img src={`/restos/${l[8]}.webp`} alt={l[2]} width="640" height="420" loading="lazy" decoding="async" /><em class:list={{ oui: l[4] }}>{l[4] ? t.only : t.opt}</em><strong>{l[2]}</strong><span>{[genre(l, lang), l[5]].filter(Boolean).join(' · ')}</span></a></li>
+          ))}
+        </ul>
         <ul class="adr">
-          {v.lieux.map((l) => (
-            <li><a href={`${CARTE[lang]}?at=${l[0]},${l[1]}`} rel="nofollow"><strong>{l[2]}</strong><span>{[SORTES[lang][l[3]], l[5]].filter(Boolean).join(' · ')}</span>{l[4] === 1 && <em>{t.only}</em>}</a></li>
+          {v.lieux.filter((l) => !v.lieux.filter((x) => x[8]).slice(0, 12).includes(l)).map((l) => (
+            <li><a href={`${CARTE[lang]}?at=${l[0]},${l[1]}`} rel="nofollow"><strong>{l[2]}</strong><span>{[genre(l, lang), l[5]].filter(Boolean).join(' · ')}</span>{l[4] === 1 && <em>{t.only}</em>}</a></li>
           ))}
         </ul>
         {v.total > v.lieux.length && <p class="suite">{t.suite(v.total - v.lieux.length)}</p>}
@@ -77,18 +81,23 @@ const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList
 </Base>
 
 <style>
-  .rs { padding-top: 48px; }
-  h1 { font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.04em; line-height: 1.04; }
-  .lead { margin: 14px 0 26px; }
-  .legende { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 18px; font-size: 15px; font-weight: 650; }
-  .legende span { display: inline-flex; align-items: center; gap: 9px; }
-  .legende i { width: 13px; height: 13px; border-radius: 50%; background: #8b7bf0; }
-  .legende .v { background: var(--mint-ink); }
+  .rs { padding-top: 30px; width: min(1480px, 100% - 40px); margin-inline: auto; }
+  h1 { font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -0.04em; line-height: 1.05; }
+  .lead { margin: 8px 0 20px; }
+  .gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin-bottom: 44px; }
+  .gal a { text-decoration: none; display: block; }
+  .gal img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; margin-bottom: 12px; }
+  .gal :is(strong, span, em) { display: block; line-height: 1.4; }
+  .gal strong { font-size: 19px; letter-spacing: -0.02em; }
+  .gal a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .gal span { color: var(--soft); font-size: 15px; }
+  .gal em { font-style: normal; font-weight: 700; font-size: 14px; color: #6353cf; }
+  .gal .oui { color: var(--mint-ink); }
   .limite { margin-top: 10px; max-width: 78ch; font-size: 15px; color: var(--soft); }
   section { margin-top: 84px; }
   section > h2 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 22px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  .adr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-bottom: 26px; }
+  .adr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 48px; margin-bottom: 26px; }
   .adr a { display: block; padding: 16px 0; border-top: 1px solid var(--hair); text-decoration: none; height: 100%; }
   .adr a:hover strong, .vl a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .adr :is(strong, span, em) { display: block; line-height: 1.4; }
@@ -106,5 +115,5 @@ const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList
   .vl a { display: block; padding: 9px 0; font-weight: 650; text-decoration: none; line-height: 1.35; }
   .vl [aria-current] { color: var(--mint-ink); }
   .vl span { color: var(--soft); font-weight: 500; font-size: 14px; }
-  @media (max-width: 820px) { .duo, .adr { grid-template-columns: minmax(0, 1fr); } .vl { columns: 2; } .duo > div { padding: 26px; } section { margin-top: 64px; } .rs { padding-top: 30px; } }
+  @media (max-width: 820px) { .duo, .adr { grid-template-columns: minmax(0, 1fr); } .vl { columns: 2; } .duo > div { padding: 26px; } section { margin-top: 64px; } .rs { padding-top: 14px; } .lead { font-size: 16px; line-height: 1.4; margin-bottom: 14px; } .gal { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .gal strong { font-size: 16px; } }
 </style>
