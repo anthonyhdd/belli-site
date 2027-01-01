@@ -45,9 +45,10 @@ const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList
 
 <Base title={t.title} description={t.desc} lang={lang} alternates={alternates} jsonLd={jsonLd} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
   <div class="rs">
-    <h1>{t.h1}</h1>
-    <p class="lead">{t.lead}</p>
-    <CarteLieux lang={lang} {...vue} />
+    <script is:inline>if (matchMedia('(max-width: 859px)').matches) document.documentElement.classList.add('plein');</script>
+    <div class="titre"><h1>{t.h1}</h1><p class="lead">{t.lead}</p></div>
+    <CarteLieux lang={lang} {...vue} general={!v} />
+    <div class="apres">
     <p class="limite">{t.limite}</p>
 
     {v && (
@@ -77,8 +78,20 @@ const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList
       <h2>{t.villes}</h2>
       <ul class="vl">{villes.map((x) => <li><a href={adresseVille(x, lang)} aria-current={x === v ? 'page' : undefined}>{x.nom[lang]} <span>{x.region || paysNom(x, lang)}</span></a></li>)}</ul>
     </section>
+    </div>
   </div>
 </Base>
+
+{/* Sur téléphone, le titre, le texte et le pied de page vivent dans le panneau : rien n'est caché ni perdu. */}
+<script>
+  if (document.documentElement.classList.contains('plein')) {
+    const pan = document.querySelector('.cl .pan')!, apres = document.querySelector('.apres')!, pied = document.querySelector('.site-footer');
+    pan.querySelector('.tete')!.prepend(...document.querySelector('.titre')!.children);
+    if (pied) apres.append(pied);
+    pan.append(apres);
+    document.querySelector('.cl .cote')!.scrollTo({ top: Math.round(innerHeight * 0.47) - 150, behavior: 'instant' });
+  }
+</script>
 
 <style>
   .rs { padding-top: 30px; width: min(1480px, 100% - 40px); margin-inline: auto; }
