@@ -18,6 +18,10 @@ const enabled = /^G-[A-Z0-9]+$/.test(GA_ID);
     </div>
     <script is:inline define:vars={{ id: GA_ID }}>
       (function () {
+        // Ouvert depuis l'app (?app=1, gardé d'une page à l'autre) : ni bandeau, ni mesure, ni cookie.
+        var app = /[?&]app=/.test(location.search);
+        try { if (app) sessionStorage.setItem('belli-app', '1'); else app = sessionStorage.getItem('belli-app') === '1'; } catch (e) {}
+        if (app) { document.documentElement.dataset.app = ''; return; }
         var K = 'belli-cookies', box = document.getElementById('ck'), on = false, v = null;
         try { v = JSON.parse(localStorage.getItem(K)); } catch (e) {}
         if (v && Date.now() - v.t > 15552e6) v = null; // redemandé après 6 mois
@@ -63,6 +67,7 @@ const enabled = /^G-[A-Z0-9]+$/.test(GA_ID);
   </>
 )}
 <style>
+  :global(html[data-app] [data-cookies]) { display: none; }
   .ck { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 620px; margin-inline: auto; padding: 14px 16px 14px 20px; background: #fff; border-radius: 22px; box-shadow: 0 2px 6px rgba(20,19,27,.06), 0 24px 60px rgba(20,19,27,.24); display: flex; align-items: center; gap: 18px; font-size: 14px; line-height: 1.45; color: var(--dim); }
   .ck[hidden] { display: none; }
   .ck a { white-space: nowrap; }
