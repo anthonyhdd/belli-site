@@ -1,192 +1,400 @@
 ---
-/** La carte elle-même. Le fond (OpenFreeMap) et la liste ne se chargent qu'ici.
+/** Liste en photos + carte. Le fond (OpenFreeMap) et la liste ne se chargent qu'ici.
  *  « Près de moi » : la position reste dans la page, elle n'est jamais envoyée à Belli. */
 import AppStoreButton from './AppStoreButton.astro';
-import { SORTES } from '../data/villes';
+import { CUISINES, SORTES } from '../data/villes';
 import type { Lang } from '../config';
 interface Props { lang: Lang; lat: number; lon: number; zoom: number }
 const { lang, lat, lon, zoom } = Astro.props;
 const t = {
   fr: {
-    chercher: 'Ville ou restaurant', moi: 'Près de moi', seul: '100 % sans gluten', fermer: 'Fermer', y: 'Itinéraire', site: 'Site web', partager: 'Partager', carte: 'Carte à montrer au serveur',
-    oui: 'Signalé 100 % sans gluten', opt: 'Options sans gluten signalées', appel: 'Appelle avant d’y aller\u00a0: demande comment ils évitent les contacts avec le gluten.',
-    scan: 'Sur place, prends le menu en photo\u00a0: Belli repère les plats où il y a sans doute du gluten.', ailleurs: 'Et dans tous les autres restos\u00a0? Prends le menu en photo, Belli repère les plats où il y a sans doute du gluten.', faux: 'Signaler une erreur',
-    refus: 'Position indisponible. Cherche ta ville.', rien: 'Aucun résultat', lieux: 'adresses', copie: 'Lien copié', panne: 'La carte ne s’est pas chargée. Recharge la page.', attente: 'Chargement de la carte…',
+    chercher: 'Ville ou restaurant', moi: 'Près de moi', fermer: 'Retour', filtres: 'Filtres',
+    f: { seul: '100 % sans gluten', ouvert: 'Ouvert maintenant', resto: 'Restaurants', boul: 'Boulangeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Glaces' },
+    oui: '100 % sans gluten', ouiLong: 'Signalé 100 % sans gluten', opt: 'Options sans gluten', optLong: 'Options sans gluten signalées',
+    gf: 'Leur site parle de sans gluten', cel: 'Leur site parle de la maladie cœliaque', osm: 'Signalé sur OpenStreetMap',
+    appel: 'Appelle avant d’y aller\u00a0: demande comment ils évitent les contacts avec le gluten.', tel: 'Appeler', y: 'Itinéraire', site: 'Site web', partager: 'Partager', copie: 'Lien copié',
+    horaires: 'Horaires', ferme: 'Fermé', ouvertA: 'Ouvert jusqu’à', ouvre: 'Ouvre à', fermeMaintenant: 'Fermé en ce moment', h24: 'Ouvert 24 h/24',
+    plus: ['', '', 'Options vegan', 'Options sans lactose', 'À emporter', 'Terrasse', 'Accessible en fauteuil', 'Livraison'],
+    scan: 'Sur place, prends le menu en photo. Belli repère les plats où il y a sans doute du gluten.', ailleurs: 'Et dans tous les autres restos\u00a0? Prends le menu en photo, Belli repère les plats où il y a sans doute du gluten.',
+    pubT: 'Un menu sous les yeux\u00a0?', pub: 'Prends-le en photo. Belli repère les plats où il y a sans doute du gluten.',
+    carte: 'Carte à montrer au serveur', faux: 'Signaler une erreur', photo: 'Photo\u00a0:', refus: 'Position indisponible. Cherche ta ville.', rien: 'Aucun résultat', vide: 'Aucune adresse ici avec ces filtres. Dézoome ou enlève un filtre.',
+    lieux: 'adresses', ici: 'adresses ici', une: 'adresse ici', panne: 'La carte ne s’est pas chargée. Recharge la page.', attente: 'Chargement de la carte…',
   },
   en: {
-    chercher: 'City or restaurant', moi: 'Near me', seul: '100% gluten-free', fermer: 'Close', y: 'Directions', site: 'Website', partager: 'Share', carte: 'Card to show your server',
-    oui: 'Reported 100% gluten-free', opt: 'Reported gluten-free options', appel: 'Call before you go, and ask how they avoid cross-contact.',
-    scan: 'Once you’re there, snap the menu: Belli spots the dishes likely to contain gluten.', ailleurs: 'And everywhere else? Snap the menu: Belli spots the dishes likely to contain gluten.', faux: 'Report a mistake',
-    refus: 'Location unavailable. Search for your city.', rien: 'No results', lieux: 'places', copie: 'Link copied', panne: 'The map didn’t load. Please reload the page.', attente: 'Loading the map…',
+    chercher: 'City or restaurant', moi: 'Near me', fermer: 'Back', filtres: 'Filters',
+    f: { seul: '100% gluten-free', ouvert: 'Open now', resto: 'Restaurants', boul: 'Bakeries', pizza: 'Pizza', burger: 'Burgers', cafe: 'Cafés', glace: 'Ice cream' },
+    oui: '100% gluten-free', ouiLong: 'Reported 100% gluten-free', opt: 'Gluten-free options', optLong: 'Reported gluten-free options',
+    gf: 'Their website mentions gluten-free', cel: 'Their website mentions celiac disease', osm: 'Reported on OpenStreetMap',
+    appel: 'Call before you go, and ask how they avoid cross-contact.', tel: 'Call', y: 'Directions', site: 'Website', partager: 'Share', copie: 'Link copied',
+    horaires: 'Hours', ferme: 'Closed', ouvertA: 'Open until', ouvre: 'Opens at', fermeMaintenant: 'Closed now', h24: 'Open 24 hours',
+    plus: ['', '', 'Vegan options', 'Lactose-free options', 'Takeout', 'Outdoor seating', 'Wheelchair accessible', 'Delivery'],
+    scan: 'Once you’re there, snap the menu. Belli spots the dishes likely to contain gluten.', ailleurs: 'And everywhere else? Snap the menu, and Belli spots the dishes likely to contain gluten.',
+    pubT: 'Menu in front of you?', pub: 'Snap it. Belli spots the dishes likely to contain gluten.',
+    carte: 'Card to show your server', faux: 'Report a mistake', photo: 'Photo:', refus: 'Location unavailable. Search for your city.', rien: 'No results', vide: 'Nothing here with these filters. Zoom out or remove a filter.',
+    lieux: 'places', ici: 'places here', une: 'place here', panne: 'The map didn’t load. Please reload the page.', attente: 'Loading the map…',
   },
 }[lang];
+const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
 ---
 
-<div class="cl" data-t={JSON.stringify({ ...t, sortes: SORTES[lang] })} data-lang={lang} data-vue={JSON.stringify([lon, lat, zoom])}>
-  <div class="barre">
+<div class="cl" data-t={JSON.stringify({ ...t, sortes: SORTES[lang], cuisines: CUISINES[lang] })} data-lang={lang} data-vue={JSON.stringify([lon, lat, zoom])}>
+  <div class="haut">
     <div class="rech">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM20 20l-4.6-4.6" /></svg>
       <input type="search" placeholder={t.chercher} aria-label={t.chercher} autocomplete="off" enterkeyhint="search" />
       <ul hidden></ul>
     </div>
-    <button type="button" class="b" data-act="moi">{t.moi}</button>
-    <button type="button" class="b" data-act="seul" aria-pressed="false"><i></i>{t.seul}</button>
+    <div class="filtres" role="group" aria-label={t.filtres}>
+      <button type="button" class="moi" data-act="moi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7 2.9 2.9 7Z" /></svg>{t.moi}</button>
+      {Object.entries(t.f).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false">{v}</button>)}
+    </div>
   </div>
-  <div class="fond"><p class="etat" role="status">{t.attente}</p></div>
-  <aside class="fiche" hidden aria-live="polite">
-    <button type="button" class="x" data-act="fermer" aria-label={t.fermer}>×</button>
-    <p class="badge"></p>
-    <h2></h2>
-    <p class="ou"></p>
-    <p class="appel">{t.appel}</p>
-    <div class="liens">
-      <a data-l="y" target="_blank" rel="noopener">{t.y}</a>
-      <a data-l="site" target="_blank" rel="noopener nofollow ugc">{t.site}</a>
-      <button type="button" data-act="partager">{t.partager}</button>
+  <div class="corps">
+    <div class="cote">
+      <p class="compte" aria-live="polite"></p>
+      <div class="liste"></div>
+      <article class="fiche" hidden tabindex="-1"></article>
     </div>
-    <div class="app">
-      <p>{t.scan}</p>
-      <AppStoreButton campaign={`map-place-${lang}`} lang={lang} small />
-      <a class="cr" href={lang === 'fr' ? '/fr/carte-resto/' : '/gluten-free-restaurant-card/'}>{t.carte}</a>
+    <div class="fond"><p class="etat" role="status">{t.attente}</p></div>
+  </div>
+
+  <template id="pub">
+    <div class="pub">
+      <div><h3>{t.pubT}</h3><p>{t.pub}</p><AppStoreButton campaign={`map-list-${lang}`} lang={lang} small /></div>
+      <span class:list={['ecran', lang]}><img src={`/lancement/${capture}.webp`} alt="" loading="lazy" /></span>
     </div>
-    <a class="faux" data-l="faux">{t.faux}</a>
-  </aside>
+  </template>
+  <template id="app">
+    <div class="app"><p></p><AppStoreButton campaign={`map-place-${lang}`} lang={lang} small /><a class="cr" href={lang === 'fr' ? '/fr/carte-resto/' : '/gluten-free-restaurant-card/'}>{t.carte}</a></div>
+  </template>
 </div>
 
 <script>
   import 'maplibre-gl/dist/maplibre-gl.css';
   import worker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-  import type { Map as Carte, GeoJSONSource } from 'maplibre-gl';
-  type Lieu = [number, number, string, number, number, string, string, string];
+  import type { Map as Carte, Marker, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
+  type Lieu = [number, number, string, number, number, string, string, string, string, number[], number, string, number];
   type Ville = [string, string, number, number, number];
   const root = document.querySelector<HTMLElement>('.cl')!;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const t = JSON.parse(root.dataset.t!);
   const lang = root.dataset.lang!;
   const [lon, lat, zoom] = JSON.parse(root.dataset.vue!);
-  const etat = $('.etat'), fiche = $('.fiche'), champ = $<HTMLInputElement>('input'), liste = $('.rech ul');
+  const etat = $('.etat'), fiche = $('.fiche'), liste = $('.liste'), cote = $('.cote'), champ = $<HTMLInputElement>('input'), props = $('.rech ul');
+  const petit = matchMedia('(max-width: 859px)');
   const mesure = (a: string) => document.dispatchEvent(new CustomEvent('belli:map', { detail: a }));
   const plat = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], seul = false, ouvert: Lieu | undefined;
+  let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1;
+  const actifs = new Set<string>();
 
+  /** Petit constructeur d'éléments : le texte des données passe toujours par textContent. */
+  function el(balise: string, classe = '', ...dedans: (Node | string | false | '' | undefined)[]) {
+    const e = document.createElement(balise);
+    if (classe) e.className = classe;
+    e.append(...(dedans.filter(Boolean) as (Node | string)[]));
+    return e;
+  }
+  const message = (m: string) => { etat.textContent = m; etat.hidden = !m; };
+  const genre = (l: Lieu, n = 2) => l[9].slice(0, n).map((c) => t.cuisines[c]).join(' · ') || t.sortes[l[3]];
+  const photo = (l: Lieu, petite = false) => `/restos/${petite ? 's/' : ''}${l[8]}.webp`;
+  const hm = (m: number) => new Date(2020, 0, 1, 0, m % 1440).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+
+  /** Heure du resto, estimée par sa longitude. Loin du visiteur, on ne dit pas « ouvert maintenant ». */
+  function moment(l: Lieu): { ouvert?: boolean; texte: string } {
+    const sem = heures[l[12]];
+    if (!sem) return { texte: '' };
+    const d = new Date(), proche = Math.abs(-d.getTimezoneOffset() / 60 - l[1] / 15) < 2.6;
+    if (!proche) return { texte: '' };
+    const j = (d.getDay() + 6) % 7, m = d.getHours() * 60 + d.getMinutes();
+    const jours = sem.split('|').map((x) => x.split(',').filter(Boolean).map((y) => y.split('-').map(Number)));
+    for (const [de, a] of [...jours[j], ...jours[(j + 6) % 7].map(([x, y]) => [x - 1440, y - 1440])])
+      if (m >= de && m < a) return { ouvert: true, texte: a - de >= 1440 ? t.h24 : `${t.ouvertA} ${hm(a)}` };
+    const suite = jours[j].find(([de]) => de > m);
+    return { ouvert: false, texte: suite ? `${t.ouvre} ${hm(suite[0])}` : t.fermeMaintenant };
+  }
+
+  const TYPES: Record<string, (l: Lieu) => boolean> = {
+    resto: (l) => l[3] === 0, boul: (l) => l[3] === 5 || l[9].includes(53), pizza: (l) => l[9].includes(0), burger: (l) => l[9].includes(1),
+    cafe: (l) => l[3] === 2, glace: (l) => l[3] === 3 || l[9].includes(12),
+  };
+  function garde(l: Lieu) {
+    if (actifs.has('seul') && !l[4]) return false;
+    if (actifs.has('ouvert') && !moment(l).ouvert) return false;
+    const types = [...actifs].filter((a) => TYPES[a]);
+    return !types.length || types.some((a) => TYPES[a](l));
+  }
+  /** Ce qui représente le mieux un groupe sur la carte : d'abord 100 % sans gluten, puis une photo. */
+  const rang = (l: Lieu) => (l[8] ? 2 : 0) + (l[4] ? 1 : 0);
   const geo = () => ({
     type: 'FeatureCollection' as const,
-    features: lieux.flatMap((l, i) => (seul && !l[4] ? [] : [{ type: 'Feature' as const, properties: { i, o: l[4] }, geometry: { type: 'Point' as const, coordinates: [l[1], l[0]] } }])),
+    features: lieux.flatMap((l, i) => (garde(l) ? [{ type: 'Feature' as const, properties: { s: rang(l) * 20000 + i }, geometry: { type: 'Point' as const, coordinates: [l[1], l[0]] } }] : [])),
   });
-  const message = (m: string) => { etat.textContent = m; etat.hidden = !m; };
 
-  function ouvrir(l: Lieu) {
-    ouvert = l;
-    $('.badge').textContent = l[4] ? t.oui : t.opt;
-    $('.badge').classList.toggle('oui', !!l[4]);
-    $('.app p').textContent = l[4] ? t.ailleurs : t.scan;
-    $('.fiche h2').textContent = l[2];
-    $('.ou').textContent = [t.sortes[l[3]], l[5], l[6]].filter(Boolean).join(' · ');
-    $<HTMLAnchorElement>('[data-l=y]').href = `https://maps.apple.com/?q=${encodeURIComponent(l[2])}&ll=${l[0]},${l[1]}`;
-    const s = $<HTMLAnchorElement>('[data-l=site]');
-    s.hidden = !l[7];
-    if (l[7]) s.href = l[7];
-    $<HTMLAnchorElement>('[data-l=faux]').href = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(`Belli map: ${l[2]}`)}&body=${encodeURIComponent(lien(l))}`;
+  // ---------- Carte de la liste ----------
+  function vignette(i: number) {
+    const l = lieux[i], m = moment(l);
+    const b = el('button', `vg${l[8] ? '' : ' sans'}`) as HTMLButtonElement;
+    b.type = 'button';
+    b.dataset.i = String(i);
+    if (l[8]) {
+      const im = document.createElement('img');
+      Object.assign(im, { src: photo(l), alt: '', width: 640, height: 420, loading: 'lazy', decoding: 'async' });
+      b.append(el('span', 'ph', im));
+    }
+    b.append(el('span', 'tx',
+      el('span', l[4] ? 'bd oui' : 'bd', l[4] ? t.oui : t.opt),
+      el('strong', '', l[2]),
+      el('span', 'dt', [genre(l), l[6]].filter(Boolean).join(' · ')),
+      m.texte && el('span', m.ouvert ? 'hr ok' : 'hr', m.texte),
+    ));
+    return b;
+  }
+  let vus = '';
+  function majListe() {
+    const b = carte.getBounds(), c = carte.getCenter();
+    const ici: number[] = [];
+    lieux.forEach((l, i) => { if (b.contains([l[1], l[0]]) && garde(l)) ici.push(i); });
+    const loin = (l: Lieu) => Math.hypot(l[0] - c.lat, (l[1] - c.lng) * Math.cos((c.lat * Math.PI) / 180));
+    ici.sort((x, y) => rang(lieux[y]) - rang(lieux[x]) || loin(lieux[x]) - loin(lieux[y]));
+    const montre = ici.slice(0, petit.matches ? 24 : 40);
+    $('.compte').textContent = ici.length ? `${ici.length.toLocaleString(lang)} ${ici.length > 1 ? t.ici : t.une}` : t.vide;
+    const cle = montre.join();
+    if (cle === vus) return;
+    vus = cle;
+    const cartes: Node[] = montre.map(vignette);
+    if (cartes.length) cartes.splice(Math.min(3, cartes.length), 0, root.querySelector<HTMLTemplateElement>('#pub')!.content.cloneNode(true));
+    liste.replaceChildren(...cartes);
+    liste.scrollTo(0, 0);
+  }
+
+  // ---------- Fiche ----------
+  const lien = (l: Lieu) => `${location.origin}${lang === 'fr' ? '/fr/restaurants-sans-gluten/' : '/gluten-free-restaurants/'}?at=${l[0]},${l[1]}`;
+  const a = (texte: string, href: string, classe = '', dehors = true) => {
+    const x = el('a', classe, texte) as HTMLAnchorElement;
+    x.href = href;
+    if (dehors) { x.target = '_blank'; x.rel = 'noopener nofollow ugc'; }
+    return x;
+  };
+  function semaine(l: Lieu) {
+    const sem = heures[l[12]];
+    if (!sem) return;
+    const auj = (new Date().getDay() + 6) % 7, m = moment(l);
+    const d = el('details', 'sem', el('summary', m.ouvert ? 'ok' : '', m.texte || t.horaires));
+    sem.split('|').forEach((x, j) => {
+      const nom = new Date(2024, 0, 1 + j).toLocaleDateString(lang, { weekday: 'long' });
+      const h = x ? x.split(',').map((y) => { const [de, f] = y.split('-').map(Number); return f - de >= 1440 ? t.h24 : `${hm(de)} – ${hm(f)}`; }).join(', ') : t.ferme;
+      d.append(el('p', j === auj ? 'auj' : '', el('span', '', nom), el('span', '', h)));
+    });
+    return d;
+  }
+  function ouvrir(i: number, bouge = true) {
+    const l = lieux[i];
+    ouvert = i;
+    const x = el('button', 'retour', t.fermer) as HTMLButtonElement;
+    x.type = 'button';
+    x.dataset.act = 'fermer';
+    const partage = el('button', '', t.partager) as HTMLButtonElement;
+    partage.type = 'button';
+    partage.dataset.act = 'partager';
+    const app = root.querySelector<HTMLTemplateElement>('#app')!.content.cloneNode(true) as DocumentFragment;
+    app.querySelector('p')!.textContent = l[4] ? t.ailleurs : t.scan;
+    const dom = l[7] && new URL(l[7]).hostname.replace(/^www\./, '');
+    const plus = t.plus.filter((p: string, k: number) => p && l[10] & (1 << k));
+    let tete: Node | undefined;
+    if (l[8]) {
+      const im = document.createElement('img');
+      Object.assign(im, { src: photo(l), alt: l[2], width: 640, height: 420 });
+      tete = el('div', 'hero', im, a(`${t.photo} ${dom}`, l[7], 'cred'));
+    }
+    fiche.replaceChildren(...([
+      x, tete,
+      el('div', 'in',
+        el('p', l[4] ? 'bd oui' : 'bd', l[4] ? t.ouiLong : t.optLong),
+        el('h2', '', l[2]),
+        el('p', 'dt', genre(l, 3)),
+        el('div', 'act', a(t.y, `https://maps.apple.com/?q=${encodeURIComponent(l[2])}&ll=${l[0]},${l[1]}`, 'fort'), l[11] && a(t.tel, `tel:${l[11].replace(/[^\d+]/g, '')}`, '', false), l[7] && a(t.site, l[7]), partage),
+        el('ul', 'preuves', el('li', '', t.osm), !!(l[10] & 1) && el('li', 'ok', t.gf), !!(l[10] & 2) && el('li', 'ok', t.cel)),
+        el('p', 'appel', t.appel),
+        app,
+        semaine(l),
+        (l[5] || l[6]) && el('p', 'adr', [l[5], l[6]].filter(Boolean).join(', ')),
+        plus.length > 0 && el('p', 'plus', ...plus.map((p: string) => el('span', '', p))),
+        a(t.faux, `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(`Belli map: ${l[2]}`)}&body=${encodeURIComponent(lien(l))}`, 'faux', false),
+      ),
+    ].filter(Boolean) as Node[]));
     fiche.hidden = false;
     fiche.scrollTop = 0;
-    carte.easeTo({ center: [l[1], l[0]], zoom: Math.max(carte.getZoom(), 14), offset: innerWidth < 760 ? [0, -130] : [170, 0] });
+    cote.dataset.fiche = '';
+    if (bouge) carte.easeTo({ center: [l[1], l[0]], zoom: Math.max(carte.getZoom(), 14.5), offset: petit.matches ? [0, -190] : [0, 0] });
+    reperes();
+    if (petit.matches) $('.corps').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     mesure('place');
   }
-  const lien = (l: Lieu) => `${location.origin}${lang === 'fr' ? '/fr/restaurants-sans-gluten/' : '/gluten-free-restaurants/'}?at=${l[0]},${l[1]}`;
-  const fermer = () => { fiche.hidden = true; ouvert = undefined; };
+  function fermer() {
+    fiche.hidden = true;
+    delete cote.dataset.fiche;
+    ouvert = -1;
+    reperes();
+    majListe();
+  }
+
+  // ---------- Repères en photo ----------
+  let ml: typeof import('maplibre-gl');
+  const poses = new Map<string, Marker>();
+  function repere(i: number, n: number) {
+    const l = lieux[i];
+    const b = el('button', `rp${l[4] ? ' oui' : ''}${n > 1 ? ' gr' : ''}`) as HTMLButtonElement;
+    b.type = 'button';
+    b.setAttribute('aria-label', n > 1 ? `${n} ${t.lieux}` : l[2]);
+    if (l[8]) {
+      const im = document.createElement('img');
+      Object.assign(im, { src: photo(l, true), alt: '', width: 52, height: 52, decoding: 'async' });
+      b.append(im);
+    } else if (n === 1) b.classList.add('pt');
+    if (n > 1) b.append(el('span', l[8] ? 'nb' : 'nb seul', n > 999 ? `${Math.round(n / 1000)}k` : String(n)));
+    return b;
+  }
+  function reperes() {
+    if (!carte?.getSource('l')) return;
+    const voulus = new Set<string>();
+    for (const f of carte.querySourceFeatures('l')) {
+      const p = f.properties, n = p.point_count ?? 1, i = (n > 1 ? p.b : p.s) % 20000, cle = n > 1 ? `g${p.cluster_id}-${n}` : `p${i}`;
+      if (voulus.has(cle)) continue;
+      const c = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+      if (!carte.getBounds().contains(c)) continue;
+      voulus.add(cle);
+      if (poses.has(cle)) continue;
+      const e = repere(i, n);
+      e.addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        if (n === 1) return ouvrir(i);
+        const z = await (carte.getSource('l') as GeoJSONSource).getClusterExpansionZoom(p.cluster_id);
+        if (z > 17) return ouvrir(i);
+        carte.easeTo({ center: c, zoom: z + 0.3 });
+      });
+      poses.set(cle, new ml.Marker({ element: e }).setLngLat(c).addTo(carte));
+    }
+    for (const [k, m] of poses) {
+      if (!voulus.has(k)) { m.remove(); poses.delete(k); } else m.getElement().classList.toggle('sel', k === `p${ouvert}`);
+    }
+  }
+
+  /** Le fond « positron », repeint aux couleurs de Belli. */
+  function peindre(s: StyleSpecification) {
+    const c: [RegExp, string, string][] = [
+      [/^background$/, 'background-color', '#f6f5fa'], [/^water$/, 'fill-color', '#cfe6f7'], [/^waterway$/, 'line-color', '#bfdcf2'],
+      [/^park$/, 'fill-color', '#c9efd9'], [/^landcover_wood$/, 'fill-color', '#def5e8'], [/^landuse_residential$/, 'fill-color', '#efedf6'],
+      [/^building$/, 'fill-color', '#f0eef7'], [/^highway_minor$/, 'line-color', '#ffffff'], [/^highway_path$/, 'line-color', '#ece9f5'],
+      [/^highway_(major|motorway)(_bridge)?_casing$/, 'line-color', '#dcd7ec'], [/^highway_.*subtle$/, 'line-color', '#e0dcee'], [/^railway/, 'line-color', '#e3e0ee'],
+      [/^boundary/, 'line-color', '#c3bcd9'], [/^label_/, 'text-color', '#3e3d4e'], [/^highway-name/, 'text-color', '#7c7b8e'],
+    ];
+    for (const l of s.layers) {
+      for (const [re, p, v] of c) if (re.test(l.id)) (l.paint as Record<string, unknown>) = { ...l.paint, [p]: v };
+      if (l.type === 'symbol' && /^label_/.test(l.id)) l.layout = { ...l.layout, 'text-field': ['coalesce', ['get', `name:${lang}`], ['get', 'name:latin'], ['get', 'name']] };
+    }
+    s.layers = s.layers.filter((l) => !/shield|airport|highway-name-path/.test(l.id));
+    return s;
+  }
 
   function chercher() {
     const q = plat(champ.value.trim());
-    liste.replaceChildren();
-    liste.hidden = q.length < 2;
-    if (liste.hidden) return;
-    const ajoute = (nom: string, detail: string, go: () => void) => {
-      const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
+    props.replaceChildren();
+    props.hidden = q.length < 2;
+    if (props.hidden) return;
+    const ajoute = (nom: string, detail: string, im: string, go: () => void) => {
+      const b = el('button', '', el('span', '', nom, el('small', '', detail))) as HTMLButtonElement;
       b.type = 'button';
-      b.textContent = nom;
-      s.textContent = detail;
-      b.append(s);
-      b.onclick = () => { liste.hidden = true; champ.value = nom; champ.blur(); go(); };
-      li.append(b);
-      liste.append(li);
+      if (im) { const x = document.createElement('img'); Object.assign(x, { src: im, alt: '', width: 42, height: 42 }); b.prepend(x); }
+      b.onclick = () => { props.hidden = true; champ.value = nom; champ.blur(); go(); };
+      props.append(el('li', '', b));
     };
     const mot = (n: string) => { const p = plat(n); return p.startsWith(q) || p.includes(` ${q}`); };
-    villes.filter((v) => mot(v[0])).slice(0, 5).forEach((v) => ajoute(v[0], `${v[1]} · ${v[4]} ${t.lieux}`, () => { fermer(); carte.flyTo({ center: [v[3], v[2]], zoom: 11.5 }); mesure('city'); }));
+    villes.filter((v) => mot(v[0])).slice(0, 4).forEach((v) => ajoute(v[0], `${v[1]} · ${v[4]} ${t.lieux}`, '', () => { if (ouvert >= 0) fermer(); carte.flyTo({ center: [v[3], v[2]], zoom: 12, duration: 1800 }); mesure('city'); }));
     const c = carte.getCenter();
     const loin = (l: Lieu) => Math.hypot(l[0] - c.lat, (l[1] - c.lng) * Math.cos((c.lat * Math.PI) / 180));
-    lieux.filter((l) => mot(l[2])).sort((a, b) => loin(a) - loin(b)).slice(0, 5).forEach((l) => ajoute(l[2], l[6] || l[5] || t.sortes[l[3]], () => ouvrir(l)));
-    if (!liste.children.length) { const li = document.createElement('li'); li.className = 'rien'; li.textContent = t.rien; liste.append(li); }
+    lieux.map((l, i) => [l, i] as const).filter(([l]) => mot(l[2])).sort((x, y) => loin(x[0]) - loin(y[0])).slice(0, 6)
+      .forEach(([l, i]) => ajoute(l[2], [genre(l, 1), l[6]].filter(Boolean).join(' · '), l[8] && photo(l, true), () => ouvrir(i)));
+    if (!props.children.length) props.append(el('li', 'rien', t.rien));
   }
 
   async function demarrer() {
-    const json = (f: string) => fetch(`/data/gluten-free-${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
-    const [ml, p, v] = await Promise.all([import('maplibre-gl'), json('places'), json('cities')]);
+    const json = (f: string) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+    const [m, p, v, style] = await Promise.all([import('maplibre-gl'), json('/data/gluten-free-places.json'), json('/data/gluten-free-cities.json'), json('https://tiles.openfreemap.org/styles/positron')]);
+    ml = m;
     ml.setWorkerUrl(worker);
     lieux = p.places;
+    heures = p.hours;
     villes = v.cities;
     const at = new URLSearchParams(location.search).get('at')?.split(',').map(Number);
-    const cible = at && lieux.find((l) => l[0] === at[0] && l[1] === at[1]);
+    const cible = at ? lieux.findIndex((l) => l[0] === at[0] && l[1] === at[1]) : -1;
+    const ou = lieux[cible];
     carte = new ml.Map({
-      container: $('.fond'), style: 'https://tiles.openfreemap.org/styles/positron', center: cible ? [cible[1], cible[0]] : [lon, lat], zoom: cible ? 15 : zoom,
-      cooperativeGestures: matchMedia('(pointer: coarse)').matches, attributionControl: { compact: false }, dragRotate: false, pitchWithRotate: false,
+      container: $('.fond'), style: peindre(style), center: ou ? [ou[1], ou[0]] : [lon, lat], zoom: ou ? 15 : zoom - (petit.matches ? 0.6 : 0), minZoom: 1.5,
+      cooperativeGestures: matchMedia('(pointer: coarse)').matches, attributionControl: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: false,
     });
+    carte.addControl(new ml.AttributionControl({ compact: false }), petit.matches ? 'top-right' : 'bottom-right');
     carte.touchZoomRotate.disableRotation();
-    carte.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
+    if (!petit.matches) carte.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
+    majListe(); // les photos d'abord, sans attendre le fond de carte
     await new Promise<void>((ok) => carte.once('style.load', () => ok()));
-    carte.addSource('l', { type: 'geojson', data: geo(), cluster: true, clusterRadius: 46, clusterMaxZoom: 13 });
-    carte.addLayer({ id: 'g', type: 'circle', source: 'l', filter: ['has', 'point_count'], paint: { 'circle-color': '#14131b', 'circle-radius': ['step', ['get', 'point_count'], 16, 20, 21, 200, 28], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff' } });
-    carte.addLayer({ id: 'n', type: 'symbol', source: 'l', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff' } });
-    carte.addLayer({ id: 'p', type: 'circle', source: 'l', filter: ['!', ['has', 'point_count']], layout: { 'circle-sort-key': ['get', 'o'] }, paint: { 'circle-color': ['case', ['==', ['get', 'o'], 1], '#0c9466', '#8b7bf0'], 'circle-radius': ['case', ['==', ['get', 'o'], 1], 10, 7.5], 'circle-stroke-width': 2.5, 'circle-stroke-color': '#ffffff' } });
-    carte.on('click', async (e) => {
-      const d = 8, f = carte.queryRenderedFeatures([[e.point.x - d, e.point.y - d], [e.point.x + d, e.point.y + d]], { layers: ['p', 'g'] })[0];
-      if (!f) return fermer();
-      if (f.layer.id === 'p') return ouvrir(lieux[f.properties.i]);
-      const z = await (carte.getSource('l') as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id);
-      carte.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: z + 0.4 });
-    });
-    for (const c of ['p', 'g']) {
-      carte.on('mouseenter', c, () => (carte.getCanvas().style.cursor = 'pointer'));
-      carte.on('mouseleave', c, () => (carte.getCanvas().style.cursor = ''));
-    }
+    carte.addSource('l', { type: 'geojson', data: geo(), cluster: true, clusterRadius: petit.matches ? 62 : 72, clusterMaxZoom: 16, clusterProperties: { b: ['max', ['get', 's']] } });
+    // Une couche invisible garde la source chargée ; les repères sont des boutons, accessibles au clavier.
+    carte.addLayer({ id: 'p', type: 'circle', source: 'l', paint: { 'circle-radius': 1, 'circle-opacity': 0 } });
+    carte.on('render', () => { if (carte.isSourceLoaded('l')) reperes(); });
+    carte.on('moveend', majListe);
+    carte.on('click', () => { if (ouvert >= 0) fermer(); });
     message('');
     root.dataset.pret = '';
-    if (cible) ouvrir(cible);
+    majListe();
+    if (ou) ouvrir(cible, petit.matches);
+
     champ.addEventListener('input', chercher);
     champ.addEventListener('focus', chercher);
     champ.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') liste.querySelector('button')?.click();
-      if (e.key === 'Escape') liste.hidden = true;
+      if (e.key === 'Enter') props.querySelector('button')?.click();
+      if (e.key === 'Escape') props.hidden = true;
     });
-    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.rech')) liste.hidden = true; });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.rech')) props.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert >= 0) fermer(); });
     root.addEventListener('click', async (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
-      if (!b) return;
-      const act = b.dataset.act;
-      if (act === 'fermer') fermer();
-      if (act === 'seul') {
-        seul = !seul;
-        b.setAttribute('aria-pressed', String(seul));
+      const c = e.target as HTMLElement;
+      const vg = c.closest<HTMLElement>('.vg');
+      if (vg) { ouvrir(Number(vg.dataset.i)); return fiche.focus({ preventScroll: true }); }
+      const f = c.closest<HTMLElement>('[data-f]');
+      if (f) {
+        const k = f.dataset.f!;
+        if (!actifs.delete(k)) actifs.add(k);
+        f.setAttribute('aria-pressed', String(actifs.has(k)));
+        if (ouvert >= 0) fermer();
         (carte.getSource('l') as GeoJSONSource).setData(geo());
-        if (seul && ouvert && !ouvert[4]) fermer();
-        mesure('only');
+        majListe();
+        return mesure(`filter-${k}`);
       }
-      if (act === 'moi') {
+      const b = c.closest<HTMLElement>('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'fermer') fermer();
+      if (b.dataset.act === 'moi') {
         mesure('near');
         navigator.geolocation?.getCurrentPosition(
-          ({ coords: c }) => { message(''); fermer(); carte.flyTo({ center: [c.longitude, c.latitude], zoom: 12 }); },
+          ({ coords: p }) => { message(''); if (ouvert >= 0) fermer(); carte.flyTo({ center: [p.longitude, p.latitude], zoom: 12.5, duration: 1800 }); },
           () => { message(t.refus); setTimeout(() => message(''), 4000); },
           { maximumAge: 600000, timeout: 10000 },
         );
       }
-      if (act === 'partager' && ouvert) {
+      if (b.dataset.act === 'partager' && ouvert >= 0) {
         mesure('share');
-        if (navigator.share) return void navigator.share({ title: ouvert[2], url: lien(ouvert) }).catch(() => {});
-        await navigator.clipboard.writeText(lien(ouvert));
+        const l = lieux[ouvert];
+        if (navigator.share) return void navigator.share({ title: l[2], url: lien(l) }).catch(() => {});
+        await navigator.clipboard.writeText(lien(l));
         b.textContent = t.copie;
         setTimeout(() => (b.textContent = t.partager), 1800);
       }
     });
+    liste.addEventListener('pointerover', (e) => {
+      const i = (e.target as HTMLElement).closest<HTMLElement>('.vg')?.dataset.i;
+      poses.forEach((m, k) => m.getElement().classList.toggle('vise', k === `p${i}`));
+    });
   }
-  // Tout de suite si la carte est à l'écran, sinon quand on s'en approche.
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
@@ -196,43 +404,124 @@ const t = {
 </script>
 
 <style is:global>
-  .cl { position: relative; height: min(74vh, 760px); min-height: 520px; border-radius: var(--radius-lg); overflow: hidden; background: #e9e8ef; isolation: isolate; }
+  .cl { --pan: 420px; position: relative; isolation: isolate; }
   .cl [hidden] { display: none !important; }
-  .cl .fond { position: absolute; inset: 0; font: inherit; }
-  .cl .etat { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-align: center; }
-  .cl .barre { position: absolute; z-index: 5; top: 16px; left: 16px; right: 16px; display: flex; gap: 8px; pointer-events: none; }
-  .cl .barre > * { pointer-events: auto; }
-  .cl .rech { position: relative; flex: 0 1 340px; }
-  .cl input { width: 100%; height: 50px; border: 0; border-radius: 16px; padding: 0 18px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: #fff; box-shadow: var(--shadow); }
-  .cl .b { height: 50px; flex: none; border: 0; border-radius: 16px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: #fff; box-shadow: var(--shadow); cursor: pointer; display: inline-flex; align-items: center; gap: 9px; }
-  .cl .b i { width: 12px; height: 12px; border-radius: 50%; background: var(--mint-ink); }
-  .cl .b[aria-pressed='true'] { background: var(--mint-ink); color: #fff; }
-  .cl .b[aria-pressed='true'] i { background: #fff; }
-  .cl :is(input, button, a):focus-visible { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
-  .cl .rech ul { position: absolute; top: 58px; left: 0; right: 0; list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 18px; box-shadow: var(--shadow-lg); max-height: 330px; overflow: auto; }
-  .cl .rech li button { width: 100%; min-height: 48px; text-align: left; border: 0; background: none; border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 15px; font-weight: 650; line-height: 1.3; color: var(--ink); cursor: pointer; }
+  .cl button { font: inherit; color: inherit; cursor: pointer; }
+  .cl :is(input, button, a, summary):focus-visible { outline: 3px solid var(--mint-ink); outline-offset: 2px; }
+  .cl .haut { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; position: relative; z-index: 6; }
+  .cl .rech { position: relative; flex: 0 0 var(--pan); }
+  .cl .rech > svg { position: absolute; left: 18px; top: 16px; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+  .cl input { width: 100%; height: 54px; border: 0; border-radius: 18px; padding: 0 18px 0 50px; font: inherit; font-weight: 600; color: var(--ink); background: #fff; box-shadow: var(--shadow); }
+  .cl input::placeholder { color: var(--soft); }
+  .cl .rech ul { position: absolute; top: 62px; left: 0; right: 0; list-style: none; margin: 0; padding: 6px; background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); max-height: 400px; overflow: auto; }
+  .cl .rech li button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; text-align: left; border: 0; background: none; border-radius: 14px; padding: 6px 10px; font-size: 16px; font-weight: 700; line-height: 1.3; }
   .cl .rech li button:hover { background: var(--bg); }
-  .cl .rech small { display: block; font-weight: 500; color: var(--soft); }
+  .cl .rech li img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex: none; }
+  .cl .rech small { display: block; font-size: 14px; font-weight: 500; color: var(--soft); }
   .cl .rien { padding: 12px; color: var(--soft); }
-  .cl .fiche { position: absolute; z-index: 4; left: 16px; top: 82px; width: 340px; max-height: calc(100% - 98px); overflow: auto; background: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow-lg); }
-  .cl .x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 26px; line-height: 1; color: var(--soft); cursor: pointer; }
-  .cl .badge { font-size: 14px; font-weight: 700; color: #5b4bc4; padding-right: 40px; }
-  .cl .badge.oui { color: var(--mint-ink); }
-  .cl .fiche h2 { font-size: 25px; margin: 6px 0 6px; overflow-wrap: anywhere; }
-  .cl .ou { color: var(--soft); font-size: 15px; line-height: 1.45; }
-  .cl .appel { margin-top: 14px; font-size: 15px; line-height: 1.45; font-weight: 600; }
-  .cl .liens { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-  .cl .liens > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
-  .cl .app { background: var(--mint-wash); border-radius: 18px; padding: 16px; }
-  .cl .app p { font-size: 15px; line-height: 1.45; font-weight: 600; margin-bottom: 12px; }
-  .cl .cr { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; }
-  .cl .faux { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--soft); }
+  .cl .filtres { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px; margin: -6px -4px; }
+  .cl .filtres::-webkit-scrollbar { display: none; }
+  .cl .filtres button { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; transition: background 0.2s, color 0.2s; }
+  .cl .filtres [aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .cl .filtres [data-f='seul'] { color: var(--mint-ink); }
+  .cl .filtres [data-f='seul'][aria-pressed='true'] { background: var(--mint-ink); color: #fff; }
+  .cl .moi svg { width: 17px; height: 17px; fill: currentColor; }
+  .cl .corps { display: grid; grid-template-columns: var(--pan) minmax(0, 1fr); gap: 16px; height: calc(100svh - 190px); min-height: 560px; max-height: 920px; }
+  .cl .cote { position: relative; display: flex; flex-direction: column; min-height: 0; }
+  .cl .compte { font-weight: 700; padding: 4px 4px 12px; }
+  .cl .liste { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 2px 6px 24px 2px; scrollbar-width: thin; }
+  .cl .vg { flex: none; display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: #fff; text-align: left; transition: transform 0.25s var(--ease), box-shadow 0.25s; }
+  .cl .vg:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .cl .ph { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #e4e2ec; }
+  .cl .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .cl .vg:hover .ph img { transform: scale(1.04); }
+  .cl .tx { display: block; padding: 15px 18px 17px; }
+  .cl .tx > * { display: block; line-height: 1.35; }
+  .cl .tx strong { font-size: 20px; letter-spacing: -0.02em; margin: 3px 0; overflow-wrap: anywhere; }
+  .cl .bd { font-size: 14px; font-weight: 750; color: #6353cf; }
+  .cl .bd.oui { color: var(--mint-ink); }
+  .cl .dt { color: var(--soft); font-size: 15px; }
+  .cl .hr { margin-top: 3px; font-size: 15px; font-weight: 650; color: var(--soft); }
+  .cl .hr.ok, .cl .sem .ok { color: var(--mint-ink); }
+  .cl .pub { flex: none; display: grid; grid-template-columns: 1fr 132px; gap: 8px; background: #c9f5e2; border-radius: 24px; overflow: hidden; min-height: 210px; }
+  .cl .pub > div { padding: 22px 0 22px 20px; align-self: center; }
+  .cl .pub h3 { font-size: 22px; margin-bottom: 8px; }
+  .cl .pub p { font-size: 15px; line-height: 1.4; margin-bottom: 14px; }
+  .cl .ecran { position: relative; overflow: hidden; }
+  .cl .ecran img { position: absolute; top: 22px; left: -39px; width: 210px; max-width: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(20, 19, 27, 0.18); }
+
+  .cl .fiche { position: absolute; inset: 0; z-index: 3; overflow: auto; overscroll-behavior: contain; background: #fff; border-radius: 28px; outline: none; }
+  .cl .hero { position: relative; }
+  .cl .hero img { width: 100%; height: auto; aspect-ratio: 640 / 420; object-fit: cover; }
+  .cl .cred { position: absolute; right: 12px; bottom: 12px; padding: 4px 11px; border-radius: 999px; background: rgba(20, 19, 27, 0.62); color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cl .retour { position: sticky; top: 14px; z-index: 2; float: left; margin: 14px 0 -58px 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; box-shadow: var(--shadow-lg); }
+  .cl .in { clear: both; padding: 22px 22px 26px; }
+  .cl .retour + .in { padding-top: 76px; }
+  .cl .in h2 { font-size: 30px; margin: 5px 0 6px; overflow-wrap: anywhere; }
+  .cl .act { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  .cl .act > * { display: inline-flex; align-items: center; min-height: 46px; padding: 0 17px; border: 0; border-radius: 999px; background: var(--bg); font-size: 15px; font-weight: 700; text-decoration: none; }
+  .cl .act .fort { background: var(--ink); color: #fff; }
+  .cl .preuves { list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 600; }
+  .cl .preuves li { position: relative; padding: 4px 0 4px 28px; line-height: 1.4; }
+  .cl .preuves li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #c9c5dc; }
+  .cl .preuves .ok::before { background: var(--mint-ink); }
+  .cl .appel { margin: 12px 0 18px; font-size: 15px; line-height: 1.45; color: var(--dim); }
+  .cl .app { background: #c9f5e2; border-radius: 22px; padding: 20px; }
+  .cl .app p { font-size: 17px; line-height: 1.4; font-weight: 700; margin-bottom: 14px; }
+  .cl .cr { display: block; margin-top: 14px; font-size: 15px; font-weight: 700; }
+  .cl .sem { margin-top: 20px; font-size: 15px; }
+  .cl .sem summary { cursor: pointer; font-weight: 700; min-height: 40px; display: list-item; line-height: 40px; }
+  .cl .sem p { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; color: var(--soft); text-align: right; }
+  .cl .sem p span:first-child { text-transform: capitalize; }
+  .cl .sem .auj { color: var(--ink); font-weight: 700; }
+  .cl .adr { margin-top: 14px; font-size: 15px; }
+  .cl .plus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .cl .plus span { padding: 5px 12px; border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 600; }
+  .cl .faux { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--soft); }
+
+  .cl .fond { position: relative; border-radius: 28px; overflow: hidden; background: #efedf6; font: inherit; }
+  .cl .etat { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 650; font-size: 15px; text-align: center; }
+  .cl .rp { position: absolute; width: 52px; height: 52px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #8b7bf0; box-shadow: 0 3px 12px rgba(20, 19, 27, 0.28); }
+  .cl .rp:hover, .cl .rp:focus-visible { z-index: 4; }
+  .cl .rp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .cl .rp.oui { border-color: #2fd199; background: var(--mint-ink); }
+  .cl .rp.pt { width: 24px; height: 24px; }
+  .cl .nb { position: absolute; right: -11px; top: -9px; min-width: 27px; height: 27px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 750; line-height: 1; }
+  .cl .nb.seul { position: static; width: 100%; height: 100%; font-size: 15px; }
+  .cl .rp:is(.sel, .vise) { z-index: 5; border-color: var(--ink); outline: 4px solid rgba(20, 19, 27, 0.16); }
   .cl .maplibregl-ctrl-attrib { font-size: 11px; }
-  @media (max-width: 759px) {
-    .cl { height: 78svh; min-height: 540px; margin-inline: -20px; border-radius: 0; }
-    .cl .barre { flex-wrap: wrap; top: 12px; left: 12px; right: 12px; }
-    .cl .rech { flex: 1 0 100%; }
-    .cl .b { height: 44px; padding: 0 15px; border-radius: 999px; font-size: 14px; }
-    .cl .fiche { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 66%; padding: 20px; }
+  .cl .maplibregl-ctrl-group { border-radius: 14px; overflow: hidden; margin: 14px 14px 0 0; box-shadow: var(--shadow); }
+  .cl .maplibregl-ctrl-group button { width: 42px; height: 42px; }
+
+  @media (max-width: 1100px) { .cl { --pan: 350px; } }
+  @media (max-width: 859px) {
+    .cl { margin-inline: -20px; }
+    .cl .haut { display: block; margin: 0 20px 12px; }
+    .cl .filtres { margin: 10px -20px 0; padding: 2px 20px; }
+    .cl .corps { display: block; position: relative; height: calc(100svh - 222px); min-height: 480px; max-height: 720px; }
+    .cl .fond { position: absolute; inset: 0; border-radius: 0; }
+    .cl .cote { position: absolute; inset: auto 0 0; z-index: 3; display: block; pointer-events: none; }
+    .cl .cote > * { pointer-events: auto; }
+    .cl .compte { display: inline-block; margin: 0 0 10px 16px; padding: 7px 14px; background: #fff; border-radius: 999px; font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+    .cl .liste { flex-direction: row; align-items: stretch; gap: 10px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: 16px; padding: 0 16px 16px; scrollbar-width: none; }
+    .cl .vg, .cl .pub { width: 262px; scroll-snap-align: start; border-radius: 22px; box-shadow: var(--shadow); }
+    .cl .ph { aspect-ratio: auto; height: 118px; }
+    .cl .tx { padding: 11px 15px 13px; }
+    .cl .tx strong { font-size: 17px; margin: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cl .dt, .cl .hr { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cl .in .dt { white-space: normal; }
+    .cl .vg.sans { display: flex; align-items: center; }
+    .cl .vg.sans strong { white-space: normal; }
+    .cl .pub { width: 300px; min-height: 0; grid-template-columns: 1fr 96px; }
+    .cl .ecran img { left: -32px; width: 164px; top: 16px; }
+    .cl .act > * { padding: 0 14px; font-size: 14px; }
+    .cl .pub > div { padding: 14px 0 14px 16px; }
+    .cl .pub h3 { font-size: 18px; margin-bottom: 4px; }
+    .cl .pub p { font-size: 14px; margin-bottom: 10px; }
+    .cl .cote[data-fiche] :is(.liste, .compte) { display: none; }
+    .cl .fiche { position: relative; inset: auto; max-height: 380px; border-radius: 26px 26px 0 0; box-shadow: 0 -8px 40px rgba(20, 19, 27, 0.18); }
+    .cl .hero img { aspect-ratio: 16 / 9; }
+    .cl .in h2 { font-size: 26px; }
   }
+  @media (prefers-reduced-motion: reduce) { .cl * { transition: none !important; } }
 </style>
