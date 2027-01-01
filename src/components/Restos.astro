@@ -1,0 +1,110 @@
+---
+/** Page de la carte (toutes les adresses) et page d'une ville : même gabarit. */
+import Base from '../layouts/Base.astro';
+import CarteLieux from './CarteLieux.astro';
+import AppStoreButton from './AppStoreButton.astro';
+import { CARTE, DATE, ONLY, SORTES, TOTAL, VILLES, VILLES_FR, adresseVille, paysNom, type Ville } from '../data/villes';
+import type { Lang } from '../config';
+interface Props { lang: Lang; ville?: Ville }
+const { lang, ville: v } = Astro.props;
+const n = (x: number) => x.toLocaleString(lang);
+const le = new Date(DATE).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const nom = v?.nom[lang] ?? '';
+const t = {
+  fr: {
+    title: v ? `Restaurants sans gluten à ${nom} : la carte | Belli` : 'Carte des restaurants sans gluten | Belli',
+    desc: v ? `${v.total} adresses avec du sans gluten à ${nom}${v.only ? `, dont ${v.only} signalées 100 % sans gluten` : ''}. Carte gratuite, sans compte.` : `${n(TOTAL)} restaurants, cafés et boulangeries avec du sans gluten, dont ${n(ONLY)} signalés 100 % sans gluten. Carte gratuite, sans compte.`,
+    h1: v ? `Restaurants sans gluten à ${nom}` : 'La carte des restaurants sans gluten',
+    lead: v ? `${v.total} adresses autour de ${nom}${v.only ? `, dont ${v.only} signalées 100 % sans gluten` : ''}.` : `${n(TOTAL)} adresses dans le monde, dont ${n(ONLY)} signalées 100 % sans gluten.`,
+    limite: `Ces adresses viennent des contributeurs d’OpenStreetMap, relevées le ${le}. Belli ne les a pas vérifiées. « Options » ne dit rien de la cuisine : friteuse partagée, farine, ustensiles. Si tu es cœliaque, appelle avant.`,
+    app: 'Et dans l’assiette ?', appP: 'Prends le menu ou le plat en photo. Belli repère le gluten probable et te dit dans quel ingrédient il se cache. Une photo ne montre pas les traces : demande toujours en cuisine.',
+    pro: 'Ton adresse est sans gluten ?', proP: 'Ajoute-la ou corrige-la, c’est gratuit.', proB: 'Ajouter mon adresse', sujet: 'Ajouter mon adresse à la carte Belli', corps: 'Nom :\nAdresse :\nSite :\n100 % sans gluten, ou options :\nComment évitez-vous les contacts avec le gluten :\n',
+    villes: 'Par ville', liste: 'Les adresses', only: 'Signalé 100 % sans gluten', opt: 'Options sans gluten signalées', toutes: 'Voir toute la carte', suite: (x: number) => `Et ${x} autres sur la carte.`,
+  },
+  en: {
+    title: v ? `Gluten-Free Restaurants in ${nom}: Map | Belli` : 'Gluten-Free Restaurant Map | Belli',
+    desc: v ? `${v.total} places with gluten-free food in ${nom}${v.only ? `, including ${v.only} reported 100% gluten-free` : ''}. Free map, no account.` : `${n(TOTAL)} restaurants, cafés and bakeries with gluten-free food, including ${n(ONLY)} reported 100% gluten-free. Free map, no account.`,
+    h1: v ? `Gluten-free restaurants in ${nom}` : 'The gluten-free restaurant map',
+    lead: v ? `${v.total} places around ${nom}${v.only ? `, including ${v.only} reported 100% gluten-free` : ''}.` : `${n(TOTAL)} places worldwide, including ${n(ONLY)} reported 100% gluten-free.`,
+    limite: `These places come from OpenStreetMap contributors, as of ${le}. Belli has not checked them. “Options” says nothing about the kitchen: shared fryers, flour, utensils. If you have celiac disease, call first.`,
+    app: 'And on the plate?', appP: 'Snap the menu or the dish. Belli spots likely gluten and tells you which ingredient it hides in. A photo can’t show traces, so always ask the kitchen.',
+    pro: 'Is your place gluten-free?', proP: 'Add it or correct it, for free.', proB: 'Add my place', sujet: 'Add my place to the Belli map', corps: 'Name:\nAddress:\nWebsite:\n100% gluten-free, or options:\nHow do you avoid cross-contact:\n',
+    villes: 'By city', liste: 'The places', only: 'Reported 100% gluten-free', opt: 'Reported gluten-free options', toutes: 'See the whole map', suite: (x: number) => `And ${x} more on the map.`,
+  },
+}[lang];
+const mail = `mailto:anthony@blisscoach.app?subject=${encodeURIComponent(t.sujet)}&body=${encodeURIComponent(t.corps)}`;
+const villes = [...(lang === 'fr' ? VILLES_FR : VILLES)].sort((a, b) => a.nom[lang].localeCompare(b.nom[lang], lang));
+const deux = !v || VILLES_FR.includes(v);
+const alternates = deux ? { fr: v ? adresseVille(v, 'fr') : CARTE.fr, en: v ? adresseVille(v, 'en') : CARTE.en } : undefined;
+const vue = v ? { lat: v.lat, lon: v.lon, zoom: 11.3 } : lang === 'fr' ? { lat: 46.6, lon: 2.4, zoom: 4.7 } : { lat: 39, lon: -96, zoom: 3.3 };
+const jsonLd = v ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: lang === 'fr' ? 'Restaurants sans gluten' : 'Gluten-free restaurants', item: new URL(CARTE[lang], Astro.site) },
+  { '@type': 'ListItem', position: 2, name: nom, item: new URL(adresseVille(v, lang), Astro.site) },
+] }] : [];
+---
+
+<Base title={t.title} description={t.desc} lang={lang} alternates={alternates} jsonLd={jsonLd} ogImage={lang === 'en' ? '/og-en.jpg' : undefined}>
+  <div class="wrap rs">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <CarteLieux lang={lang} {...vue} />
+    <p class="legende"><span><i class="v"></i>{t.only}</span><span><i></i>{t.opt}</span></p>
+    <p class="limite">{t.limite}</p>
+
+    {v && (
+      <section>
+        <h2>{t.liste}</h2>
+        <ul class="adr">
+          {v.lieux.map((l) => (
+            <li><a href={`${CARTE[lang]}?at=${l[0]},${l[1]}`} rel="nofollow"><strong>{l[2]}</strong><span>{[SORTES[lang][l[3]], l[5]].filter(Boolean).join(' · ')}</span>{l[4] === 1 && <em>{t.only}</em>}</a></li>
+          ))}
+        </ul>
+        {v.total > v.lieux.length && <p class="suite">{t.suite(v.total - v.lieux.length)}</p>}
+        <a class="btn btn-dark" href={CARTE[lang]}>{t.toutes}</a>
+      </section>
+    )}
+
+    <section class="duo">
+      <div class="mint"><h2>{t.app}</h2><p>{t.appP}</p><AppStoreButton campaign={`map-page-${lang}`} lang={lang} /></div>
+      <div class="blanc" id="pro"><h2>{t.pro}</h2><p>{t.proP}</p><a class="btn btn-dark" href={mail}>{t.proB}</a></div>
+    </section>
+
+    <section>
+      <h2>{t.villes}</h2>
+      <ul class="vl">{villes.map((x) => <li><a href={adresseVille(x, lang)} aria-current={x === v ? 'page' : undefined}>{x.nom[lang]} <span>{x.region || paysNom(x, lang)}</span></a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .rs { padding-top: 48px; }
+  h1 { font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.04em; line-height: 1.04; }
+  .lead { margin: 14px 0 26px; }
+  .legende { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 18px; font-size: 15px; font-weight: 650; }
+  .legende span { display: inline-flex; align-items: center; gap: 9px; }
+  .legende i { width: 13px; height: 13px; border-radius: 50%; background: #8b7bf0; }
+  .legende .v { background: var(--mint-ink); }
+  .limite { margin-top: 10px; max-width: 78ch; font-size: 15px; color: var(--soft); }
+  section { margin-top: 84px; }
+  section > h2 { font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 22px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .adr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-bottom: 26px; }
+  .adr a { display: block; padding: 16px 0; border-top: 1px solid var(--hair); text-decoration: none; height: 100%; }
+  .adr a:hover strong, .vl a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .adr :is(strong, span, em) { display: block; line-height: 1.4; }
+  .adr span { color: var(--soft); font-size: 15px; }
+  .adr em { color: var(--mint-ink); font-style: normal; font-weight: 700; font-size: 14px; }
+  .suite { margin-bottom: 20px; color: var(--soft); }
+  .duo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+  .duo > div { border-radius: var(--radius-lg); padding: 34px; }
+  .duo h2 { font-size: clamp(24px, 2.8vw, 34px); margin-bottom: 12px; }
+  .duo p { margin-bottom: 24px; max-width: 52ch; }
+  .mint { background: var(--mint-wash); }
+  .blanc { background: #fff; }
+  .vl { columns: 4; column-gap: 32px; }
+  .vl li { break-inside: avoid; }
+  .vl a { display: block; padding: 9px 0; font-weight: 650; text-decoration: none; line-height: 1.35; }
+  .vl [aria-current] { color: var(--mint-ink); }
+  .vl span { color: var(--soft); font-weight: 500; font-size: 14px; }
+  @media (max-width: 820px) { .duo, .adr { grid-template-columns: minmax(0, 1fr); } .vl { columns: 2; } .duo > div { padding: 26px; } section { margin-top: 64px; } .rs { padding-top: 30px; } }
+</style>

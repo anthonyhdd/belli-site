@@ -1,0 +1,8 @@
+---
+import Restos from '../../components/Restos.astro';
+import { VILLES } from '../../data/villes';
+export const getStaticPaths = () => VILLES.map((ville) => ({ params: { ville: ville.slug }, props: { ville } }));
+const { ville } = Astro.props;
+---
+
+<Restos lang="en" ville={ville} />
