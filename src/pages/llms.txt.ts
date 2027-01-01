@@ -26,6 +26,7 @@ export async function GET({ site }: APIContext) {
 - [Gluten scanner app: what it reads, how it works, limits](${abs('/gluten-scanner-app/')})
 - [Home](${abs('/')})
 - [Free gluten-free restaurant card in 20 languages](${abs('/gluten-free-restaurant-card/')})
+- [Gluten-free restaurant map, from OpenStreetMap, not checked by Belli](${abs('/gluten-free-restaurants/')})
 - [Gut check: 4 questions](${abs('/checkup/')})
 - [Privacy](${abs('/privacy/')})
 
