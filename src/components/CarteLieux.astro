@@ -18,7 +18,7 @@ const t = {
     plus: ['', '', 'Options vegan', 'Options sans lactose', 'À emporter', 'Terrasse', 'Accessible en fauteuil', 'Livraison'],
     scan: 'Sur place, prends le menu en photo. Belli repère les plats où il y a sans doute du gluten.', ailleurs: 'Et dans tous les autres restos\u00a0? Prends le menu en photo, Belli repère les plats où il y a sans doute du gluten.',
     pubT: 'Un menu sous les yeux\u00a0?', pub: 'Prends-le en photo. Belli repère les plats où il y a sans doute du gluten.',
-    carte: 'Carte à montrer au serveur', faux: 'Signaler une erreur', photo: 'Photo\u00a0:', refus: 'Position indisponible. Cherche ta ville.', rien: 'Aucun résultat', vide: 'Aucune adresse ici avec ces filtres. Dézoome ou enlève un filtre.',
+    scanner: 'Scanner le menu', carte: 'Carte à montrer au serveur', faux: 'Signaler une erreur', photo: 'Photo\u00a0:', refus: 'Position indisponible. Cherche ta ville.', rien: 'Aucun résultat', vide: 'Aucune adresse ici avec ces filtres. Dézoome ou enlève un filtre.',
     lieux: 'adresses', ici: 'adresses ici', une: 'adresse ici', panne: 'La carte ne s’est pas chargée. Recharge la page.', attente: 'Chargement de la carte…',
   },
   en: {
@@ -31,7 +31,7 @@ const t = {
     plus: ['', '', 'Vegan options', 'Lactose-free options', 'Takeout', 'Outdoor seating', 'Wheelchair accessible', 'Delivery'],
     scan: 'Once you’re there, snap the menu. Belli spots the dishes likely to contain gluten.', ailleurs: 'And everywhere else? Snap the menu, and Belli spots the dishes likely to contain gluten.',
     pubT: 'Menu in front of you?', pub: 'Snap it. Belli spots the dishes likely to contain gluten.',
-    carte: 'Card to show your server', faux: 'Report a mistake', photo: 'Photo:', refus: 'Location unavailable. Search for your city.', rien: 'No results', vide: 'Nothing here with these filters. Zoom out or remove a filter.',
+    scanner: 'Scan the menu', carte: 'Card to show your server', faux: 'Report a mistake', photo: 'Photo:', refus: 'Location unavailable. Search for your city.', rien: 'No results', vide: 'Nothing here with these filters. Zoom out or remove a filter.',
     lieux: 'places', ici: 'places here', une: 'place here', panne: 'The map didn’t load. Please reload the page.', attente: 'Loading the map…',
   },
 }[lang];
@@ -74,7 +74,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     </div>
   </template>
   <template id="app">
-    <div class="app"><p></p><AppStoreButton campaign={`map-place-${lang}`} lang={lang} small /><a class="cr" href={lang === 'fr' ? '/fr/carte-resto/' : '/gluten-free-restaurant-card/'}>{t.carte}</a></div>
+    <div class="app"><p></p><AppStoreButton campaign={`map-place-${lang}`} lang={lang} small /><button type="button" class="btn btn-dark btn-sm scan" data-natif-va="scan">{t.scanner}</button><a class="cr" data-natif-va="dining" href={lang === 'fr' ? '/fr/carte-resto/' : '/gluten-free-restaurant-card/'}>{t.carte}</a></div>
   </template>
 </div>
 
@@ -99,6 +99,9 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   /** Ouverte depuis Belli (« Où manger ? », ?app=1) : ils ont déjà l’app, rien ne leur propose de l’installer. */
   const dansApp = 'app' in document.documentElement.dataset || new URLSearchParams(location.search).has('app'); // posé par Analytics.astro
   if (dansApp) root.dataset.app = '';
+  /** L'écran « Où manger ? » de Belli : rien n'y montre un site (ni titre, ni partage, ni pied de page), et ses boutons parlent à l'app. */
+  const natif = (window as { ReactNativeWebView?: { postMessage(m: string): void } }).ReactNativeWebView;
+  if (natif) root.dataset.natif = '';
   let carte: Carte, lieux: Lieu[] = [], villes: Ville[] = [], heures: string[] = [], ouvert = -1, ici: number[] = [];
   let moi: [number, number] | undefined, avant = 0, vue: { center: [number, number]; zoom: number } | undefined;
   const actifs = new Set<string>();
@@ -364,7 +367,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     const ville = (v: Ville) => ajoute(v[0], `${v[1]} · ${v[4]} ${t.lieux}`, false, () => { champ.value = v[0]; vider.hidden = false; vue = undefined; replier(); carte.flyTo({ center: [v[3], v[2]], zoom: 12, duration: 1400 }); hauteur(mi() - BAS); mesure('city'); });
     const c = carte.getCenter().toArray();
     if (!q) {
-      ajoute(t.moi, '', $('.moi svg').cloneNode(true), localiser);
+      if (!natif) ajoute(t.moi, '', $('.moi svg').cloneNode(true), localiser);
       props.append(el('p', '', t.proches));
       const grandes: Ville[] = JSON.parse(root.dataset.grandes!);
       const ecart = (v: Ville) => Math.hypot(v[2] - c[1], v[3] - c[0]);
@@ -448,6 +451,8 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert >= 0) fermer(); });
     root.addEventListener('click', async (e) => {
       const c = e.target as HTMLElement;
+      const va = natif && c.closest<HTMLElement>('[data-natif-va]');
+      if (va) { e.preventDefault(); return natif.postMessage(va.dataset.natifVa!); }
       const vg = c.closest<HTMLElement>('.vg');
       if (vg) { ouvrir(Number(vg.dataset.i)); return fiche.focus({ preventScroll: true }); }
       const f = c.closest<HTMLElement>('[data-f]');
@@ -639,6 +644,10 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .plein .cl[data-haut] .haut { background: var(--bg); }
   .plein .cl[data-cherche] .haut { bottom: 0; background: #fff; align-content: flex-start; }
   .plein .cl[data-cherche] :is(.filtres, .appli, .maison) { display: none; }
+  .cl .scan { display: none; }
+  .cl[data-natif] .scan { display: inline-flex; }
+  /* Dans l'app : la position demande une autorisation que les versions installées n'ont pas. */
+  .cl[data-natif] :is([data-act='moi'], [data-act='partager'], .tete h1, .tete .lead, .apres > section, .site-footer) { display: none; }
   .plein .cl[data-app] :is(.appli, .maison), .cl[data-app] .app [data-appstore] { display: none; }
   .plein .cl[data-cherche] input { background: var(--bg); box-shadow: none; }
   .plein .cl .props { position: fixed; top: 62px; bottom: 0; max-height: none; border-radius: 0; box-shadow: none; padding: 4px 8px 320px; }
