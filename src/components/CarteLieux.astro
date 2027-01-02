@@ -645,7 +645,7 @@ const capture = lang === 'fr' ? 'caesar-fr' : 'menu-en';
   .plein .cl[data-cherche] .haut { bottom: 0; background: #fff; align-content: flex-start; }
   .plein .cl[data-cherche] :is(.filtres, .appli, .maison) { display: none; }
   .cl .scan { display: none; }
-  .cl[data-natif] .scan { display: inline-flex; align-items: center; justify-content: center; padding-block: 0; border: 0; color: #fff; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1; cursor: pointer; }
+  .cl[data-natif] .scan { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; color: #fff; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1; cursor: pointer; }
   /* Dans l'app : la position demande une autorisation que les versions installées n'ont pas. */
   .cl[data-natif] :is([data-act='moi'], [data-act='partager'], .tete h1, .tete .lead, .apres > section, .site-footer) { display: none; }
   .plein .cl[data-app] :is(.appli, .maison), .cl[data-app] .app [data-appstore] { display: none; }
